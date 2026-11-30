@@ -450,5 +450,167 @@ autoBtn.onclick = async () => {
 };
 </script>
 
+<script>
+const historyKey = "footpredict_history_v5";
+
+const historyPanel = el("div",undefined,"panel");
+
+$("matches").before(historyPanel);
+
+function readHistory(){
+  try{
+    return JSON.parse(
+      localStorage.getItem(historyKey) || "[]"
+    );
+  }catch(e){
+    return [];
+  }
+}
+
+function saveHistory(){
+  const history = readHistory();
+
+  matches.forEach(m=>{
+    const p = predictions.get(m.id);
+
+    if(!p) return;
+    if(new Date(m.utcDate) <= new Date()) return;
+    if(history.some(x=>x.id === m.id)) return;
+
+    history.push({
+      id:m.id,
+      date:m.utcDate,
+      home:m.homeTeam.name,
+      away:m.awayTeam.name,
+      competition:m.competition.name,
+      prediction:p,
+      savedAt:new Date().toISOString(),
+      status:"En attente"
+    });
+  });
+
+  try{
+    localStorage.setItem(
+      historyKey,JSON.stringify(history)
+    );
+  }catch(e){
+    return false;
+  }
+
+  return true;
+}
+
+function renderHistory(){
+  historyPanel.replaceChildren();
+
+  historyPanel.append(
+    el("h2","📊 Historique des performances")
+  );
+
+  const demo = el("div",undefined,"score");
+
+  demo.append(
+    el("h3","Historique simulé — 12 mois"),
+    el("p","Données fictives de démonstration","small")
+  );
+
+  const simulated = [
+    [124,96],[138,109],[152,121],
+    [146,113],[165,131],[142,112],
+    [118,91],[136,108],[172,137],
+    [184,145],[163,130],[155,124]
+  ];
+
+  let total = 0;
+  let wins = 0;
+
+  simulated.forEach(([n,w])=>{
+    total += n;
+    wins += w;
+  });
+
+  demo.append(
+    el("h1",Math.round(wins/total*100)+"%"),
+    el("p","Taux de réussite simulé"),
+    el("p",total+" pronostics fictifs"),
+    el("p","🟢 "+wins+" réussis"),
+    el("p","🔴 "+(total-wins)+" ratés")
+  );
+
+  simulated.forEach(([n,w],i)=>{
+    const date = new Date();
+    date.setDate(1);
+    date.setMonth(date.getMonth()-12+i);
+
+    const month = date.toLocaleDateString(
+      "fr-FR",{month:"long",year:"numeric"}
+    );
+
+    const percent = Math.round(w/n*100);
+    const line = el("div",undefined,"line");
+
+    line.append(
+      el("span",month),
+      el("strong",percent+"%")
+    );
+
+    const bar = el("div",undefined,"bar");
+    const fill = el("div",undefined,"fill green");
+
+    fill.style.width = percent+"%";
+    bar.append(fill);
+
+    demo.append(line,bar);
+  });
+
+  historyPanel.append(demo);
+
+  const history = readHistory();
+
+  historyPanel.append(
+    el("h3","📁 Historique réel"),
+    el("p",history.length+
+      " prédictions enregistrées"),
+    el("p",
+      "Résultats réels en attente de vérification",
+      "small")
+  );
+
+  history.slice().reverse().slice(0,20)
+    .forEach(m=>{
+      const item = el("div",undefined,"match");
+
+      item.append(
+        el("strong",m.home+" — "+m.away),
+        el("p",new Date(m.date)
+          .toLocaleString("fr-FR"),"small"),
+        el("p","Domicile : "+
+          m.prediction.homeWin+"%"),
+        el("p","Score estimé : "+
+          m.prediction.predictedScore),
+        el("p","⏳ "+m.status,"small")
+      );
+
+      historyPanel.append(item);
+    });
+}
+
+const previousRender = render;
+
+render = function(){
+  previousRender();
+  saveHistory();
+  renderHistory();
+};
+
+readHistory().forEach(m=>{
+  if(new Date(m.date)>new Date()){
+    predictions.set(m.id,m.prediction);
+  }
+});
+
+renderHistory();
+</script>
+
 </body>
 </html>
