@@ -1,6 +1,325 @@
-<!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FootPredict AI</title><style>
-*{box-sizing:border-box}body{margin:0;background:#071321;color:#f5f8fc;font-family:system-ui,-apple-system,Segoe UI,sans-serif}header{padding:24px 18px;background:linear-gradient(120deg,#102c53,#087e91)}h1{margin:0;font-size:26px}header p{margin:7px 0 0;color:#d4e9f4}.wrap{max-width:900px;margin:auto;padding:16px}.panel{background:#102033;border:1px solid #20384f;border-radius:16px;padding:16px;margin:12px 0}.controls{display:flex;gap:8px;flex-wrap:wrap}button,select{background:#087e91;color:white;border:0;border-radius:10px;padding:12px;font-size:15px}select{background:#193149}#status{color:#a7dce6}.match{padding:14px;border:1px solid #263d53;border-radius:12px;margin:10px 0;background:#0a1928}.match h3{margin:0 0 8px}.meta{color:#a7c3d6;font-size:13px}.error{color:#ffb4b4}.small{color:#91a9bc;font-size:12px}
-</style></head><body><header><h1>⚽ FootPredict AI</h1><p>Calendrier réel · Analyse football · Aide à la décision</p></header><main class="wrap"><section class="panel"><h2>Matchs à venir</h2><div class="controls"><select id="range"><option value="1">Aujourd'hui</option><option value="7" selected>7 prochains jours</option></select><button id="refresh">Actualiser</button></div><p id="status">Chargement…</p><div id="matches"></div><p class="small">Les matchs sont issus d'une source de données. Les probabilités de victoire ne sont pas garanties et ne constituent pas des conseils de pari.</p></section></main><script>
-const list=document.querySelector('#matches'),statusEl=document.querySelector('#status');async function load(){list.innerHTML='';statusEl.textContent='Recherche des matchs…';try{const days=Number(document.querySelector('#range').value);const r=await fetch('/.netlify/functions/matches?days='+days);const data=await r.json();if(!r.ok)throw new Error(data.error||'Erreur API');if(!data.matches?.length){statusEl.textContent='Aucun match trouvé pour cette période.';return}statusEl.textContent=`${data.matches.length} match(s) trouvé(s)`;data.matches.forEach(m=>{const d=new Date(m.utcDate);const div=document.createElement('article');div.className='match';div.innerHTML=`<h3>${m.homeTeam?.name||'Équipe domicile'} vs ${m.awayTeam?.name||'Équipe extérieur'}</h3><div class="meta">${m.competition?.name||'Compétition'} · ${d.toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'})}</div>`;list.appendChild(div)})}catch(e){statusEl.className='error';statusEl.textContent='Impossible de charger les matchs : '+e.message+' — Vérifie la configuration Netlify et le token.'}}document.querySelector('#refresh').onclick=load;document.querySelector('#range').onchange=load;load();
-</script></body></html>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FootPredict AI V3</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#081321;color:#fff;
+font-family:Arial,sans-serif
+}
+header{
+padding:28px 20px;
+background:linear-gradient(120deg,#142c58,#087f8c)
+}
+h1{margin:0;font-size:30px}
+header p{color:#c8e5ee}
+main{max-width:900px;margin:auto;padding:16px}
+.panel,.match{
+background:#111f30;border:1px solid #293d52;
+border-radius:16px;padding:16px;margin-bottom:15px
+}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+button,select{
+border:0;border-radius:10px;padding:12px;
+font-size:15px;color:white;background:#087f8c
+}
+button{cursor:pointer}
+button:disabled{opacity:.5}
+select{background:#20364c;max-width:100%}
+.teams{
+display:flex;align-items:center;
+justify-content:space-between;gap:10px;
+text-align:center;margin:15px 0
+}
+.team{flex:1;min-width:0;font-weight:bold}
+.team img{
+width:48px;height:48px;
+object-fit:contain;display:block;margin:0 auto 10px
+}
+.vs{color:#849bb0}
+.small{font-size:13px;color:#a6bbce}
+.analyze{width:100%;margin-top:12px}
+.result{margin-top:16px}
+.bar{
+height:9px;background:#293b50;
+border-radius:10px;overflow:hidden;margin:6px 0 14px
+}
+.fill{height:100%;border-radius:10px}
+.green{background:#20bd83}
+.yellow{background:#e5b94c}
+.red{background:#ed6464}
+.line{display:flex;justify-content:space-between}
+.score{
+text-align:center;padding:15px;
+background:#091725;border-radius:12px
+}
+.tag{
+display:inline-block;background:#174b3a;
+color:#78efb5;padding:7px;border-radius:8px
+}
+footer{text-align:center;padding:20px;color:#8da6ba;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚽ FootPredict AI</h1>
+<p>Analyse football • Version 3</p>
+</header>
+
+<main>
+<div class="panel">
+<h2>Centre de prédictions</h2>
+
+<div class="controls">
+<select id="days">
+<option value="1">Aujourd'hui</option>
+<option value="7" selected>7 prochains jours</option>
+</select>
+
+<button id="refresh">Actualiser</button>
+
+<select id="league">
+<option value="">Tous les championnats</option>
+</select>
+
+<select id="filter">
+<option value="all">Tous les matchs</option>
+<option value="70">Domicile +70%</option>
+</select>
+</div>
+
+<p id="status" aria-live="polite">Chargement...</p>
+<p class="small">
+Le filtre +70% concerne uniquement les matchs déjà analysés.
+</p>
+</div>
+
+<div id="matches"></div>
+</main>
+
+<footer>
+FootPredict AI V3 • Données football-data.org<br>
+Estimations statistiques non validées.
+Aucun résultat garanti.
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let matches = [];
+let predictions = new Map();
+let busy = false;
+
+function el(tag,text,cls){
+const node = document.createElement(tag);
+if(text !== undefined) node.textContent = text;
+if(cls) node.className = cls;
+return node;
+}
+
+async function request(url){
+const res = await fetch(url);
+const data = await res.json();
+if(!res.ok || data.error){
+throw new Error(data.error || "Erreur API");
+}
+return data;
+}
+
+async function load(){
+$("refresh").disabled = true;
+$("status").textContent = "Chargement des matchs...";
+try{
+const data = await request(
+"/.netlify/functions/matches?days="+$("days").value
+);
+
+const now = new Date();
+matches = (data.matches || []).filter(m=>{
+const date = new Date(m.utcDate);
+const sameDay = date.toDateString() === now.toDateString();
+return ["SCHEDULED","TIMED"].includes(m.status)
+&& date >= now
+&& ($("days").value !== "1" || sameDay);
+});
+
+matches.sort((a,b)=>
+new Date(a.utcDate)-new Date(b.utcDate));
+
+const selected = $("league").value;
+$("league").replaceChildren(
+new Option("Tous les championnats","")
+);
+
+const leagues = new Map();
+matches.forEach(m=>{
+if(m.competition?.code){
+leagues.set(m.competition.code,m.competition.name);
+}
+});
+
+leagues.forEach((name,code)=>{
+$("league").add(new Option(name,code));
+});
+
+if(leagues.has(selected)){
+$("league").value = selected;
+}
+
+render();
+
+}catch(e){
+$("status").textContent = e.message;
+}finally{
+$("refresh").disabled = false;
+}
+}
+
+function team(t){
+const box = el("div",undefined,"team");
+
+if(t.crest){
+const img = document.createElement("img");
+img.src = t.crest;
+img.alt = "";
+img.loading = "lazy";
+img.onerror = ()=>img.remove();
+box.append(img);
+}
+
+box.append(el("span",t.shortName || t.name || "Équipe"));
+return box;
+}
+
+function render(){
+$("matches").replaceChildren();
+
+const visible = matches.filter(m=>{
+const league = $("league").value;
+const p = predictions.get(m.id);
+
+return (!league || m.competition.code === league)
+&& ($("filter").value !== "70" || p?.homeWin >= 70);
+});
+
+$("status").textContent =
+visible.length+" match(s) affiché(s)";
+
+visible.forEach(m=>{
+const card = el("article",undefined,"match");
+
+card.append(el("div",
+m.competition.name+" • "+
+new Date(m.utcDate).toLocaleString("fr-FR"),
+"small"));
+
+const teams = el("div",undefined,"teams");
+teams.append(
+team(m.homeTeam),
+el("span","VS","vs"),
+team(m.awayTeam)
+);
+card.append(teams);
+
+const button = el("button",
+"🤖 Analyser le match","analyze");
+
+button.disabled = busy;
+button.onclick = ()=>analyze(m);
+card.append(button);
+
+const p = predictions.get(m.id);
+if(p) card.append(showPrediction(p));
+
+$("matches").append(card);
+});
+}
+
+function showPrediction(p){
+const box = el("div",undefined,"result");
+
+if(p.homeWin >= 70){
+box.append(el("span",
+"Domicile : estimation ≥ 70%","tag"));
+}
+
+const values = [
+["Victoire domicile",p.homeWin,"green"],
+["Match nul",p.draw,"yellow"],
+["Victoire extérieur",p.awayWin,"red"]
+];
+
+values.forEach(([label,value,color])=>{
+const line = el("div",undefined,"line");
+line.append(el("span",label),el("strong",value+"%"));
+
+const bar = el("div",undefined,"bar");
+const fill = el("div",undefined,"fill "+color);
+fill.style.width = value+"%";
+bar.append(fill);
+box.append(line,bar);
+});
+
+const score = el("div",undefined,"score");
+score.append(
+el("div","Score le plus probable","small"),
+el("h2",p.predictedScore),
+el("div","Buts estimés : "+
+p.expectedHomeGoals+" - "+p.expectedAwayGoals,"small"),
+el("p","Classement : "+
+(p.homePosition ?? "?")+"e / "+
+(p.awayPosition ?? "?")+"e","small")
+);
+
+box.append(score);
+box.append(el("p",
+"Modèle Poisson • Estimation non validée","small"));
+
+return box;
+}
+
+async function analyze(m){
+if(busy)return;
+
+if(predictions.has(m.id)){
+render();
+return;
+}
+
+busy = true;
+render();
+$("status").textContent = "Analyse en cours...";
+
+try{
+const params = new URLSearchParams({
+competition:m.competition.code,
+home:m.homeTeam.id,
+away:m.awayTeam.id
+});
+
+const p = await request(
+"/.netlify/functions/predict?"+params
+);
+
+predictions.set(m.id,p);
+}catch(e){
+alert("Analyse indisponible : "+e.message);
+}finally{
+busy = false;
+render();
+}
+}
+
+$("refresh").onclick = load;
+$("days").onchange = load;
+$("league").onchange = render;
+$("filter").onchange = render;
+
+load();
+</script>
+</body>
+</html>
