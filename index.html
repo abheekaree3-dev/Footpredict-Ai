@@ -321,5 +321,45 @@ $("filter").onchange = render;
 
 load();
 </script>
+  
+<script>
+const originalShowPrediction = showPrediction;
+
+showPrediction = function(p) {
+  const box = originalShowPrediction(p);
+  const h = Number(p.expectedHomeGoals);
+  const a = Number(p.expectedAwayGoals);
+
+  if (!Number.isFinite(h) || !Number.isFinite(a)
+      || h < 0 || a < 0) return box;
+
+  const total = h + a;
+  const over15 = 1 - Math.exp(-total) * (1 + total);
+  const over25 = 1 - Math.exp(-total) *
+    (1 + total + total * total / 2);
+  const btts = (1 - Math.exp(-h)) *
+    (1 - Math.exp(-a));
+
+  const section = el("div", undefined, "score");
+  section.append(el("h3", "Analyse des buts"));
+
+  [
+    ["Plus de 1,5 buts", over15],
+    ["Plus de 2,5 buts", over25],
+    ["Les deux équipes marquent", btts]
+  ].forEach(([name, probability]) => {
+    const line = el("div", undefined, "line");
+    line.append(
+      el("span", name),
+      el("strong", Math.round(probability * 100) + "%")
+    );
+    section.append(line, el("hr"));
+  });
+
+  box.append(section);
+  return box;
+};
+</script>
+
 </body>
 </html>
