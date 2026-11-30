@@ -361,5 +361,94 @@ showPrediction = function(p) {
 };
 </script>
 
+<script>
+const autoBtn = el("button",
+  "🤖 Analyser tous les matchs");
+const stopBtn = el("button","Arrêter");
+const progress = el("p","","small");
+
+autoBtn.style.width = "100%";
+autoBtn.style.marginTop = "12px";
+stopBtn.style.display = "none";
+
+$("status").before(autoBtn,stopBtn,progress);
+
+let autoRunning = false;
+
+stopBtn.onclick = () => {
+  autoRunning = false;
+};
+
+autoBtn.onclick = async () => {
+  if(busy || autoRunning) return;
+
+  const league = $("league").value;
+  const queue = matches.filter(m =>
+    (!league || m.competition.code === league)
+    && !predictions.has(m.id)
+    && new Date(m.utcDate) > new Date()
+  );
+
+  autoRunning = true;
+  busy = true;
+  autoBtn.disabled = true;
+  stopBtn.style.display = "block";
+  $("refresh").disabled = true;
+  $("days").disabled = true;
+  $("league").disabled = true;
+
+  let done = 0;
+  render();
+
+  try {
+    for(const m of queue){
+      if(!autoRunning) break;
+      if(new Date(m.utcDate) <= new Date()) continue;
+
+      progress.textContent =
+        "Analyse : "+done+" / "+queue.length;
+
+      const params = new URLSearchParams({
+        competition:m.competition.code,
+        home:m.homeTeam.id,
+        away:m.awayTeam.id
+      });
+
+      const p = await request(
+        "/.netlify/functions/predict?"+params
+      );
+
+      predictions.set(m.id,p);
+      done++;
+      render();
+
+      progress.textContent =
+        "Matchs analysés : "+done+" / "+queue.length;
+
+      if(autoRunning && done < queue.length){
+        await new Promise(r=>setTimeout(r,15000));
+      }
+    }
+
+    progress.textContent =
+      (autoRunning ? "Analyse terminée : " :
+      "Analyse arrêtée : ")+done+" match(s)";
+
+  }catch(e){
+    progress.textContent =
+      "Analyse interrompue : "+e.message;
+  }finally{
+    autoRunning = false;
+    busy = false;
+    autoBtn.disabled = false;
+    stopBtn.style.display = "none";
+    $("refresh").disabled = false;
+    $("days").disabled = false;
+    $("league").disabled = false;
+    render();
+  }
+};
+</script>
+
 </body>
 </html>
