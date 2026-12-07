@@ -40,10 +40,10 @@ class Handler(BaseHTTPRequestHandler):
     c=m['competition'];h=m['homeTeam'];a=m['awayTeam'];cid=c['code'];pred=None
     if m['status'] in ('TIMED','SCHEDULED') and cid in ('PL','PD','BL1','SA','FL1','DED','PPL','ELC','BSA','CL'):
      if cid not in tables:
-      try:tables[cid]=next(s['table'] for s in api(f'competitions/{cid}/standings')['standings'] if s['type']=='TOTAL')
+      try:tables[cid]=[r for s in api(f'competitions/{cid}/standings')['standings'] if s['type']=='TOTAL' for r in s['table']]
       except Exception:tables[cid]=[]
      pred=rates(tables[cid],h['id'],a['id'])
-    score=m['score']['fullTime'];result='' if score['home'] is None else f" • {score['home']} - {score['away']}"
+    score=m.get('score',{}).get('fullTime') or {'home':None,'away':None};result='' if score['home'] is None else f" • {score['home']} - {score['away']}"
     title=escape(str(h['name'])+' — '+str(a['name']))
     logos=''.join('<img loading="lazy" width="32" height="32" alt="" src="'+escape(t['crest'],quote=True)+'">' for t in (h,a) if str(t.get('crest','')).startswith('https://'))
     local=datetime.datetime.fromisoformat(m['utcDate'].replace('Z','+00:00')).astimezone(ZoneInfo('Europe/Paris'))
@@ -56,4 +56,5 @@ class Handler(BaseHTTPRequestHandler):
   self.send_response(200 if not errors else 503);self.send_header('Content-Type','text/html; charset=utf-8');self.end_headers();self.wfile.write(page.encode())
 if __name__=='__main__':
  assert predict(1,1)[0]==predict(1,1)[2]
+ assert abs(predict(1,1)[4]+predict(1,1)[10]-100)<=1
  ThreadingHTTPServer(('0.0.0.0',int(os.getenv('PORT','10000'))),Handler).serve_forever()
