@@ -5,7 +5,7 @@ cache={}
 def api(path):
  t=time.time()
  if path in cache and t-cache[path][0]<900:return cache[path][1]
- req=urllib.request.Request('https://api.football-data.org/v4/'+path,headers={'X-Auth-Token':os.environ['FOOTBALL_DATA_TOKEN']})
+ req=urllib.request.Request('https://api.football-data.org/v4/'+path,headers={'X-Auth-Token':os.environ['FOOTBALL_DATA_TOKEN'].strip()})
  with urllib.request.urlopen(req,timeout=20) as r:d=json.load(r)
  cache[path]=(t,d)
  return d
@@ -25,6 +25,8 @@ def rates(rows,home,away):
  if not h or not a:return None
  return predict(max(.15,(h[0]+a[1])/2*1.1),max(.15,(a[0]+h[1])/2*.9))
 class Handler(BaseHTTPRequestHandler):
+ def do_HEAD(self):
+  self.send_response(200);self.end_headers()
  def do_GET(self):
   if self.path=='/health':
    self.send_response(200);self.end_headers();self.wfile.write(b'ok');return
@@ -46,7 +48,7 @@ class Handler(BaseHTTPRequestHandler):
     labels=['1','N','2','+1,5 buts','+2,5 buts','BTTS','Score modal']
     body=''.join(f'<span>{k}<b>{v}{"%" if isinstance(v,int) else ""}</b></span>' for k,v in zip(labels,pred)) if pred else '<small>Pas de prévision disponible</small>'
     cards.append(f'<article data-max="{max(pred[:3]) if pred else 0}"><small>{detail}</small><h2>{title}</h2><section>{body}</section></article>')
-  except Exception as e:errors.append('Source indisponible : '+escape(str(e)))
+  except Exception as e:errors.append('Source indisponible : '+(str(e.code) if isinstance(e,urllib.error.HTTPError) else type(e).__name__))
   page='''<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FOOTVISION AI</title><style>body{background:#091526;color:#e9f2ff;font:16px system-ui;margin:0 auto;max-width:900px;padding:20px}h1{color:#56e6a0}article{background:#14263c;border:1px solid #28435c;border-radius:16px;padding:16px;margin:12px 0}h2{font-size:19px}section{display:flex;flex-wrap:wrap;gap:8px}span{background:#203950;padding:10px;border-radius:9px;font-size:12px}b{display:block;color:#56e6a0;font-size:19px}small,p{color:#b4c7db}button{background:#56e6a0;color:#092219;border:0;padding:12px;border-radius:10px;font-weight:bold}</style><h1>FOOTVISION AI</h1><p>Football • Modèle statistique Poisson • Données Football-Data.org</p><button onclick="location.reload()">Actualiser</button> <label><input type="checkbox" onchange="document.querySelectorAll('article').forEach(a=>a.hidden=this.checked&&Number(a.dataset.max)<70)"> Victoire ou nul ≥ 70 %</label><p>Estimations non calibrées, fondées sur les buts moyens de la saison. Aucun gain garanti.</p>'''+''.join('<p>'+e+'</p>' for e in errors)+(''.join(cards) or '<p>Aucun match disponible.</p>')+'</html>'
   self.send_response(200 if not errors else 503);self.send_header('Content-Type','text/html; charset=utf-8');self.end_headers();self.wfile.write(page.encode())
 if __name__=='__main__':
