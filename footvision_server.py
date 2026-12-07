@@ -1,0 +1,54 @@
+import os,json,urllib.request,urllib.error,math,time,datetime
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from html import escape
+cache={}
+def api(path):
+ t=time.time()
+ if path in cache and t-cache[path][0]<900:return cache[path][1]
+ req=urllib.request.Request('https://api.football-data.org/v4/'+path,headers={'X-Auth-Token':os.environ['FOOTBALL_DATA_TOKEN']})
+ with urllib.request.urlopen(req,timeout=20) as r:d=json.load(r)
+ cache[path]=(t,d)
+ return d
+def predict(h,a):
+ p=lambda l,k:math.exp(-l)*l**k/math.factorial(k)
+ scores=[(i,j,p(h,i)*p(a,j)) for i in range(12) for j in range(12)]
+ total=sum(v for i,j,v in scores)
+ pct=lambda f:round(100*sum(v for i,j,v in scores if f(i,j))/total)
+ best=max(scores,key=lambda x:x[2])
+ return [pct(lambda i,j:i>j),pct(lambda i,j:i==j),pct(lambda i,j:i<j),pct(lambda i,j:i+j>1),pct(lambda i,j:i+j>2),pct(lambda i,j:i>0 and j>0),f'{best[0]}-{best[1]}']
+def rates(rows,home,away):
+ def team(t):
+  r=[x for x in rows if x['team']['id']==t and x['playedGames']>=3]
+  if not r:return None
+  x=r[0];return x['goalsFor']/x['playedGames'],x['goalsAgainst']/x['playedGames']
+ h,a=team(home),team(away)
+ if not h or not a:return None
+ return predict(max(.15,(h[0]+a[1])/2*1.1),max(.15,(a[0]+h[1])/2*.9))
+class Handler(BaseHTTPRequestHandler):
+ def do_GET(self):
+  if self.path=='/health':
+   self.send_response(200);self.end_headers();self.wfile.write(b'ok');return
+  cards=[];errors=[]
+  today=datetime.date.today();end=today+datetime.timedelta(days=3)
+  try:
+   matches=api(f'matches?dateFrom={today}&dateTo={end}')['matches']
+   tables={}
+   for m in sorted(matches,key=lambda x:x['utcDate']):
+    c=m['competition'];h=m['homeTeam'];a=m['awayTeam'];cid=c['code'];pred=None
+    if m['status'] in ('TIMED','SCHEDULED') and cid in ('PL','PD','BL1','SA','FL1','DED','PPL','ELC','BSA'):
+     if cid not in tables:
+      try:tables[cid]=next(s['table'] for s in api(f'competitions/{cid}/standings')['standings'] if s['type']=='TOTAL')
+      except Exception:tables[cid]=[]
+     pred=rates(tables[cid],h['id'],a['id'])
+    score=m['score']['fullTime'];result='' if score['home'] is None else f" • {score['home']} - {score['away']}"
+    title=escape(str(h['name'])+' — '+str(a['name']))
+    detail=escape(c['name']+' • '+m['utcDate'].replace('T',' ')[:16]+' UTC • '+m['status']+result)
+    labels=['1','N','2','+1,5 buts','+2,5 buts','BTTS','Score modal']
+    body=''.join(f'<span>{k}<b>{v}{"%" if isinstance(v,int) else ""}</b></span>' for k,v in zip(labels,pred)) if pred else '<small>Pas de prévision disponible</small>'
+    cards.append(f'<article data-max="{max(pred[:3]) if pred else 0}"><small>{detail}</small><h2>{title}</h2><section>{body}</section></article>')
+  except Exception as e:errors.append('Source indisponible : '+escape(str(e)))
+  page='''<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FOOTVISION AI</title><style>body{background:#091526;color:#e9f2ff;font:16px system-ui;margin:0 auto;max-width:900px;padding:20px}h1{color:#56e6a0}article{background:#14263c;border:1px solid #28435c;border-radius:16px;padding:16px;margin:12px 0}h2{font-size:19px}section{display:flex;flex-wrap:wrap;gap:8px}span{background:#203950;padding:10px;border-radius:9px;font-size:12px}b{display:block;color:#56e6a0;font-size:19px}small,p{color:#b4c7db}button{background:#56e6a0;color:#092219;border:0;padding:12px;border-radius:10px;font-weight:bold}</style><h1>FOOTVISION AI</h1><p>Football • Modèle statistique Poisson • Données Football-Data.org</p><button onclick="location.reload()">Actualiser</button> <label><input type="checkbox" onchange="document.querySelectorAll('article').forEach(a=>a.hidden=this.checked&&Number(a.dataset.max)<70)"> Victoire ou nul ≥ 70 %</label><p>Estimations non calibrées, fondées sur les buts moyens de la saison. Aucun gain garanti.</p>'''+''.join('<p>'+e+'</p>' for e in errors)+(''.join(cards) or '<p>Aucun match disponible.</p>')+'</html>'
+  self.send_response(200 if not errors else 503);self.send_header('Content-Type','text/html; charset=utf-8');self.end_headers();self.wfile.write(page.encode())
+if __name__=='__main__':
+ assert predict(1,1)[0]==predict(1,1)[2]
+ ThreadingHTTPServer(('0.0.0.0',int(os.getenv('PORT','10000'))),Handler).serve_forever()
