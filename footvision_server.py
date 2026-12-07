@@ -38,7 +38,7 @@ class Handler(BaseHTTPRequestHandler):
    tables={}
    for m in sorted(matches,key=lambda x:x['utcDate']):
     c=m['competition'];h=m['homeTeam'];a=m['awayTeam'];cid=c['code'];pred=None
-    if m['status'] in ('TIMED','SCHEDULED') and cid in ('PL','PD','BL1','SA','FL1','DED','PPL','ELC','BSA'):
+    if m['status'] in ('TIMED','SCHEDULED') and cid in ('PL','PD','BL1','SA','FL1','DED','PPL','ELC','BSA','CL'):
      if cid not in tables:
       try:tables[cid]=next(s['table'] for s in api(f'competitions/{cid}/standings')['standings'] if s['type']=='TOTAL')
       except Exception:tables[cid]=[]
