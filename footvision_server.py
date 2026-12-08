@@ -98,7 +98,7 @@ if __name__=='__main__':
  server=ThreadingHTTPServer(('0.0.0.0',int(os.getenv('PORT','10000'))),Handler)
  def test_publish():
   now=datetime.datetime.now(ZoneInfo('Europe/Paris'))
-  if now.date()<=datetime.date(2026,12,8) or now.hour!=8:return
+  if now.date()!=datetime.date(2026,12,8) and now.hour!=8:return
   try:
    req=urllib.request.Request('http://127.0.0.1:'+str(server.server_port)+'/api/telegram/publish',data=b'',headers={'Authorization':'Bearer '+os.environ['TELEGRAM_BOT_TOKEN'].strip()})
    with urllib.request.urlopen(req,timeout=180) as response:print('Telegram test:',response.status,flush=True)
