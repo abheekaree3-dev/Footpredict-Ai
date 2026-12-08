@@ -39,7 +39,7 @@ class Handler(BaseHTTPRequestHandler):
   if self.path=='/health':
    self.send_response(200);self.end_headers();self.wfile.write(b'ok');return
   year=datetime.now(timezone.utc).year-(datetime.now(timezone.utc).month<7)
-  rows=[];stats=[];errors=[]
+  rows=[];stats=[];errors=[];records=[]
   for league in ('bl1','bl2'):
    try:
     predictions,losses=analyze(load(league,year-1)+load(league,year))
@@ -47,8 +47,11 @@ class Handler(BaseHTTPRequestHandler):
     for m,p in predictions:
      name=escape(m['team1']['teamName']+' — '+m['team2']['teamName'])
      date=escape(m['matchDateTimeUTC'][:10])
+     records.append(dict(match=name,date=date,league=league,probabilities=dict(zip(['1','N','2'],[round(v*100,2) for v in p]))))
      rows.append(f'<article data-p="{max(p)*100:.2f}" data-l="{league}"><small>{date} UTC · {league}</small><h3>{name}</h3>1 : {p[0]:.1%} · N : {p[1]:.1%} · 2 : {p[2]:.1%}</article>')
    except Exception as e:errors.append(league+': '+type(e).__name__)
+  if self.path.split('?')[0]=='/api/predictions':
+   self.send_response(503 if len(errors)==2 else 200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(json.dumps(dict(matches=records,stats=stats,errors=errors)).encode());return
   page='''<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FOOTRATING</title><style>body{background:#101820;color:#eee;font:16px system-ui;max-width:800px;margin:auto;padding:20px}article{padding:16px;background:#243440;margin:10px 0;border-radius:12px}h1{color:#65dfba}input,select{font-size:16px}</style><h1>FOOTRATING</h1><p>Modèle Elo indépendant · OpenLigaDB · Allemagne uniquement. Pas de Ligue des champions. Probabilités non calibrées, aucun gain garanti.</p><label>Championnat <select id="l"><option value="">Tous</option><option>bl1</option><option>bl2</option></select></label> <label>Minimum <input id="p" type="number" min="0" max="100" value="0"> %</label>'''
   page+='<p>'+escape(' | '.join(stats+errors))+'</p>'+(''.join(rows) or '<p>Aucune prévision disponible.</p>')
   page+="""<script>function f(){document.querySelectorAll('article').forEach(a=>a.hidden=(l.value&&a.dataset.l!==l.value)||+a.dataset.p<+p.value)}l.onchange=f;p.oninput=f;</script></html>"""
