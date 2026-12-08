@@ -71,7 +71,11 @@ class Handler(BaseHTTPRequestHandler):
    # Optional illustrated cards, using Telegram HTML links to team crests.
    # Text report remains the reliable fallback.
    # Render individual match posters with Pillow if available.
-   from PIL import Image,ImageDraw,ImageFont
+   try:from PIL import Image,ImageDraw,ImageFont
+   except ImportError:
+    import subprocess,sys
+    subprocess.run([sys.executable,'-m','pip','install','--disable-pip-version-check','Pillow==11.3.0'],check=True,timeout=90)
+    from PIL import Image,ImageDraw,ImageFont
    import io
    def font(n):
     try:return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',n)
