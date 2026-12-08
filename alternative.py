@@ -33,6 +33,8 @@ def analyze(matches):
   elif ready:predictions.append((m,p))
  return predictions,losses
 class Handler(BaseHTTPRequestHandler):
+ def do_HEAD(self):
+  self.send_response(200);self.send_header('Content-Type','text/html; charset=utf-8');self.end_headers()
  def do_GET(self):
   if self.path=='/health':
    self.send_response(200);self.end_headers();self.wfile.write(b'ok');return
