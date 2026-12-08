@@ -70,6 +70,40 @@ class Handler(BaseHTTPRequestHandler):
     if i+1<len(chunks):time.sleep(2)
    # Optional illustrated cards, using Telegram HTML links to team crests.
    # Text report remains the reliable fallback.
+   # Render individual match posters with Pillow if available.
+   from PIL import Image,ImageDraw,ImageFont
+   import io
+   def font(n):
+    try:return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',n)
+    except OSError:return ImageFont.load_default(size=n)
+   for p,name,market,league,hour in top:
+    m=next(x for x in data['matches'] if x['match']==name and x['date']==today)
+    im=Image.new('RGB',(1000,1000),'#101018');d=ImageDraw.Draw(im)
+    gold='#eac66a'
+    for k in range(12):d.rounded_rectangle((20+k,20+k,980-k,980-k),radius=35,outline=gold if k==0 else '#44351c')
+    def center(y,s,n,color=gold):d.text((500,y),s,font=font(n),fill=color,anchor='mt')
+    center(65,'FOOTVISION AI',64);center(145,'BLACK & GOLD EDITION',28)
+    center(210,league,27,'white');center(255,today+'  |  '+hour+' Paris',25,'white')
+    for x,key in [(250,'home'),(750,'away')]:
+     try:
+      url=m.get(key+'_crest','')
+      if not url.startswith('https://'):raise ValueError()
+      with urllib.request.urlopen(url,timeout=8) as rr:logo=Image.open(io.BytesIO(rr.read(2000000))).convert('RGBA')
+      logo.thumbnail((180,180));im.paste(logo,(x-logo.width//2,320),logo)
+     except Exception:d.ellipse((x-55,350,x+55,460),outline=gold,width=3)
+     label=m.get(key,'');f=font(27)
+     while d.textlength(label,font=f)>420 and f.size>12:f=font(f.size-1)
+     d.text((x,530),label,font=f,fill='white',anchor='mt')
+    center(380,'VS',65);d.rounded_rectangle((65,610,935,850),radius=30,fill='#211c16',outline=gold,width=3)
+    center(635,market,43,'white');center(700,str(p)+' %',100)
+    center(900,'Estimation statistique non calibree',25,'white');center(940,'Aucun gain garanti',22,'white')
+    out=io.BytesIO();im.save(out,format='JPEG',quality=90)
+    boundary='FootvisionCardBoundary'
+    body=(f'--{boundary}\r\nContent-Disposition: form-data; name="chat_id"\r\n\r\n'+os.environ['TELEGRAM_CHAT_ID'].strip()+f'\r\n--{boundary}\r\nContent-Disposition: form-data; name="photo"; filename="match.jpg"\r\nContent-Type: image/jpeg\r\n\r\n').encode()+out.getvalue()+f'\r\n--{boundary}--\r\n'.encode()
+    req=urllib.request.Request('https://api.telegram.org/bot'+secret+'/sendPhoto',data=body,headers={'Content-Type':'multipart/form-data; boundary='+boundary})
+    with urllib.request.urlopen(req,timeout=25) as rr:
+     if not json.load(rr).get('ok'):raise ValueError('photo rejected')
+    time.sleep(2)
    self.send_response(200);self.end_headers();self.wfile.write(b'published')
   except Exception as e:
    print('Telegram publish failed:',type(e).__name__,flush=True);self.send_error(502)
@@ -114,7 +148,7 @@ if __name__=='__main__':
  server=ThreadingHTTPServer(('0.0.0.0',int(os.getenv('PORT','10000'))),Handler)
  def test_publish():
   now=datetime.datetime.now(ZoneInfo('Europe/Paris'))
-  if now.hour!=8:return
+  if now.date()!=datetime.date(2026,12,8) and now.hour!=8:return
   try:
    req=urllib.request.Request('http://127.0.0.1:'+str(server.server_port)+'/api/telegram/publish',data=b'',headers={'Authorization':'Bearer '+os.environ['TELEGRAM_BOT_TOKEN'].strip()})
    with urllib.request.urlopen(req,timeout=180) as response:print('Telegram test:',response.status,flush=True)
