@@ -51,8 +51,7 @@ class Handler(BaseHTTPRequestHandler):
     p,name,market,league,hour=item
     return f'⚽ {unescape(name)}\n🏆 {league} • ⏰ {hour} Paris\n🎯 {market} — {p}%\n'+('🟩'*(p//10)+'⬜'*(10-p//10))
    lines=['🔥 TOP 5 — MATCHS DISTINCTS']+[fmt(x) for x in top[:5]]
-   if ranked:lines+=['📊 AUTRES MARCHÉS ≥ 70 %']+[f'{p}% • {unescape(name)} • {market} • {hour}' for p,name,market,league,hour in ranked if (p,name,market,league,hour) not in top[:5]][:20]
-   else:lines=[]
+   if not ranked:lines=[]
    if not lines:lines=['Aucune prévision vérifiée à 70 % ou plus.']
    message='⚡ FOOTVISION AI | PRÉDICTIONS DU JOUR — '+today+'\n\n'+'\n'.join(lines)+'\n\nEstimations non calibrées, aucun gain garanti.'
    payload=json.dumps({'chat_id':os.environ['TELEGRAM_CHAT_ID'].strip(),'text':message[:4000]}).encode()
