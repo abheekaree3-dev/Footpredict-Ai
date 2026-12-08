@@ -41,10 +41,20 @@ class Handler(BaseHTTPRequestHandler):
    for m in data['matches']:
     if m['date']==today:
      for market,p in (m.get('probabilities') or {}).items():
-      if isinstance(p,int) and p>=70:picks.append((p,m['match'],market))
-   lines=[f'{p}% | {name} | {market}' for p,name,market in sorted(picks,reverse=True)[:30]]
+      if isinstance(p,int) and p>=70:picks.append((p,m['match'],market,m['league'],m.get('hour','')))
+   from html import unescape
+   ranked=sorted(picks,reverse=True)
+   top=[];seen=set()
+   for item in ranked:
+    if item[1] not in seen:top.append(item);seen.add(item[1])
+   def fmt(item):
+    p,name,market,league,hour=item
+    return f'⚽ {unescape(name)}\n🏆 {league} • ⏰ {hour} Paris\n🎯 {market} — {p}%\n'+('🟩'*(p//10)+'⬜'*(10-p//10))
+   lines=['🔥 TOP 5 — MATCHS DISTINCTS']+[fmt(x) for x in top[:5]]
+   if ranked:lines+=['📊 AUTRES MARCHÉS ≥ 70 %']+[f'{p}% • {unescape(name)} • {market} • {hour}' for p,name,market,league,hour in ranked if (p,name,market,league,hour) not in top[:5]][:20]
+   else:lines=[]
    if not lines:lines=['Aucune prévision vérifiée à 70 % ou plus.']
-   message='FOOTVISION AI — '+today+'\n\n'+'\n'.join(lines)+'\n\nEstimations non calibrées, aucun gain garanti.'
+   message='⚡ FOOTVISION AI | PRÉDICTIONS DU JOUR — '+today+'\n\n'+'\n'.join(lines)+'\n\nEstimations non calibrées, aucun gain garanti.'
    payload=json.dumps({'chat_id':os.environ['TELEGRAM_CHAT_ID'].strip(),'text':message[:4000]}).encode()
    req=urllib.request.Request('https://api.telegram.org/bot'+secret+'/sendMessage',data=payload,headers={'Content-Type':'application/json'})
    with urllib.request.urlopen(req,timeout=25) as response:result=json.load(response)
@@ -74,7 +84,7 @@ class Handler(BaseHTTPRequestHandler):
     detail=escape(c['name']+' • '+local.strftime('%d/%m %H:%M')+' Paris • '+m['status']+result)
     labels=['1','N','2','+1,5 buts','+2,5 buts','BTTS','Score modal','1X','X2','12','-2,5 buts']
     body=''.join(f'<span>{k}<b>{v}{"%" if isinstance(v,int) else ""}</b></span>' for k,v in zip(labels,pred)) if pred else '<small>Pas de prévision disponible</small>'
-    records.append(dict(match=title,league=c['name'],date=str(local.date()),status=m['status'],probabilities=dict(zip(labels,pred)) if pred else None))
+    records.append(dict(match=title,league=c['name'],date=str(local.date()),hour=local.strftime('%H:%M'),status=m['status'],probabilities=dict(zip(labels,pred)) if pred else None))
     league_name=escape(c['name'],quote=True)
     cards.append(f'<article data-date="{local.date()}" data-league="{league_name}" data-max="{max(v for v in pred if isinstance(v,int)) if pred else 0}"><small>{detail}</small><h2>{logos} {title}</h2><section>{body}</section></article>')
   except Exception as e:errors.append('Source indisponible : '+(str(e.code) if isinstance(e,urllib.error.HTTPError) else type(e).__name__))
