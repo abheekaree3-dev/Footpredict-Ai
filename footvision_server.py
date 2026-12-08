@@ -70,6 +70,15 @@ class Handler(BaseHTTPRequestHandler):
     if i+1<len(chunks):time.sleep(2)
    # Optional illustrated cards, using Telegram HTML links to team crests.
    # Text report remains the reliable fallback.
+   combo=top[:3]
+   while len(combo)>=2 and math.prod(x[0]/100 for x in combo)<.8:combo=combo[:-1]
+   if len(combo)>=2:
+    estimate=math.prod(x[0]/100 for x in combo)*100
+    report='💎 FOOTVISION AI — COMBINÉ PREMIUM\n'+today+'\n\n'+'\n\n'.join(fmt(x) for x in combo)+f'\n\nProbabilité théorique : {estimate:.2f} %\nHypothèse d’indépendance, modèle non calibré. Aucun gain garanti.'
+    payload=json.dumps({'chat_id':os.environ['TELEGRAM_CHAT_ID'].strip(),'text':report}).encode()
+    req=urllib.request.Request('https://api.telegram.org/bot'+secret+'/sendMessage',data=payload,headers={'Content-Type':'application/json'})
+    with urllib.request.urlopen(req,timeout=25) as rr:
+     if not json.load(rr).get('ok'):raise ValueError('combo rejected')
    # Render individual match posters with Pillow if available.
    try:from PIL import Image,ImageDraw,ImageFont
    except ImportError:
