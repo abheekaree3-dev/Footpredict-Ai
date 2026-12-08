@@ -89,6 +89,34 @@ class Handler(BaseHTTPRequestHandler):
    def font(n):
     try:return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',n)
     except OSError:return ImageFont.load_default(size=n)
+   if len(combo)>=2:
+    im=Image.new('RGB',(1000,1200),'#101018');d=ImageDraw.Draw(im);gold='#eac66a'
+    d.rounded_rectangle((20,20,980,1180),radius=35,outline=gold,width=5)
+    def ct(y,s,n,color=gold):d.text((500,y),s,font=font(n),fill=color,anchor='mt')
+    ct(55,'FOOTVISION AI',64);ct(135,'COMBINE PREMIUM',38);ct(190,today,26,'white')
+    for i,(p,name,market,league,hour) in enumerate(combo):
+     y=245+i*225
+     d.rounded_rectangle((45,y,955,y+205),radius=24,fill='#211c16',outline=gold,width=2)
+     m=next(x for x in data['matches'] if x['match']==name and x['date']==today)
+     for x,key in [(180,'home'),(820,'away')]:
+      try:
+       url=m.get(key+'_crest') or ''
+       if not url.startswith('https://'):raise ValueError()
+       with urllib.request.urlopen(url,timeout=8) as rr:logo=Image.open(io.BytesIO(rr.read(2000000))).convert('RGBA')
+       logo.thumbnail((75,75));im.paste(logo,(x-logo.width//2,y+12),logo)
+      except Exception:pass
+      label=m.get(key,'');f=font(23)
+      while d.textlength(label,font=f)>250 and f.size>12:f=font(f.size-1)
+      d.text((x,y+95),label,font=f,fill='white',anchor='mt')
+     ct(y+35,'VS',34);ct(y+90,hour+' Paris',22,'white');ct(y+145,market+'  |  '+str(p)+' %',35)
+    ct(940,'PROBABILITE THEORIQUE',30);ct(980,f'{estimate:.2f} %',76)
+    ct(1080,'Modele non calibre - independance supposee',23,'white');ct(1120,'Aucun gain garanti',23,'white')
+    out=io.BytesIO();im.save(out,format='JPEG',quality=92)
+    boundary='FootvisionComboBoundary'
+    body=(f'--{boundary}\r\nContent-Disposition: form-data; name="chat_id"\r\n\r\n'+os.environ['TELEGRAM_CHAT_ID'].strip()+f'\r\n--{boundary}\r\nContent-Disposition: form-data; name="photo"; filename="combo.jpg"\r\nContent-Type: image/jpeg\r\n\r\n').encode()+out.getvalue()+f'\r\n--{boundary}--\r\n'.encode()
+    req=urllib.request.Request('https://api.telegram.org/bot'+secret+'/sendPhoto',data=body,headers={'Content-Type':'multipart/form-data; boundary='+boundary})
+    with urllib.request.urlopen(req,timeout=25) as rr:
+     if not json.load(rr).get('ok'):raise ValueError('combo photo rejected')
    for p,name,market,league,hour in top:
     m=next(x for x in data['matches'] if x['match']==name and x['date']==today)
     im=Image.new('RGB',(1000,1000),'#101018');d=ImageDraw.Draw(im)
