@@ -1,5 +1,5 @@
 from zoneinfo import ZoneInfo
-import hmac,os,json,urllib.request,urllib.error,math,time,datetime
+import threading,hmac,os,json,urllib.request,urllib.error,math,time,datetime
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from html import escape
 cache={}
@@ -85,4 +85,12 @@ class Handler(BaseHTTPRequestHandler):
 if __name__=='__main__':
  assert predict(1,1)[0]==predict(1,1)[2]
  assert abs(predict(1,1)[4]+predict(1,1)[10]-100)<=1
- ThreadingHTTPServer(('0.0.0.0',int(os.getenv('PORT','10000'))),Handler).serve_forever()
+ server=ThreadingHTTPServer(('0.0.0.0',int(os.getenv('PORT','10000'))),Handler)
+ def test_publish():
+  if str(datetime.datetime.now(ZoneInfo('Europe/Paris')).date())!='2026-12-08':return
+  try:
+   req=urllib.request.Request('http://127.0.0.1:'+str(server.server_port)+'/api/telegram/publish',data=b'',headers={'Authorization':'Bearer '+os.environ['TELEGRAM_BOT_TOKEN'].strip()})
+   with urllib.request.urlopen(req,timeout=180) as response:print('Telegram test:',response.status,flush=True)
+  except Exception as e:print('Telegram test failed:',type(e).__name__,flush=True)
+ threading.Thread(target=test_publish,daemon=True).start()
+ server.serve_forever()
