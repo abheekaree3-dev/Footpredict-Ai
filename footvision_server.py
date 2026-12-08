@@ -50,14 +50,24 @@ class Handler(BaseHTTPRequestHandler):
    def fmt(item):
     p,name,market,league,hour=item
     return f'⚽ {unescape(name)}\n🏆 {league} • ⏰ {hour} Paris\n🎯 {market} — {p}%\n'+('🟩'*(p//10)+'⬜'*(10-p//10))
-   lines=['🔥 TOP 5 — MATCHS DISTINCTS']+[fmt(x) for x in top[:5]]
+   lines=[fmt(x) for x in top]
    if not ranked:lines=[]
    if not lines:lines=['Aucune prévision vérifiée à 70 % ou plus.']
-   message='⚡ FOOTVISION AI | PRÉDICTIONS DU JOUR — '+today+'\n\n'+'\n'.join(lines)+'\n\nEstimations non calibrées, aucun gain garanti.'
-   payload=json.dumps({'chat_id':os.environ['TELEGRAM_CHAT_ID'].strip(),'text':message[:4000]}).encode()
-   req=urllib.request.Request('https://api.telegram.org/bot'+secret+'/sendMessage',data=payload,headers={'Content-Type':'application/json'})
-   with urllib.request.urlopen(req,timeout=25) as response:result=json.load(response)
-   if not result.get('ok'):raise ValueError('telegram rejected')
+   header='⚡ FOOTVISION AI | PRÉDICTIONS DU JOUR — '+today
+   footer='\n\nEstimations non calibrées, aucun gain garanti.'
+   chunks=[];part=''
+   for line in lines:
+    if len((part+'\n\n'+line).encode('utf-16-le'))//2>3400:
+     chunks.append(part);part=''
+    part+=( '\n\n' if part else '')+line
+   if part:chunks.append(part)
+   for i,part in enumerate(chunks):
+    message=header+f' • {i+1}/{len(chunks)}\n\n'+part+footer
+    payload=json.dumps({'chat_id':os.environ['TELEGRAM_CHAT_ID'].strip(),'text':message}).encode()
+    req=urllib.request.Request('https://api.telegram.org/bot'+secret+'/sendMessage',data=payload,headers={'Content-Type':'application/json'})
+    with urllib.request.urlopen(req,timeout=25) as response:result=json.load(response)
+    if not result.get('ok'):raise ValueError('telegram rejected')
+    if i+1<len(chunks):time.sleep(2)
    self.send_response(200);self.end_headers();self.wfile.write(b'published')
   except Exception as e:
    print('Telegram publish failed:',type(e).__name__,flush=True);self.send_error(502)
