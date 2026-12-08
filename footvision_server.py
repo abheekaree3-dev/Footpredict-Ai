@@ -68,6 +68,8 @@ class Handler(BaseHTTPRequestHandler):
     with urllib.request.urlopen(req,timeout=25) as response:result=json.load(response)
     if not result.get('ok'):raise ValueError('telegram rejected')
     if i+1<len(chunks):time.sleep(2)
+   # Optional illustrated cards, using Telegram HTML links to team crests.
+   # Text report remains the reliable fallback.
    self.send_response(200);self.end_headers();self.wfile.write(b'published')
   except Exception as e:
    print('Telegram publish failed:',type(e).__name__,flush=True);self.send_error(502)
@@ -93,7 +95,7 @@ class Handler(BaseHTTPRequestHandler):
     detail=escape(c['name']+' • '+local.strftime('%d/%m %H:%M')+' Paris • '+m['status']+result)
     labels=['1','N','2','+1,5 buts','+2,5 buts','BTTS','Score modal','1X','X2','12','-2,5 buts']
     body=''.join(f'<span>{k}<b>{v}{"%" if isinstance(v,int) else ""}</b></span>' for k,v in zip(labels,pred)) if pred else '<small>Pas de prévision disponible</small>'
-    records.append(dict(match=title,league=c['name'],date=str(local.date()),hour=local.strftime('%H:%M'),status=m['status'],probabilities=dict(zip(labels,pred)) if pred else None))
+    records.append(dict(home=h['name'],away=a['name'],home_crest=h.get('crest'),away_crest=a.get('crest'),match=title,league=c['name'],date=str(local.date()),hour=local.strftime('%H:%M'),status=m['status'],probabilities=dict(zip(labels,pred)) if pred else None))
     def club(t):
      crest=str(t.get('crest') or '')
      img='<img loading="lazy" alt="" src="'+escape(crest,quote=True)+'">' if crest.startswith('https://') else '<i>⚽</i>'
