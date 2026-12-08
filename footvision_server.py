@@ -1,5 +1,5 @@
 from zoneinfo import ZoneInfo
-import os,json,urllib.request,urllib.error,math,time,datetime
+import hmac,os,json,urllib.request,urllib.error,math,time,datetime
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from html import escape
 cache={}
@@ -28,6 +28,30 @@ def rates(rows,home,away):
 class Handler(BaseHTTPRequestHandler):
  def do_HEAD(self):
   self.send_response(200);self.end_headers()
+ def do_POST(self):
+  secret=os.getenv('TELEGRAM_BOT_TOKEN','').strip()
+  if self.path!='/api/telegram/publish' or not secret or not hmac.compare_digest(self.headers.get('Authorization',''),'Bearer '+secret):
+   self.send_error(403);return
+  try:
+   port=int(os.getenv('PORT','10000'))
+   with urllib.request.urlopen(f'http://127.0.0.1:{port}/api/predictions',timeout=120) as response:data=json.load(response)
+   today=str(datetime.datetime.now(ZoneInfo('Europe/Paris')).date())
+   if data.get('errors'):raise ValueError('source unavailable')
+   picks=[]
+   for m in data['matches']:
+    if m['date']==today:
+     for market,p in (m.get('probabilities') or {}).items():
+      if isinstance(p,int) and p>=70:picks.append((p,m['match'],market))
+   lines=[f'{p}% | {name} | {market}' for p,name,market in sorted(picks,reverse=True)[:30]]
+   if not lines:lines=['Aucune prévision vérifiée à 70 % ou plus.']
+   message='FOOTVISION AI — '+today+'\n\n'+'\n'.join(lines)+'\n\nEstimations non calibrées, aucun gain garanti.'
+   payload=json.dumps({'chat_id':os.environ['TELEGRAM_CHAT_ID'].strip(),'text':message[:4000]}).encode()
+   req=urllib.request.Request('https://api.telegram.org/bot'+secret+'/sendMessage',data=payload,headers={'Content-Type':'application/json'})
+   with urllib.request.urlopen(req,timeout=25) as response:result=json.load(response)
+   if not result.get('ok'):raise ValueError('telegram rejected')
+   self.send_response(200);self.end_headers();self.wfile.write(b'published')
+  except Exception as e:
+   print('Telegram publish failed:',type(e).__name__,flush=True);self.send_error(502)
  def do_GET(self):
   if self.path=='/health':
    self.send_response(200);self.end_headers();self.wfile.write(b'ok');return
