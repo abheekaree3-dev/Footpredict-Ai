@@ -55,20 +55,19 @@ class Handler(BaseHTTPRequestHandler):
     if item[1] not in seen:top.append(item);seen.add(item[1])
    def fmt(item):
     p,name,market,league,hour=item
-    return f'⚽ {unescape(name)}\n🏆 {league} • ⏰ {hour} Paris\n🎯 {market} — {p}%\n'+('🟩'*(p//10)+'⬜'*(10-p//10))
+    return f'⚽ <b>{escape(unescape(name))}</b>\n{escape(league)} · {escape(hour)} 🇫🇷\n🎯 {escape(market)}  |  <b>{p} %</b>'
    lines=[fmt(x) for x in top]
-   if not ranked:lines=[]
-   if not lines:lines=['Aucune prévision vérifiée à 70 % ou plus.']
+   if not lines:lines=['Aucune sélection au seuil de 70 % aujourd’hui.']
    def send_text(message):
-    payload=json.dumps({'chat_id':os.environ['TELEGRAM_CHAT_ID'].strip(),'text':message,'disable_web_page_preview':True}).encode()
+    payload=json.dumps({'chat_id':os.environ['TELEGRAM_CHAT_ID'].strip(),'text':message,'parse_mode':'HTML','disable_web_page_preview':True}).encode()
     request=urllib.request.Request('https://api.telegram.org/bot'+secret+'/sendMessage',data=payload,headers={'Content-Type':'application/json'})
     with urllib.request.urlopen(request,timeout=25) as rr:
      if not json.load(rr).get('ok'):raise ValueError('message rejected')
-   greetings=['Yo la team ! Ça dit quoi ? 🔥','Salut la famille ! Prêts pour le foot ? ⚽','Hello la team FOOTVISION ! 💙']
+   greetings=['Yo la team ! Ça dit quoi ? 🔥','Salut la famille ! On se retrouve pour une nouvelle journée de foot ⚽','Hello la team ! Au programme aujourd’hui : du foot et des stats 💙','Bien ou quoi la team ? 👊','Yo les passionnés ! Prêts pour les matchs du jour ?','Salut tout le monde ! On fait le point sur les affiches du jour 👀','Bon réveil la famille FOOTVISION ! ☀️']
    greeting=greetings[datetime.date.fromisoformat(today).toordinal()%len(greetings)]
-   send_text(greeting+'\n\nVoici les analyses FOOTVISION AI du jour. Place aux statistiques ! 👀')
-   intro='📊 LES PICKS DU JOUR\n\n'
-   footer='\n\n🔗 https://footvision-ai-s79k.onrender.com\n⚠️ Probabilités estimées, non calibrées. Aucun gain garanti.'
+   send_text('<b>'+greeting+'</b>\n\nLes analyses du jour sont disponibles. On regarde les chiffres ensemble !')
+   intro='🏆 <b>FOOTVISION AI | LES PICKS DU JOUR</b>\n'+datetime.date.fromisoformat(today).strftime('%d/%m/%Y')+'\n━━━━━━━━━━━━━━\n\n'
+   footer='\n\n━━━━━━━━━━━━━━\n🔗 <a href="https://footvision-ai-s79k.onrender.com">Toutes les analyses</a>\n<i>Estimations non calibrées. Aucun gain garanti.</i>'
    send_text(intro+'\n\n'.join(lines[:10])+footer)
    combo=top[:3]
    while len(combo)>=2 and math.prod(x[0]/100 for x in combo)<.8:combo=combo[:-1]
