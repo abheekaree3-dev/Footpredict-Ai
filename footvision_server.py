@@ -59,10 +59,21 @@ class Handler(BaseHTTPRequestHandler):
    lines=[fmt(x) for x in top]
    if not ranked:lines=[]
    if not lines:lines=['Aucune prévision vérifiée à 70 % ou plus.']
+   def send_text(message):
+    payload=json.dumps({'chat_id':os.environ['TELEGRAM_CHAT_ID'].strip(),'text':message,'disable_web_page_preview':True}).encode()
+    request=urllib.request.Request('https://api.telegram.org/bot'+secret+'/sendMessage',data=payload,headers={'Content-Type':'application/json'})
+    with urllib.request.urlopen(request,timeout=25) as rr:
+     if not json.load(rr).get('ok'):raise ValueError('message rejected')
+   greetings=['Yo la team ! Ça dit quoi ? 🔥','Salut la famille ! Prêts pour le foot ? ⚽','Hello la team FOOTVISION ! 💙']
+   greeting=greetings[datetime.date.fromisoformat(today).toordinal()%len(greetings)]
+   send_text(greeting+'\n\nVoici les analyses FOOTVISION AI du jour. Place aux statistiques ! 👀')
+   intro='📊 LES PICKS DU JOUR\n\n'
+   footer='\n\n🔗 https://footvision-ai-s79k.onrender.com\n⚠️ Probabilités estimées, non calibrées. Aucun gain garanti.'
+   send_text(intro+'\n\n'.join(lines[:10])+footer)
    combo=top[:3]
    while len(combo)>=2 and math.prod(x[0]/100 for x in combo)<.8:combo=combo[:-1]
    if len(combo)<2:
-    self.send_response(200);self.end_headers();self.wfile.write(b'no qualifying combo');return
+    self.send_response(200);self.end_headers();published_days.add(today);self.wfile.write(b'published without combo');return
    estimate=math.prod(x[0]/100 for x in combo)*100
    # Render individual match posters with Pillow if available.
    try:from PIL import Image,ImageDraw,ImageFont
