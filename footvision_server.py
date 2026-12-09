@@ -160,11 +160,14 @@ if __name__=='__main__':
  server=ThreadingHTTPServer(('0.0.0.0',int(os.getenv('PORT','10000'))),Handler)
  def test_publish():
   now=datetime.datetime.now(ZoneInfo('Europe/Paris'))
-  # One-time deployment test of the new Telegram format.
-  time.sleep(3)
+  if now.hour!=8 or str(now.date()) in published_days:return
   try:
    req=urllib.request.Request('http://127.0.0.1:'+str(server.server_port)+'/api/telegram/publish',data=b'',headers={'Authorization':'Bearer '+os.environ['TELEGRAM_BOT_TOKEN'].strip()})
    with urllib.request.urlopen(req,timeout=180) as response:print('Telegram test:',response.status,flush=True)
   except Exception as e:print('Telegram test failed:',type(e).__name__,flush=True)
- threading.Thread(target=test_publish,daemon=True).start()
+ def daily_loop():
+  while True:
+   test_publish()
+   time.sleep(60)
+ threading.Thread(target=daily_loop,daemon=True).start()
  server.serve_forever()
