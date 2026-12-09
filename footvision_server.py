@@ -69,6 +69,8 @@ class Handler(BaseHTTPRequestHandler):
    intro='🏆 <b>FOOTVISION AI | LES PICKS DU JOUR</b>\n'+datetime.date.fromisoformat(today).strftime('%d/%m/%Y')+'\n━━━━━━━━━━━━━━\n\n'
    footer='\n\n━━━━━━━━━━━━━━\n🔗 <a href="https://footvision-ai-s79k.onrender.com">Toutes les analyses</a>\n<i>Estimations non calibrées. Aucun gain garanti.</i>'
    send_text(intro+'\n\n'.join(lines[:10])+footer)
+   published_days.add(today)
+   print('Telegram text published:',today,flush=True)
    combo=top[:3]
    while len(combo)>=2 and math.prod(x[0]/100 for x in combo)<.8:combo=combo[:-1]
    if len(combo)<2:
@@ -158,7 +160,8 @@ if __name__=='__main__':
  server=ThreadingHTTPServer(('0.0.0.0',int(os.getenv('PORT','10000'))),Handler)
  def test_publish():
   now=datetime.datetime.now(ZoneInfo('Europe/Paris'))
-  if now.hour!=8:return
+  # One-time deployment test of the new Telegram format.
+  time.sleep(3)
   try:
    req=urllib.request.Request('http://127.0.0.1:'+str(server.server_port)+'/api/telegram/publish',data=b'',headers={'Authorization':'Bearer '+os.environ['TELEGRAM_BOT_TOKEN'].strip()})
    with urllib.request.urlopen(req,timeout=180) as response:print('Telegram test:',response.status,flush=True)
