@@ -34,9 +34,13 @@ def european_matches(today,end):
    key='espn:'+slug+str(today)
    if key in cache and time.time()-cache[key][0]<900:events=cache[key][1]
    else:
-    start=today-datetime.timedelta(days=150)
-    url=f'https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={start:%Y%m%d}-{end:%Y%m%d}&limit=1000'
-    with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'FOOTVISION/5.0'}),timeout=15) as rr:events=json.load(rr)['events']
+    events=[]
+    start=today-datetime.timedelta(days=120)
+    while start<=end:
+     stop=min(start+datetime.timedelta(days=29),end)
+     url=f'https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={start:%Y%m%d}-{stop:%Y%m%d}&limit=100'
+     with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept':'application/json'}),timeout=12) as rr:events.extend(json.load(rr)['events'])
+     start=stop+datetime.timedelta(days=1)
     cache[key]=(time.time(),events)
    rows={}
    for e in events:
@@ -57,7 +61,7 @@ def european_matches(today,end):
     st=e['status']['type']['name'];status={'STATUS_SCHEDULED':'TIMED','STATUS_FINAL':'FINISHED','STATUS_POSTPONED':'POSTPONED'}.get(st,st)
     score=dict(home=int(h['score']),away=int(a['score'])) if status=='FINISHED' else dict(home=None,away=None)
     result.append(dict(id='espn-'+e['id'],utcDate=e['date'],competition=dict(code=code,name=name),homeTeam=team(h),awayTeam=team(a),status=status,score=dict(fullTime=score),europe_pred=rates(list(rows.values()),h['team']['id'],a['team']['id'])))
-  except Exception as e:print('European source unavailable:',slug,type(e).__name__,flush=True)
+  except Exception as e:print('European source unavailable:',slug,type(e).__name__,getattr(e,'code',''),flush=True)
  return result
 class Handler(BaseHTTPRequestHandler):
  def do_HEAD(self):
