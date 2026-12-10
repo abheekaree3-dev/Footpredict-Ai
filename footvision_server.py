@@ -27,6 +27,38 @@ def rates(rows,home,away):
  h,a=team(home),team(away)
  if not h or not a:return None
  return predict(max(.15,(h[0]+a[1])/2*1.1),max(.15,(a[0]+h[1])/2*.9))
+def european_matches(today,end):
+ result=[]
+ for slug,code,name in [('uefa.europa','EL','UEFA Europa League'),('uefa.europa.conf','ECL','UEFA Conference League')]:
+  try:
+   key='espn:'+slug+str(today)
+   if key in cache and time.time()-cache[key][0]<900:events=cache[key][1]
+   else:
+    start=today-datetime.timedelta(days=150)
+    url=f'https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={start:%Y%m%d}-{end:%Y%m%d}&limit=1000'
+    with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'FOOTVISION/5.0'}),timeout=15) as rr:events=json.load(rr)['events']
+    cache[key]=(time.time(),events)
+   rows={}
+   for e in events:
+    if e['status']['type']['name']!='STATUS_FINAL':continue
+    if datetime.datetime.fromisoformat(e['date'].replace('Z','+00:00')).astimezone(ZoneInfo('Europe/Paris')).date()>=today:continue
+    cs=e['competitions'][0]['competitors']
+    if len(cs)!=2:continue
+    for t,o in [(cs[0],cs[1]),(cs[1],cs[0])]:
+     k=t['team']['id']; row=rows.setdefault(k,dict(team=dict(id=k),playedGames=0,goalsFor=0,goalsAgainst=0))
+     row['playedGames']+=1;row['goalsFor']+=int(t['score']);row['goalsAgainst']+=int(o['score'])
+   for e in events:
+    day=datetime.datetime.fromisoformat(e['date'].replace('Z','+00:00')).astimezone(ZoneInfo('Europe/Paris')).date()
+    if not today<=day<=end:continue
+    cs=e['competitions'][0]['competitors']
+    h=next(t for t in cs if t['homeAway']=='home');a=next(t for t in cs if t['homeAway']=='away')
+    def team(t):
+     x=t['team'];return dict(id=x['id'],name=x['displayName'],shortName=x.get('shortDisplayName'),crest=x.get('logo'))
+    st=e['status']['type']['name'];status={'STATUS_SCHEDULED':'TIMED','STATUS_FINAL':'FINISHED','STATUS_POSTPONED':'POSTPONED'}.get(st,st)
+    score=dict(home=int(h['score']),away=int(a['score'])) if status=='FINISHED' else dict(home=None,away=None)
+    result.append(dict(id='espn-'+e['id'],utcDate=e['date'],competition=dict(code=code,name=name),homeTeam=team(h),awayTeam=team(a),status=status,score=dict(fullTime=score),europe_pred=rates(list(rows.values()),h['team']['id'],a['team']['id'])))
+  except Exception as e:print('European source unavailable:',slug,type(e).__name__,flush=True)
+ return result
 class Handler(BaseHTTPRequestHandler):
  def do_HEAD(self):
   self.send_response(200);self.end_headers()
@@ -126,9 +158,13 @@ class Handler(BaseHTTPRequestHandler):
   today=datetime.datetime.now(ZoneInfo('Europe/Paris')).date();end=today+datetime.timedelta(days=3)
   try:
    matches=api(f'matches?dateFrom={today}&dateTo={end}')['matches']
+   extra=european_matches(today,end)
+   if extra:
+    codes={m['competition']['code'] for m in extra}
+    matches=[m for m in matches if m['competition']['code'] not in codes]+extra
    tables={}
    for m in sorted(matches,key=lambda x:x['utcDate']):
-    c=m['competition'];h=m['homeTeam'];a=m['awayTeam'];cid=c['code'];pred=None
+    c=m['competition'];h=m['homeTeam'];a=m['awayTeam'];cid=c['code'];pred=m.get('europe_pred')
     if m['status'] in ('TIMED','SCHEDULED') and cid in ('PL','PD','BL1','SA','FL1','DED','PPL','ELC','BSA','CL'):
      if cid not in tables:
       try:tables[cid]=[r for s in api(f'competitions/{cid}/standings')['standings'] if s['type']=='TOTAL' for r in s['table']]
