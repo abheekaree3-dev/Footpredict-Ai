@@ -1,0 +1,20 @@
+name: FOOTVISION morning
+on:
+  schedule:
+    - cron: '0 6,7 * * *'
+  workflow_dispatch:
+concurrency:
+  group: footvision-morning
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish at Paris morning time
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = schedule ] && [ "$(TZ=Europe/Paris date +%H)" != 08 ]; then exit 0; fi
+          test -n "$TELEGRAM_BOT_TOKEN"
+          curl --fail --silent --show-error --max-time 240 -X POST -H "Authorization: Bearer $TELEGRAM_BOT_TOKEN" https://footvision-ai-s79k.onrender.com/api/telegram/publish
