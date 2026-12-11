@@ -1,20 +1,101 @@
-name: FOOTVISION morning
+name: FOOTVISION daily Telegram
 on:
   schedule:
     - cron: '0 6,7 * * *'
+    - cron: '30 21,22 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/footvision-morning.yml']
+permissions:
+  contents: write
 concurrency:
-  group: footvision-morning
+  group: footvision-telegram
   cancel-in-progress: false
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
-      - name: Publish at Paris morning time
+      - name: Claim date and publish only on schedule
         env:
+          GH_TOKEN: ${{ github.token }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          EVENT: ${{ github.event_name }}
         run: |
-          if [ "$EVENT" = schedule ] && [ "$(TZ=Europe/Paris date +%H)" != 08 ]; then exit 0; fi
-          test -n "$TELEGRAM_BOT_TOKEN"
-          curl --fail --silent --show-error --max-time 240 -X POST -H "Authorization: Bearer $TELEGRAM_BOT_TOKEN" https://footvision-ai-s79k.onrender.com/api/telegram/publish
+          python - <<'PY'
+          import base64, datetime, json, os, urllib.error, urllib.request
+          from zoneinfo import ZoneInfo
+          PARIS=ZoneInfo('Europe/Paris')
+          STATE='footvision-telegram-state'
+          SERVER='https://footvision-ai-s79k.onrender.com'
+          def get(url, headers=None, data=None, method=None, timeout=20):
+              request=urllib.request.Request(url, data=data, headers=headers or {}, method=method)
+              with urllib.request.urlopen(request, timeout=timeout) as response:
+                  return response.read()
+          def state_api(path, action, payload=None):
+              url='https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/contents/telegram-state/'+path
+              headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'}
+              if action=='GET': url+='?ref='+STATE
+              return json.loads(get(url, headers, json.dumps(payload).encode() if payload else None, action))
+          def read_state(path):
+              try:
+                  wrapper=state_api(path,'GET')
+              except urllib.error.HTTPError as error:
+                  if error.code==404:return None
+                  raise
+              return json.loads(base64.b64decode(wrapper['content']))
+          def create_state(path, payload):
+              try:
+                  state_api(path,'PUT',{'message':'Record FOOTVISION scheduler state [skip render]','branch':STATE,
+                      'content':base64.b64encode(json.dumps(payload).encode()).decode()})
+              except (urllib.error.HTTPError, TimeoutError, urllib.error.URLError):
+                  # A concurrent creation or an ambiguous write must never authorize a send.
+                  if read_state(path) is not None:return False
+                  raise
+              return True
+          def mode_at(now):
+              if now.hour==8:return 'morning'
+              if now.hour==23 and now.minute>=30:return 'recap'
+              return None
+          def make_post(today, mode, receipt):
+              headers={'Authorization':'Bearer '+os.environ['TELEGRAM_BOT_TOKEN'],
+                  'X-Footvision-Date':today,'X-Footvision-Mode':mode,'Content-Type':'application/json'}
+              return json.loads(get(SERVER+'/api/telegram/publish', headers, json.dumps(receipt or {}).encode(), 'POST', 230))
+          def main():
+              event=os.environ['GITHUB_EVENT_NAME']
+              if event!='schedule':
+                  d=datetime.datetime.fromisoformat('2026-07-01T06:00:00+00:00').astimezone(PARIS)
+                  assert mode_at(d)=='morning' and mode_at(d.replace(hour=23,minute=29)) is None
+                  assert mode_at(d.replace(hour=23,minute=30))=='recap'
+                  path='probe-'+os.environ['GITHUB_RUN_ID']+'.json'
+                  probe={'no_telegram':True}
+                  create_state(path,probe)
+                  assert read_state(path)==probe and not create_state(path,probe)
+                  print('Read/write and duplicate-claim check passed. No Telegram call.')
+                  return
+              now=datetime.datetime.now(PARIS); mode=mode_at(now)
+              if not mode:return
+              today=now.date().isoformat()
+              receipt=read_state(today+'-picks.json') if mode=='recap' else None
+              if mode=='recap' and not (receipt and receipt.get('picks')):
+                  print('No confirmed morning selections to settle; no send.')
+                  return
+              if not os.environ.get('TELEGRAM_BOT_TOKEN'):raise RuntimeError('Telegram secret not configured')
+              if get(SERVER+'/health',timeout=100)!=b'ok; telegram=workflow-only':
+                  raise RuntimeError('Render cutover not live; no send attempted')
+              if not create_state(today+'-'+mode+'.json',{'date':today,'type':mode,'run':os.environ['GITHUB_RUN_ID']}):
+                  print('Publication already reserved; no repeat.')
+                  return
+              try:
+                  reply=make_post(today,mode,receipt)
+                  assert reply.get('mode')==mode and reply.get('date')==today and type(reply['message_id']) is int
+              except Exception as error:
+                  raise RuntimeError('Send outcome not confirmed; claim retained. Inspect private Render logs before any retry.') from None
+              if mode=='morning':
+                  if not create_state(today+'-picks.json',{'date':today,'picks':reply['picks']}):
+                      raise RuntimeError('Morning receipt already exists: investigate, do not resend.')
+                  print('Morning text accepted by Telegram. Poster: '+reply['combo_status'])
+              else:
+                  print('Evening recap accepted by Telegram.')
+          if __name__=='__main__':main()
+          PY
