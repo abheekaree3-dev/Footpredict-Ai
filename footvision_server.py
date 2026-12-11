@@ -1,10 +1,14 @@
 from zoneinfo import ZoneInfo
 import threading,hmac,os,json,urllib.request,urllib.error,math,time,datetime
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-from html import escape
+from html import escape,unescape
 cache={}
 publish_lock=threading.Lock()
 published_days=set()
+PARIS=ZoneInfo('Europe/Paris')
+
+def settle_pick(market, home, away):
+ return {'1':home>away,'N':home==away,'2':home<away,'+1,5 buts':home+away>=2,'+2,5 buts':home+away>=3,'BTTS':home>0 and away>0,'1X':home>=away,'X2':home<=away,'12':home!=away,'-2,5 buts':home+away<=2}.get(market)
 def api(path):
  t=time.time()
  if path in cache and t-cache[path][0]<900:return cache[path][1]
@@ -66,22 +70,56 @@ def european_matches(today,end):
 class Handler(BaseHTTPRequestHandler):
  def do_HEAD(self):
   self.send_response(200);self.end_headers()
+ def reply_json(self, payload):
+  self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(json.dumps(payload).encode())
  def do_POST(self):
   secret=os.getenv('TELEGRAM_BOT_TOKEN','').strip()
   if self.path!='/api/telegram/publish' or not secret or not hmac.compare_digest(self.headers.get('Authorization',''),'Bearer '+secret):
    self.send_error(403);return
+  now=datetime.datetime.now(PARIS)
+  today=now.date().isoformat()
+  mode=self.headers.get('X-Footvision-Mode')
+  if self.headers.get('X-Footvision-Date')!=today or not ((mode=='morning' and now.hour==8) or (mode=='recap' and now.hour==23 and now.minute>=30)):
+   self.send_error(409,'Outside Paris publication window');return
+  key=(today,mode)
   if not publish_lock.acquire(blocking=False):
    self.send_error(409);return
   try:
    port=int(os.getenv('PORT','10000'))
    with urllib.request.urlopen(f'http://127.0.0.1:{port}/api/predictions',timeout=120) as response:data=json.load(response)
-   today=str(datetime.datetime.now(ZoneInfo('Europe/Paris')).date())
-   if today in published_days:
-    self.send_response(200);self.end_headers();self.wfile.write(b'already published');return
+   if key in published_days:
+    self.send_error(409,'Publication already attempted');return
    if data.get('errors'):raise ValueError('source unavailable')
+   def send_text(message):
+    payload=json.dumps({'chat_id':os.environ['TELEGRAM_CHAT_ID'].strip(),'text':message,'parse_mode':'HTML','disable_web_page_preview':True}).encode()
+    request=urllib.request.Request('https://api.telegram.org/bot'+secret+'/sendMessage',data=payload,headers={'Content-Type':'application/json'})
+    with urllib.request.urlopen(request,timeout=25) as rr:reply=json.load(rr)
+    if not reply.get('ok') or type(reply.get('result',{}).get('message_id')) is not int:raise ValueError('message rejected or not confirmed')
+    return reply['result']['message_id']
+   if mode=='recap':
+    size=int(self.headers.get('Content-Length','0'))
+    if not 0<size<=16000:raise ValueError('invalid recap input')
+    receipt=json.loads(self.rfile.read(size))
+    if receipt.get('date')!=today or not isinstance(receipt.get('picks'),list) or not 1<=len(receipt['picks'])<=10:raise ValueError('no archived picks')
+    results={str(m['match_id']):m for m in data['matches'] if m.get('date')==today}
+    lines=[];wins=0;settled=0
+    for p in receipt['picks']:
+     m=results.get(str(p['id']),{});score=m.get('final_score') or {}
+     home,away=score.get('home'),score.get('away')
+     final=m.get('status')=='FINISHED' and type(home) is int and type(away) is int
+     won=settle_pick(p['market'],home,away) if final else None
+     if won is not None:settled+=1;wins+=int(won)
+     label='✅ Réussi' if won is True else '❌ Raté' if won is False else '⏳ En attente'
+     ft=f' · {home}–{away}' if final else ''
+     lines.append(f"{label} | {escape(str(p['name'])[:180])}{ft} · {escape(str(p['market'])[:32])}")
+    tally=f"{wins}/{settled} réussis · {len(lines)-settled} en attente" if settled else f"Aucun résultat confirmé · {len(lines)} en attente"
+    published_days.add(key)
+    msgid=send_text('🌙 <b>FOOTVISION AI | BILAN DU JOUR</b>\n'+now.strftime('%d/%m/%Y')+'\n\n'+tally+'\n\n'+'\n'.join(lines))
+    print('Telegram recap published:',today,'message_id',msgid,flush=True)
+    self.reply_json({'date':today,'mode':mode,'message_id':msgid});return
    picks=[]
    for m in data['matches']:
-    if m['date']==today and m['hour']>datetime.datetime.now(ZoneInfo('Europe/Paris')).strftime('%H:%M'):
+    if m['date']==today and m['status'] in ('TIMED','SCHEDULED') and m['hour']>datetime.datetime.now(ZoneInfo('Europe/Paris')).strftime('%H:%M'):
      for market,p in (m.get('probabilities') or {}).items():
       if isinstance(p,int) and p>=70:picks.append((p,m['match'],market,m['league'],m.get('hour','')))
    from html import unescape
@@ -94,70 +132,76 @@ class Handler(BaseHTTPRequestHandler):
     return f'⚽ <b>{escape(unescape(name))}</b>\n{escape(league)} · {escape(hour)} 🇫🇷\n🎯 {escape(market)}  |  <b>{p} %</b>'
    lines=[fmt(x) for x in top]
    if not lines:lines=['Aucune sélection au seuil de 70 % aujourd’hui.']
-   def send_text(message):
-    payload=json.dumps({'chat_id':os.environ['TELEGRAM_CHAT_ID'].strip(),'text':message,'parse_mode':'HTML','disable_web_page_preview':True}).encode()
-    request=urllib.request.Request('https://api.telegram.org/bot'+secret+'/sendMessage',data=payload,headers={'Content-Type':'application/json'})
-    with urllib.request.urlopen(request,timeout=25) as rr:
-     if not json.load(rr).get('ok'):raise ValueError('message rejected')
    greetings=['Yo la team ! Ça dit quoi ? 🔥','Salut la famille ! On se retrouve pour une nouvelle journée de foot ⚽','Hello la team ! Au programme aujourd’hui : du foot et des stats 💙','Bien ou quoi la team ? 👊','Yo les passionnés ! Prêts pour les matchs du jour ?','Salut tout le monde ! On fait le point sur les affiches du jour 👀','Bon réveil la famille FOOTVISION ! ☀️']
    greeting=greetings[datetime.date.fromisoformat(today).toordinal()%len(greetings)]
-   send_text('<b>'+greeting+'</b>\n\nLes analyses du jour sont disponibles. On regarde les chiffres ensemble !')
+
    intro='🏆 <b>FOOTVISION AI | LES PICKS DU JOUR</b>\n'+datetime.date.fromisoformat(today).strftime('%d/%m/%Y')+'\n━━━━━━━━━━━━━━\n\n'
    footer='\n\n━━━━━━━━━━━━━━\n🔗 <a href="https://footvision-ai-s79k.onrender.com">Toutes les analyses</a>\n<i>Estimations non calibrées. Aucun gain garanti.</i>'
-   send_text(intro+'\n\n'.join(lines[:10])+footer)
-   published_days.add(today)
-   print('Telegram text published:',today,flush=True)
+   public_picks=[]
+   for p,name,market,league,hour in top[:10]:
+    match=next(x for x in data['matches'] if x['match']==name and x['date']==today)
+    public_picks.append(dict(id=match['match_id'],name=unescape(name),market=market,prob=p,hour=hour))
+   published_days.add(key)
+   message_id=send_text('<b>'+greeting+'</b>\n\n'+intro+'\n\n'.join(lines[:10])+footer)
+   receipt=dict(date=today, mode=mode, picks=public_picks, message_id=message_id, combo_status='not_applicable')
+   print('Telegram text published:',today,'message_id',message_id,flush=True)
    combo=top[:3]
    while len(combo)>=2 and math.prod(x[0]/100 for x in combo)<.8:combo=combo[:-1]
    if len(combo)<2:
-    self.send_response(200);self.end_headers();published_days.add(today);self.wfile.write(b'published without combo');return
-   estimate=math.prod(x[0]/100 for x in combo)*100
-   # Render individual match posters with Pillow if available.
-   try:from PIL import Image,ImageDraw,ImageFont
-   except ImportError:
-    import subprocess,sys
-    subprocess.run([sys.executable,'-m','pip','install','--disable-pip-version-check','Pillow==11.3.0'],check=True,timeout=90)
-    from PIL import Image,ImageDraw,ImageFont
-   import io
-   def font(n):
-    try:return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',n)
-    except OSError:return ImageFont.load_default(size=n)
-   if len(combo)>=2:
-    im=Image.new('RGB',(1000,1200),'#101018');d=ImageDraw.Draw(im);gold='#eac66a'
-    d.rounded_rectangle((20,20,980,1180),radius=35,outline=gold,width=5)
-    def ct(y,s,n,color=gold):d.text((500,y),s,font=font(n),fill=color,anchor='mt')
-    ct(55,'FOOTVISION AI',64);ct(135,'COMBINE PREMIUM',38);ct(190,today,26,'white')
-    for i,(p,name,market,league,hour) in enumerate(combo):
-     y=245+i*225
-     d.rounded_rectangle((45,y,955,y+205),radius=24,fill='#211c16',outline=gold,width=2)
-     m=next(x for x in data['matches'] if x['match']==name and x['date']==today)
-     for x,key in [(180,'home'),(820,'away')]:
-      try:
-       url=m.get(key+'_crest') or ''
-       if not url.startswith('https://'):raise ValueError()
-       with urllib.request.urlopen(url,timeout=8) as rr:logo=Image.open(io.BytesIO(rr.read(2000000))).convert('RGBA')
-       logo.thumbnail((75,75));im.paste(logo,(x-logo.width//2,y+12),logo)
-      except Exception:pass
-      label=m.get(key,'');f=font(23)
-      while d.textlength(label,font=f)>250 and f.size>12:f=font(f.size-1)
-      d.text((x,y+95),label,font=f,fill='white',anchor='mt')
-     ct(y+35,'VS',34);ct(y+90,hour+' Paris',22,'white');ct(y+145,market+'  |  '+str(p)+' %',35)
-    ct(940,'PROBABILITE THEORIQUE',30);ct(980,f'{estimate:.2f} %',76)
-    ct(1080,'Modele non calibre - independance supposee',23,'white');ct(1120,'Aucun gain garanti',23,'white')
-    out=io.BytesIO();im.save(out,format='JPEG',quality=92)
-    boundary='FootvisionComboBoundary'
-    body=(f'--{boundary}\r\nContent-Disposition: form-data; name="chat_id"\r\n\r\n'+os.environ['TELEGRAM_CHAT_ID'].strip()+f'\r\n--{boundary}\r\nContent-Disposition: form-data; name="photo"; filename="combo.jpg"\r\nContent-Type: image/jpeg\r\n\r\n').encode()+out.getvalue()+f'\r\n--{boundary}--\r\n'.encode()
-    req=urllib.request.Request('https://api.telegram.org/bot'+secret+'/sendPhoto',data=body,headers={'Content-Type':'multipart/form-data; boundary='+boundary})
-    with urllib.request.urlopen(req,timeout=25) as rr:
-     if not json.load(rr).get('ok'):raise ValueError('combo photo rejected')
-   published_days.add(today)
-   self.send_response(200);self.end_headers();self.wfile.write(b'published')
+    self.reply_json(receipt);return
+   try:
+    estimate=math.prod(x[0]/100 for x in combo)*100
+    # Render individual match posters with Pillow if available.
+    try:from PIL import Image,ImageDraw,ImageFont
+    except ImportError:
+     import subprocess,sys
+     subprocess.run([sys.executable,'-m','pip','install','--disable-pip-version-check','Pillow==11.3.0'],check=True,timeout=90)
+     from PIL import Image,ImageDraw,ImageFont
+    import io
+    def font(n):
+     try:return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',n)
+     except OSError:return ImageFont.load_default(size=n)
+    if len(combo)>=2:
+     im=Image.new('RGB',(1000,1200),'#101018');d=ImageDraw.Draw(im);gold='#eac66a'
+     d.rounded_rectangle((20,20,980,1180),radius=35,outline=gold,width=5)
+     def ct(y,s,n,color=gold):d.text((500,y),s,font=font(n),fill=color,anchor='mt')
+     ct(55,'FOOTVISION AI',64);ct(135,'COMBINE PREMIUM',38);ct(190,today,26,'white')
+     for i,(p,name,market,league,hour) in enumerate(combo):
+      y=245+i*225
+      d.rounded_rectangle((45,y,955,y+205),radius=24,fill='#211c16',outline=gold,width=2)
+      m=next(x for x in data['matches'] if x['match']==name and x['date']==today)
+      for x,key in [(180,'home'),(820,'away')]:
+       try:
+        url=m.get(key+'_crest') or ''
+        if not url.startswith('https://'):raise ValueError()
+        with urllib.request.urlopen(url,timeout=8) as rr:logo=Image.open(io.BytesIO(rr.read(2000000))).convert('RGBA')
+        logo.thumbnail((75,75));im.paste(logo,(x-logo.width//2,y+12),logo)
+       except Exception:pass
+       label=m.get(key,'');f=font(23)
+       while d.textlength(label,font=f)>250 and f.size>12:f=font(f.size-1)
+       d.text((x,y+95),label,font=f,fill='white',anchor='mt')
+      ct(y+35,'VS',34);ct(y+90,hour+' Paris',22,'white');ct(y+145,market+'  |  '+str(p)+' %',35)
+     ct(940,'PROBABILITE THEORIQUE',30);ct(980,f'{estimate:.2f} %',76)
+     ct(1080,'Modele non calibre - independance supposee',23,'white');ct(1120,'Aucun gain garanti',23,'white')
+     out=io.BytesIO();im.save(out,format='JPEG',quality=92)
+     boundary='FootvisionComboBoundary'
+     body=(f'--{boundary}\r\nContent-Disposition: form-data; name="chat_id"\r\n\r\n'+os.environ['TELEGRAM_CHAT_ID'].strip()+f'\r\n--{boundary}\r\nContent-Disposition: form-data; name="photo"; filename="combo.jpg"\r\nContent-Type: image/jpeg\r\n\r\n').encode()+out.getvalue()+f'\r\n--{boundary}--\r\n'.encode()
+     req=urllib.request.Request('https://api.telegram.org/bot'+secret+'/sendPhoto',data=body,headers={'Content-Type':'multipart/form-data; boundary='+boundary})
+     with urllib.request.urlopen(req,timeout=25) as rr:
+      photo_reply=json.load(rr)
+      if not photo_reply.get('ok') or type(photo_reply.get('result',{}).get('message_id')) is not int:raise ValueError('combo photo not confirmed')
+      receipt['combo_status']='sent';receipt['combo_message_id']=photo_reply['result']['message_id']
+      print('Telegram combo published:',today,'message_id',receipt['combo_message_id'],flush=True)
+   except Exception as e:
+    receipt['combo_status']='unconfirmed'
+    print('Telegram combo unconfirmed:',type(e).__name__,flush=True)
+   self.reply_json(receipt)
   except Exception as e:
    print('Telegram publish failed:',type(e).__name__,flush=True);self.send_error(502)
   finally:publish_lock.release()
  def do_GET(self):
   if self.path=='/health':
-   self.send_response(200);self.end_headers();self.wfile.write(b'ok');return
+   self.send_response(200);self.end_headers();self.wfile.write(b'ok; telegram=workflow-only');return
   cards=[];errors=[];records=[]
   today=datetime.datetime.now(ZoneInfo('Europe/Paris')).date();end=today+datetime.timedelta(days=3)
   try:
@@ -198,16 +242,4 @@ if __name__=='__main__':
  assert predict(1,1)[0]==predict(1,1)[2]
  assert abs(predict(1,1)[4]+predict(1,1)[10]-100)<=1
  server=ThreadingHTTPServer(('0.0.0.0',int(os.getenv('PORT','10000'))),Handler)
- def test_publish():
-  now=datetime.datetime.now(ZoneInfo('Europe/Paris'))
-  if now.hour!=8 or str(now.date()) in published_days:return
-  try:
-   req=urllib.request.Request('http://127.0.0.1:'+str(server.server_port)+'/api/telegram/publish',data=b'',headers={'Authorization':'Bearer '+os.environ['TELEGRAM_BOT_TOKEN'].strip()})
-   with urllib.request.urlopen(req,timeout=180) as response:print('Telegram test:',response.status,flush=True)
-  except Exception as e:print('Telegram test failed:',type(e).__name__,flush=True)
- def daily_loop():
-  while True:
-   test_publish()
-   time.sleep(60)
- threading.Thread(target=daily_loop,daemon=True).start()
  server.serve_forever()
