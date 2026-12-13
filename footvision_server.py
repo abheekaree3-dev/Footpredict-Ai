@@ -43,17 +43,23 @@ def predict(h,a):
  pct=lambda f:round(100*sum(v for i,j,v in scores if f(i,j))/total)
  best=max(scores,key=lambda x:x[2])
  return [pct(lambda i,j:i>j),pct(lambda i,j:i==j),pct(lambda i,j:i<j),pct(lambda i,j:i+j>1),pct(lambda i,j:i+j>2),pct(lambda i,j:i>0 and j>0),f'{best[0]}-{best[1]}',pct(lambda i,j:i>=j),pct(lambda i,j:i<=j),pct(lambda i,j:i!=j),pct(lambda i,j:i+j<=2)]
-def rates(rows,home,away):
- valid=[x for x in rows if x['playedGames']>=3]
- baseline=sum(x['goalsFor'] for x in valid)/max(1,sum(x['playedGames'] for x in valid))
- if not baseline:return None
- def team(t):
-  r=[x for x in rows if x['team']['id']==t and x['playedGames']>=5]
+def rates(rows,home,away,home_rows=None,away_rows=None):
+ valid=[x for x in rows if x['playedGames']>=5]
+ if len(valid)<6:return None
+ baseline=sum(x['goalsFor'] for x in valid)/sum(x['playedGames'] for x in valid)
+ if baseline<=0:return None
+ def team(t,split):
+  r=next((x for x in valid if x['team']['id']==t),None)
   if not r:return None
-  x=r[0];n=x['playedGames'];return (x['goalsFor']+5*baseline)/(n+5),(x['goalsAgainst']+5*baseline)/(n+5)
- h,a=team(home),team(away)
+  n=r['playedGames']
+  overall=((r['goalsFor']+8*baseline)/(n+8),(r['goalsAgainst']+8*baseline)/(n+8))
+  v=next((x for x in (split or []) if x['team']['id']==t and x['playedGames']>=4),None)
+  if not v:return overall
+  k=v['playedGames']
+  return tuple((v[key]+8*prior)/(k+8) for key,prior in zip(('goalsFor','goalsAgainst'),overall))
+ h,a=team(home,home_rows),team(away,away_rows)
  if not h or not a:return None
- return predict(max(.15,(h[0]+a[1])/2*1.1),max(.15,(a[0]+h[1])/2*.9))
+ return predict(max(.15,(h[0]+a[1])/2*(1 if home_rows else 1.1)),max(.15,(a[0]+h[1])/2*(1 if away_rows else .9)))
 EUROPE=[('uefa.europa','EL','UEFA Europa League'),('uefa.europa.conf','ECL','UEFA Conference League')]
 espn_request_lock=threading.Lock()
 espn_inflight={}
@@ -272,9 +278,10 @@ class Handler(BaseHTTPRequestHandler):
     c=m['competition'];h=m['homeTeam'];a=m['awayTeam'];cid=c['code'];pred=m.get('europe_pred')
     if m['status'] in ('TIMED','SCHEDULED') and cid in ('PL','PD','BL1','SA','FL1','DED','PPL','ELC','BSA','CL'):
      if cid not in tables:
-      try:tables[cid]=[r for s in api(f'competitions/{cid}/standings')['standings'] if s['type']=='TOTAL' for r in s['table']]
-      except Exception:tables[cid]=[]
-     pred=rates(tables[cid],h['id'],a['id'])
+      try:tables[cid]={s['type']:s['table'] for s in api(f'competitions/{cid}/standings')['standings']}
+      except Exception:tables[cid]={}
+     table=tables[cid]
+     pred=rates(table.get('TOTAL',[]),h['id'],a['id'],table.get('HOME'),table.get('AWAY'))
     score=m.get('score',{}).get('fullTime') or {'home':None,'away':None};result='' if score['home'] is None else f" • {score['home']} - {score['away']}"
     title=escape(str(h['name'])+' — '+str(a['name']))
     logos=''.join('<img loading="lazy" width="32" height="32" alt="" src="'+escape(t['crest'],quote=True)+'">' for t in (h,a) if str(t.get('crest','')).startswith('https://'))
@@ -297,7 +304,7 @@ class Handler(BaseHTTPRequestHandler):
      for category,keys in groups.items():
       k,v=max(((k,values[k]) for k in keys),key=lambda x:x[1])
       if category!='1x2' and v<80:continue
-      records[-1]['telegram_picks']['1X2' if category=='1x2' else 'GOALS']=(v,k)
+      if v>=80:records[-1]['telegram_picks']['1X2' if category=='1x2' else 'GOALS']=(v,k)
       cards.append(f'<article data-category="{category}" data-date="{local.date()}" data-league="{league_name}" data-max="{v}"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>{"ISSUE LA PLUS PROBABLE" if category=="1x2" else "MEILLEURE SÉLECTION"}</small><span>{k}<b>{v}%</b></span></section></article>')
      cards.append(f'<article data-category="score" data-date="{local.date()}" data-league="{league_name}" data-max="0"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>SCORE MODAL · INCERTITUDE ÉLEVÉE</small><span>Score exact estimé<b>{escape(str(values["Score modal"]))}</b></span></section></article>')
      if cid not in ('EL','ECL'):
