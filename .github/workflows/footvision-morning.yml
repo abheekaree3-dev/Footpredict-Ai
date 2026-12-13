@@ -4,6 +4,11 @@ on:
     - cron: '0 6,7 * * *'
     - cron: '30 21,22 * * *'
   workflow_dispatch:
+    inputs:
+      send_test:
+        description: 'Envoyer le test Telegram'
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ['.github/workflows/footvision-morning.yml']
@@ -20,6 +25,7 @@ jobs:
       - name: Claim date and publish only on schedule
         env:
           GH_TOKEN: ${{ github.token }}
+          SEND_TEST: ${{ inputs.send_test }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           python - <<'PY'
@@ -63,6 +69,13 @@ jobs:
               return json.loads(get(SERVER+'/api/telegram/publish', headers, json.dumps(receipt or {}).encode(), 'POST', 230))
           def main():
               event=os.environ['GITHUB_EVENT_NAME']
+              if event=='workflow_dispatch' and os.environ.get('SEND_TEST')=='true':
+                  today=datetime.datetime.now(PARIS).date().isoformat()
+                  if not create_state(today+'-manual.json',{'date':today,'type':'manual'}):return
+                  reply=make_post(today,'manual',None)
+                  assert reply.get('mode')=='manual' and type(reply.get('message_id')) is int
+                  print('Manual Telegram test accepted.')
+                  return
               if event!='schedule':
                   d=datetime.datetime.fromisoformat('2026-07-01T06:00:00+00:00').astimezone(PARIS)
                   assert mode_at(d)=='morning' and mode_at(d.replace(hour=23,minute=29)) is None
