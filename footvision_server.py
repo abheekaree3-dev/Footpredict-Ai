@@ -13,6 +13,15 @@ OUTCOME_CODES.update({'victoire extérieure':'2','x':'N'})
 def settle_pick(market, home, away):
  market=OUTCOME_CODES.get(str(market).strip().casefold(),market)
  return {'1':home>away,'N':home==away,'2':home<away,'+1,5 buts':home+away>=2,'+2,5 buts':home+away>=3,'BTTS':home>0 and away>0,'1X':home>=away,'X2':home<=away,'12':home!=away,'-2,5 buts':home+away<=2}.get(market)
+def calibration_report(samples):
+ # Only archived, pre-match probabilities with confirmed outcomes.
+ groups={}
+ for p,won in samples:
+  if type(p) not in (int,float) or not 0<=p<=100 or type(won) is not bool:continue
+  band=min(90,int(p)//10*10)
+  g=groups.setdefault(band,[0,0,0.0,0.0])
+  g[0]+=1;g[1]+=int(won);g[2]+=p/100;g[3]+=(p/100-int(won))**2
+ return {str(k):dict(n=v[0],wins=v[1],mean_probability=round(v[2]/v[0],4),observed_rate=round(v[1]/v[0],4),brier=round(v[3]/v[0],4),sufficient=v[0]>=50) for k,v in sorted(groups.items())}
 football_request_lock=threading.Lock()
 football_retry_at=0
 def api(path):
@@ -186,13 +195,16 @@ class Handler(BaseHTTPRequestHandler):
     receipt=json.loads(self.rfile.read(size))
     if receipt.get('date')!=today or not isinstance(receipt.get('picks'),list) or not 1<=len(receipt['picks'])<=10:raise ValueError('no archived picks')
     results={str(m['match_id']):m for m in data['matches'] if m.get('date')==today}
-    lines=[];wins=0;settled=0
+    lines=[];wins=0;settled=0;calibration_samples={}
     for p in receipt['picks']:
      m=results.get(str(p['id']),{});score=m.get('final_score') or {}
      home,away=score.get('home'),score.get('away')
      final=m.get('status')=='FINISHED' and type(home) is int and type(away) is int
      won=settle_pick(p['market'],home,away) if final else None
-     if won is not None:settled+=1;wins+=int(won)
+     if won is not None:
+      settled+=1;wins+=int(won)
+      probability=p.get('probability',p.get('p'))
+      calibration_samples.setdefault(str(p['market']),[]).append((probability,won))
      label='✅ Réussi' if won is True else '❌ Raté' if won is False else '⏳ En attente'
      ft=f' · {home}–{away}' if final else ''
      lines.append(f"{label} | {escape(str(p['name'])[:180])}{ft} · {escape(str(OUTCOME_LABELS.get(p['market'],p['market']))[:80])}")
@@ -200,7 +212,7 @@ class Handler(BaseHTTPRequestHandler):
     published_days.add(key)
     msgid=send_text('🌙 <b>FOOTVISION AI | BILAN DU JOUR</b>\n'+now.strftime('%d/%m/%Y')+'\n\n'+tally+'\n\n'+'\n'.join(lines))
     print('Telegram recap published:',today,'message_id',msgid,flush=True)
-    self.reply_json({'date':today,'mode':mode,'message_id':msgid});return
+    self.reply_json({'date':today,'mode':mode,'message_id':msgid,'calibration':{k:calibration_report(v) for k,v in calibration_samples.items()}});return
    groups={'1X2':[],'GOALS':[],'BUTEURS':[]}
    for m in data['matches']:
     if m['date']!=today or m['status'] not in ('TIMED','SCHEDULED') or m['hour']<=datetime.datetime.now(ZoneInfo('Europe/Paris')).strftime('%H:%M'):continue
