@@ -123,6 +123,20 @@ def european_matches(today,end):
      stats={a['name']:a.get('value') for a in r['stats']}
      rows.append(dict(team=dict(id=str(r['team']['id'])),playedGames=stats['gamesPlayed'],goalsFor=stats['pointsFor'],goalsAgainst=stats['pointsAgainst']))
     except (KeyError,TypeError):continue
+  history=[]
+  past=today-datetime.timedelta(days=90)
+  data=espn_json(f'/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={past:%Y%m%d}-{today-datetime.timedelta(days=1):%Y%m%d}&limit=500',21600)
+  seen=set()
+  for event in data.get('events',[]):
+   try:
+    if event['id'] in seen or event['status']['type']['name'] not in ('STATUS_FINAL','STATUS_FULL_TIME'):continue
+    cs=event['competitions'][0]['competitors']
+    hh=next(t for t in cs if t['homeAway']=='home')
+    aa=next(t for t in cs if t['homeAway']=='away')
+    history.append(dict(status='FINISHED',utcDate=event['date'],homeTeam=dict(id=str(hh['team']['id'])),awayTeam=dict(id=str(aa['team']['id'])),score=dict(fullTime=dict(home=int(hh['score']),away=int(aa['score'])))))
+    seen.add(event['id'])
+   except (KeyError,ValueError,TypeError,IndexError,StopIteration):continue
+  form=recent_form(history,str(today))
   for e in events.values():
    try:
     day=datetime.datetime.fromisoformat(e['date'].replace('Z','+00:00')).astimezone(PARIS).date()
@@ -133,7 +147,7 @@ def european_matches(today,end):
      x=t['team'];return dict(id=str(x['id']),name=x['displayName'],shortName=x.get('shortDisplayName'),crest=x.get('logo'))
     st=e['status']['type']['name'];status={'STATUS_SCHEDULED':'TIMED','STATUS_FINAL':'FINISHED','STATUS_FULL_TIME':'FINISHED','STATUS_POSTPONED':'POSTPONED'}.get(st,st)
     score=dict(home=int(h['score']),away=int(a['score'])) if status=='FINISHED' else dict(home=None,away=None)
-    pred=rates(rows,str(h['team']['id']),str(a['team']['id'])) if status=='TIMED' else None
+    pred=rates(rows,str(h['team']['id']),str(a['team']['id']),form=form) if status=='TIMED' else None
     result.append(dict(id='espn-'+e['id'],utcDate=e['date'],competition=dict(code=code,name=name),homeTeam=team(h),awayTeam=team(a),status=status,score=dict(fullTime=score),europe_pred=pred))
    except (ValueError,TypeError,KeyError,IndexError,StopIteration):continue
  return result
