@@ -144,21 +144,26 @@ class Handler(BaseHTTPRequestHandler):
     msgid=send_text('🌙 <b>FOOTVISION AI | BILAN DU JOUR</b>\n'+now.strftime('%d/%m/%Y')+'\n\n'+tally+'\n\n'+'\n'.join(lines))
     print('Telegram recap published:',today,'message_id',msgid,flush=True)
     self.reply_json({'date':today,'mode':mode,'message_id':msgid});return
-   picks=[]
+   groups={'1X2':[],'GOALS':[],'BUTEURS':[]}
    for m in data['matches']:
-    if m['date']==today and m['status'] in ('TIMED','SCHEDULED') and m['hour']>datetime.datetime.now(ZoneInfo('Europe/Paris')).strftime('%H:%M'):
-     for market,p in (m.get('probabilities') or {}).items():
-      if isinstance(p,int) and p>=80:picks.append((p,m['match'],market,m['league'],m.get('hour','')))
+    if m['date']!=today or m['status'] not in ('TIMED','SCHEDULED') or m['hour']<=datetime.datetime.now(ZoneInfo('Europe/Paris')).strftime('%H:%M'):continue
+    for category,pick in (m.get('telegram_picks') or {}).items():
+     p,market=pick
+     groups[category].append((p,m['match'],market,m['league'],m['hour']))
    from html import unescape
-   ranked=sorted(picks,reverse=True)
-   top=[];seen=set()
-   for item in ranked:
-    if item[1] not in seen:top.append(item);seen.add(item[1])
+   top=[]
+   for category,items in groups.items():
+    groups[category]=sorted(items,reverse=True)[:3]
+    top.extend(groups[category])
    def fmt(item):
     p,name,market,league,hour=item
     return f'⚽ <b>{escape(unescape(name))}</b>\n{escape(league)} · {escape(hour)} 🇫🇷\n🎯 {escape(market)}  |  <b>{p} %</b>'
-   lines=[fmt(x) for x in top]
-   if not lines:lines=['Aucune sélection au seuil de 80 % aujourd’hui.']
+   lines=[]
+   for category,items in groups.items():
+    lines.append('<b>'+category+'</b>')
+    lines.extend(fmt(x) for x in items)
+    if not items:lines.append('Aucune estimation disponible.')
+   lines.append('Buteurs : estimation si participation, titularisation non confirmée.')
    greetings=['Yo la team ! Ça dit quoi ? 🔥','Salut la famille ! On se retrouve pour une nouvelle journée de foot ⚽','Hello la team ! Au programme aujourd’hui : du foot et des stats 💙','Bien ou quoi la team ? 👊','Yo les passionnés ! Prêts pour les matchs du jour ?','Salut tout le monde ! On fait le point sur les affiches du jour 👀','Bon réveil la famille FOOTVISION ! ☀️']
    greeting=greetings[datetime.date.fromisoformat(today).toordinal()%len(greetings)]
 
@@ -169,10 +174,10 @@ class Handler(BaseHTTPRequestHandler):
     match=next(x for x in data['matches'] if x['match']==name and x['date']==today)
     public_picks.append(dict(id=match['match_id'],name=unescape(name),market=market,prob=p,hour=hour))
    published_days.add(key)
-   message_id=send_text('<b>'+greeting+'</b>\n\n'+intro+'\n\n'.join(lines[:10])+footer)
+   message_id=send_text('<b>'+greeting+'</b>\n\n'+intro+'\n\n'.join(lines)+footer)
    receipt=dict(date=today, mode=mode, picks=public_picks, message_id=message_id, combo_status='not_applicable')
    print('Telegram text published:',today,'message_id',message_id,flush=True)
-   combo=top[:3]
+   combo=[]
    while len(combo)>=2 and math.prod(x[0]/100 for x in combo)<.8:combo=combo[:-1]
    if len(combo)<2:
     self.reply_json(receipt);return
@@ -254,6 +259,7 @@ class Handler(BaseHTTPRequestHandler):
     selected=sorted([(k,v) for k,v in zip(labels,pred or []) if isinstance(v,int) and v>=80],key=lambda x:x[1],reverse=True)[:1]
     body=''.join(f'<span>{k}<b>{v}{"%" if isinstance(v,int) else ""}</b></span>' for k,v in selected) if pred else '<small>Pas de prévision disponible</small>'
     records.append(dict(home=h['name'],away=a['name'],home_crest=h.get('crest'),away_crest=a.get('crest'),match=title,league=c['name'],date=str(local.date()),hour=local.strftime('%H:%M'),status=m['status'],match_id=m['id'],final_score=score,probabilities=dict(selected) if selected else None))
+    records[-1]['telegram_picks']={}
     def club(t):
      crest=str(t.get('crest') or '')
      img='<img loading="lazy" alt="" src="'+escape(crest,quote=True)+'">' if crest.startswith('https://') else '<i>⚽</i>'
@@ -266,6 +272,7 @@ class Handler(BaseHTTPRequestHandler):
      for category,keys in groups.items():
       k,v=max(((k,values[k]) for k in keys),key=lambda x:x[1])
       if category!='1x2' and v<80:continue
+      records[-1]['telegram_picks']['1X2' if category=='1x2' else 'GOALS']=(v,{'1':'Victoire domicile','N':'Match nul','2':'Victoire extérieur'}.get(k,k))
       cards.append(f'<article data-category="{category}" data-date="{local.date()}" data-league="{league_name}" data-max="{v}"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>{"ISSUE LA PLUS PROBABLE" if category=="1x2" else "MEILLEURE SÉLECTION"}</small><span>{k}<b>{v}%</b></span></section></article>')
      cards.append(f'<article data-category="score" data-date="{local.date()}" data-league="{league_name}" data-max="0"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>SCORE MODAL · INCERTITUDE ÉLEVÉE</small><span>Score exact estimé<b>{escape(str(values["Score modal"]))}</b></span></section></article>')
      if cid not in ('EL','ECL'):
@@ -282,6 +289,7 @@ class Handler(BaseHTTPRequestHandler):
        candidates.append((probability,player.get('player',{}).get('name',''),g,n))
       if candidates:
        p,name,g,n=max(candidates)
+       records[-1]['telegram_picks']['BUTEURS']=(p,name+' marque (si participation)')
        cards.append(f'<article data-category="scorer" data-date="{local.date()}" data-league="{league_name}" data-max="{p}"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>ESTIMATION SI LE JOUEUR PARTICIPE</small><span>{escape(name)}<b>{p}%</b></span><small>{g} buts en {n} matchs · titularisation non confirmée</small></section></article>')
 
 
