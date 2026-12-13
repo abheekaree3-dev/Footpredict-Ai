@@ -109,6 +109,23 @@ jobs:
                       raise RuntimeError('Morning receipt already exists: investigate, do not resend.')
                   print('Morning text accepted by Telegram. Poster: '+reply['combo_status'])
               else:
+                  calibration=reply.get('calibration')
+                  if isinstance(calibration,dict):
+                      create_state(today+'-calibration.json',{'date':today,'markets':calibration})
+                      for window in (7,30):
+                          totals={}
+                          for offset in range(window):
+                              day=(now.date()-datetime.timedelta(days=offset)).isoformat()
+                              entry=read_state(day+'-calibration.json') or {}
+                              for market,bands in entry.get('markets',{}).items():
+                                  for band,stats in bands.items():
+                                      n=stats['n']
+                                      if n<=0:continue
+                                      row=totals.setdefault(market,{}).setdefault(band,[0,0,0.0,0.0])
+                                      row[0]+=n;row[1]+=stats['wins']
+                                      row[2]+=n*stats['mean_probability'];row[3]+=n*stats['brier']
+                          report={market:{band:{'n':v[0],'wins':v[1],'mean_probability':v[2]/v[0],'observed_rate':v[1]/v[0],'brier':v[3]/v[0],'sufficient':v[0]>=50} for band,v in bands.items()} for market,bands in totals.items()}
+                          create_state(today+'-calibration-'+str(window)+'d.json',{'date':today,'window':window,'markets':report})
                   print('Evening recap accepted by Telegram.')
           if __name__=='__main__':main()
           PY
