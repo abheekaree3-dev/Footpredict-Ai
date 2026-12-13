@@ -7,15 +7,35 @@ publish_lock=threading.Lock()
 published_days=set()
 PARIS=ZoneInfo('Europe/Paris')
 
+OUTCOME_LABELS={'1':'Victoire domicile','N':'Match nul','2':'Victoire extérieur'}
+OUTCOME_CODES={label.casefold():code for code,label in OUTCOME_LABELS.items()}
+OUTCOME_CODES.update({'victoire extérieure':'2','x':'N'})
 def settle_pick(market, home, away):
+ market=OUTCOME_CODES.get(str(market).strip().casefold(),market)
  return {'1':home>away,'N':home==away,'2':home<away,'+1,5 buts':home+away>=2,'+2,5 buts':home+away>=3,'BTTS':home>0 and away>0,'1X':home>=away,'X2':home<=away,'12':home!=away,'-2,5 buts':home+away<=2}.get(market)
+football_request_lock=threading.Lock()
+football_retry_at=0
 def api(path):
- t=time.time()
- if path in cache and t-cache[path][0]<900:return cache[path][1]
- req=urllib.request.Request('https://api.football-data.org/v4/'+path,headers={'X-Auth-Token':os.environ['FOOTBALL_DATA_TOKEN'].strip()})
- with urllib.request.urlopen(req,timeout=20) as r:d=json.load(r)
- cache[path]=(t,d)
- return d
+ global football_retry_at
+ with football_request_lock:
+  t=time.monotonic()
+  old=cache.get(path)
+  if old and t-old[0]<900:return old[1]
+  def fallback(error):
+   if old and '/scorers?' in path and t-old[0]<21600:return old[1]
+   raise error
+  if t<football_retry_at:
+   return fallback(urllib.error.HTTPError('',429,'Quota cooldown',None,None))
+  req=urllib.request.Request('https://api.football-data.org/v4/'+path,headers={'X-Auth-Token':os.environ['FOOTBALL_DATA_TOKEN'].strip()})
+  try:
+   with urllib.request.urlopen(req,timeout=12) as r:d=json.load(r)
+  except urllib.error.HTTPError as e:
+   if e.code!=429:raise
+   retry=(e.headers or {}).get('Retry-After','60')
+   football_retry_at=time.monotonic()+min(120,max(10,int(retry) if str(retry).isdigit() else 60))
+   return fallback(e)
+  cache[path]=(time.monotonic(),d)
+  return d
 def predict(h,a):
  p=lambda l,k:math.exp(-l)*l**k/math.factorial(k)
  scores=[(i,j,p(h,i)*p(a,j)) for i in range(12) for j in range(12)]
@@ -138,7 +158,7 @@ class Handler(BaseHTTPRequestHandler):
      if won is not None:settled+=1;wins+=int(won)
      label='✅ Réussi' if won is True else '❌ Raté' if won is False else '⏳ En attente'
      ft=f' · {home}–{away}' if final else ''
-     lines.append(f"{label} | {escape(str(p['name'])[:180])}{ft} · {escape(str(p['market'])[:32])}")
+     lines.append(f"{label} | {escape(str(p['name'])[:180])}{ft} · {escape(str(OUTCOME_LABELS.get(p['market'],p['market']))[:80])}")
     tally=f"{wins}/{settled} réussis · {len(lines)-settled} en attente" if settled else f"Aucun résultat confirmé · {len(lines)} en attente"
     published_days.add(key)
     msgid=send_text('🌙 <b>FOOTVISION AI | BILAN DU JOUR</b>\n'+now.strftime('%d/%m/%Y')+'\n\n'+tally+'\n\n'+'\n'.join(lines))
@@ -151,12 +171,15 @@ class Handler(BaseHTTPRequestHandler):
      p,market=pick
      groups[category].append((p,m['match'],market,m['league'],m['hour']))
    from html import unescape
+   if mode=='manual' and not all(groups.values()):
+    self.send_error(422,'All three categories must contain an upcoming match');return
    top=[]
    for category,items in groups.items():
     groups[category]=sorted(items,reverse=True)[:3]
     top.extend(groups[category])
    def fmt(item):
     p,name,market,league,hour=item
+    market=OUTCOME_LABELS.get(market,market)
     return f'⚽ <b>{escape(unescape(name))}</b>\n{escape(league)} · {escape(hour)} 🇫🇷\n🎯 {escape(market)}  |  <b>{p} %</b>'
    lines=[]
    for category,items in groups.items():
@@ -234,6 +257,8 @@ class Handler(BaseHTTPRequestHandler):
  def do_GET(self):
   if self.path=='/health':
    self.send_response(200);self.end_headers();self.wfile.write(b'ok; telegram=workflow-only');return
+  if self.path.split('?')[0] in ('/favicon.ico','/apple-touch-icon.png','/apple-touch-icon-precomposed.png'):
+   self.send_response(204);self.end_headers();return
   cards=[];errors=[];records=[]
   today=datetime.datetime.now(ZoneInfo('Europe/Paris')).date();end=today+datetime.timedelta(days=3)
   try:
@@ -272,7 +297,7 @@ class Handler(BaseHTTPRequestHandler):
      for category,keys in groups.items():
       k,v=max(((k,values[k]) for k in keys),key=lambda x:x[1])
       if category!='1x2' and v<80:continue
-      records[-1]['telegram_picks']['1X2' if category=='1x2' else 'GOALS']=(v,{'1':'Victoire domicile','N':'Match nul','2':'Victoire extérieur'}.get(k,k))
+      records[-1]['telegram_picks']['1X2' if category=='1x2' else 'GOALS']=(v,k)
       cards.append(f'<article data-category="{category}" data-date="{local.date()}" data-league="{league_name}" data-max="{v}"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>{"ISSUE LA PLUS PROBABLE" if category=="1x2" else "MEILLEURE SÉLECTION"}</small><span>{k}<b>{v}%</b></span></section></article>')
      cards.append(f'<article data-category="score" data-date="{local.date()}" data-league="{league_name}" data-max="0"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>SCORE MODAL · INCERTITUDE ÉLEVÉE</small><span>Score exact estimé<b>{escape(str(values["Score modal"]))}</b></span></section></article>')
      if cid not in ('EL','ECL'):
