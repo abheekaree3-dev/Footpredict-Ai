@@ -106,7 +106,7 @@ class Handler(BaseHTTPRequestHandler):
   now=datetime.datetime.now(PARIS)
   today=now.date().isoformat()
   mode=self.headers.get('X-Footvision-Mode')
-  if self.headers.get('X-Footvision-Date')!=today or not ((mode=='morning' and now.hour==8) or (mode=='recap' and now.hour==23 and now.minute>=30)):
+  if self.headers.get('X-Footvision-Date')!=today or not ((mode=='manual' or (mode=='morning' and now.hour==8)) or (mode=='recap' and now.hour==23 and now.minute>=30)):
    self.send_error(409,'Outside Paris publication window');return
   key=(today,mode)
   if not publish_lock.acquire(blocking=False):
@@ -167,7 +167,7 @@ class Handler(BaseHTTPRequestHandler):
    greetings=['Yo la team ! Ça dit quoi ? 🔥','Salut la famille ! On se retrouve pour une nouvelle journée de foot ⚽','Hello la team ! Au programme aujourd’hui : du foot et des stats 💙','Bien ou quoi la team ? 👊','Yo les passionnés ! Prêts pour les matchs du jour ?','Salut tout le monde ! On fait le point sur les affiches du jour 👀','Bon réveil la famille FOOTVISION ! ☀️']
    greeting=greetings[datetime.date.fromisoformat(today).toordinal()%len(greetings)]
 
-   intro='🏆 <b>FOOTVISION AI | LES PICKS DU JOUR</b>\n'+datetime.date.fromisoformat(today).strftime('%d/%m/%Y')+'\n━━━━━━━━━━━━━━\n\n'
+   intro=('🧪 <b>TEST DE VALIDATION</b>\n' if mode=='manual' else '')+'🏆 <b>FOOTVISION AI | LES PICKS DU JOUR</b>\n'+datetime.date.fromisoformat(today).strftime('%d/%m/%Y')+'\n━━━━━━━━━━━━━━\n\n'
    footer='\n\n━━━━━━━━━━━━━━\n🔗 <a href="https://footvision-ai-s79k.onrender.com">Toutes les analyses</a>\n<i>Estimations non calibrées. Aucun gain garanti.</i>'
    public_picks=[]
    for p,name,market,league,hour in top[:10]:
