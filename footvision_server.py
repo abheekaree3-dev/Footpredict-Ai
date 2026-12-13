@@ -43,7 +43,19 @@ def predict(h,a):
  pct=lambda f:round(100*sum(v for i,j,v in scores if f(i,j))/total)
  best=max(scores,key=lambda x:x[2])
  return [pct(lambda i,j:i>j),pct(lambda i,j:i==j),pct(lambda i,j:i<j),pct(lambda i,j:i+j>1),pct(lambda i,j:i+j>2),pct(lambda i,j:i>0 and j>0),f'{best[0]}-{best[1]}',pct(lambda i,j:i>=j),pct(lambda i,j:i<=j),pct(lambda i,j:i!=j),pct(lambda i,j:i+j<=2)]
-def rates(rows,home,away,home_rows=None,away_rows=None):
+def recent_form(matches, cutoff):
+ form={}
+ for m in sorted(matches,key=lambda x:x.get('utcDate',''),reverse=True):
+  if m.get('status')!='FINISHED' or m.get('utcDate','')>=cutoff:continue
+  score=m.get('score',{}).get('fullTime') or {}
+  h,a=score.get('home'),score.get('away')
+  if type(h) is not int or type(a) is not int:continue
+  for side,gf,ga in [('homeTeam',h,a),('awayTeam',a,h)]:
+   tid=m.get(side,{}).get('id')
+   if tid is not None and len(form.setdefault(tid,[]))<10:form[tid].append((gf,ga))
+ return form
+
+def rates(rows,home,away,home_rows=None,away_rows=None,form=None):
  valid=[x for x in rows if x['playedGames']>=5]
  if len(valid)<6:return None
  baseline=sum(x['goalsFor'] for x in valid)/sum(x['playedGames'] for x in valid)
@@ -54,9 +66,14 @@ def rates(rows,home,away,home_rows=None,away_rows=None):
   n=r['playedGames']
   overall=((r['goalsFor']+8*baseline)/(n+8),(r['goalsAgainst']+8*baseline)/(n+8))
   v=next((x for x in (split or []) if x['team']['id']==t and x['playedGames']>=4),None)
-  if not v:return overall
-  k=v['playedGames']
-  return tuple((v[key]+8*prior)/(k+8) for key,prior in zip(('goalsFor','goalsAgainst'),overall))
+  if v:
+   k=v['playedGames']
+   overall=tuple((v[key]+8*prior)/(k+8) for key,prior in zip(('goalsFor','goalsAgainst'),overall))
+  recent=(form or {}).get(t,[])
+  if len(recent)>=5:
+   weights=[2 if i<5 else 1 for i in range(len(recent))]
+   overall=tuple((12*prior+sum(w*min(6,g[j]) for w,g in zip(weights,recent)))/(12+sum(weights)) for j,prior in enumerate(overall))
+  return overall
  h,a=team(home,home_rows),team(away,away_rows)
  if not h or not a:return None
  return predict(max(.15,(h[0]+a[1])/2*(1 if home_rows else 1.1)),max(.15,(a[0]+h[1])/2*(1 if away_rows else .9)))
@@ -273,7 +290,12 @@ class Handler(BaseHTTPRequestHandler):
    if extra:
     codes={m['competition']['code'] for m in extra}
     matches=[m for m in matches if m['competition']['code'] not in codes]+extra
-   tables={};scorers={}
+   tables={};scorers={};history={}
+   try:
+    past=today-datetime.timedelta(days=90)
+    history=recent_form(api(f'matches?dateFrom={past}&dateTo={today-datetime.timedelta(days=1)}&status=FINISHED')['matches'],str(today))
+   except Exception as e:
+    print('Recent form unavailable:',type(e).__name__,flush=True)
    for m in sorted(matches,key=lambda x:x['utcDate']):
     c=m['competition'];h=m['homeTeam'];a=m['awayTeam'];cid=c['code'];pred=m.get('europe_pred')
     if m['status'] in ('TIMED','SCHEDULED') and cid in ('PL','PD','BL1','SA','FL1','DED','PPL','ELC','BSA','CL'):
@@ -281,7 +303,7 @@ class Handler(BaseHTTPRequestHandler):
       try:tables[cid]={s['type']:s['table'] for s in api(f'competitions/{cid}/standings')['standings']}
       except Exception:tables[cid]={}
      table=tables[cid]
-     pred=rates(table.get('TOTAL',[]),h['id'],a['id'],table.get('HOME'),table.get('AWAY'))
+     pred=rates(table.get('TOTAL',[]),h['id'],a['id'],table.get('HOME'),table.get('AWAY'),history)
     score=m.get('score',{}).get('fullTime') or {'home':None,'away':None};result='' if score['home'] is None else f" • {score['home']} - {score['away']}"
     title=escape(str(h['name'])+' — '+str(a['name']))
     logos=''.join('<img loading="lazy" width="32" height="32" alt="" src="'+escape(t['crest'],quote=True)+'">' for t in (h,a) if str(t.get('crest','')).startswith('https://'))
