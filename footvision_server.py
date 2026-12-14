@@ -47,7 +47,15 @@ def api(path):
   return d
 def predict(h,a):
  p=lambda l,k:math.exp(-l)*l**k/math.factorial(k)
- scores=[(i,j,p(h,i)*p(a,j)) for i in range(12) for j in range(12)]
+ # Conservative Dixon-Coles correction; rho is provisional, not fitted.
+ rho=max(-0.08,-0.95/max(h,a,0.15))
+ def tau(i,j):
+  if i==0 and j==0:return 1-h*a*rho
+  if i==0 and j==1:return 1+h*rho
+  if i==1 and j==0:return 1+a*rho
+  if i==1 and j==1:return 1-rho
+  return 1.0
+ scores=[(i,j,p(h,i)*p(a,j)*tau(i,j)) for i in range(12) for j in range(12)]
  total=sum(v for i,j,v in scores)
  pct=lambda f:round(100*sum(v for i,j,v in scores if f(i,j))/total)
  best=max(scores,key=lambda x:x[2])
@@ -392,6 +400,10 @@ class Handler(BaseHTTPRequestHandler):
   self.send_response(200 if not errors else 503);self.send_header('Content-Type','text/html; charset=utf-8');self.end_headers();self.wfile.write(page.encode())
 if __name__=='__main__':
  assert predict(1,1)[0]==predict(1,1)[2]
+ for h,a in ((.15,.15),(1,1),(3,.5),(.5,3),(5,5)):
+  q=predict(h,a)
+  assert abs(sum(q[:3])-100)<=1 and all(0<=v<=100 for k,v in q[11])
+  assert q[11][0][0]==q[6]
  assert abs(predict(1,1)[4]+predict(1,1)[10]-100)<=1
  server=ThreadingHTTPServer(('0.0.0.0',int(os.getenv('PORT','10000'))),Handler)
  server.serve_forever()
