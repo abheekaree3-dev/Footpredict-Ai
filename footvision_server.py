@@ -78,6 +78,19 @@ def recent_form(matches, cutoff):
    if tid is not None and len(form.setdefault(tid,[]))<10:form[tid].append((gf,ga))
  return form
 
+def learn_home_advantage(matches,cutoff):
+ # Fit a regularized home/away scoring ratio on completed games only.
+ home=away=0; n=0
+ for m in matches:
+  if m.get('status')!='FINISHED' or m.get('utcDate','')>=cutoff:continue
+  score=m.get('score',{}).get('fullTime') or {}
+  h,a=score.get('home'),score.get('away')
+  if type(h) is not int or type(a) is not int:continue
+  home+=h;away+=a;n+=1
+ if n<50:return 1.1,.9
+ ratio=max(.8,min(1.6,(home+55)/(away+45)))
+ return 2*ratio/(1+ratio),2/(1+ratio)
+
 def elo_ratings(matches,cutoff):
  ratings={}; counts={}
  for m in sorted(matches,key=lambda x:x.get('utcDate','')):
@@ -141,7 +154,7 @@ def history_features(today):
  return ({k:(recent_form(v,str(today)),elo_ratings(v,str(today))) for k,v in by_code.items()},
          dict(status=status,days_covered=days,finished_matches=len(match_map)))
 
-def rates(rows,home,away,home_rows=None,away_rows=None,form=None,elo=None):
+def rates(rows,home,away,home_rows=None,away_rows=None,form=None,elo=None,home_advantage=(1.1,.9)):
  valid=[x for x in rows if x['playedGames']>=5]
  if len(valid)<6:return None
  baseline=sum(x['goalsFor'] for x in valid)/sum(x['playedGames'] for x in valid)
@@ -166,7 +179,7 @@ def rates(rows,home,away,home_rows=None,away_rows=None,form=None,elo=None):
  shift=0
  if elo and home in elo and away in elo:
   shift=max(-.15,min(.15,(elo[home]-elo[away])/1000))
- return predict(max(.15,min(5,h[0]*a[1]/baseline*(1 if home_rows else 1.1)*math.exp(shift))),max(.15,min(5,a[0]*h[1]/baseline*(1 if away_rows else .9)*math.exp(-shift))))
+ return predict(max(.15,min(5,h[0]*a[1]/baseline*(1 if home_rows else home_advantage[0])*math.exp(shift))),max(.15,min(5,a[0]*h[1]/baseline*(1 if away_rows else home_advantage[1])*math.exp(-shift))))
 EUROPE=[('uefa.europa','EL','UEFA Europa League'),('uefa.europa.conf','ECL','UEFA Conference League')]
 espn_request_lock=threading.Lock()
 espn_inflight={}
@@ -237,7 +250,7 @@ def european_matches(today,end):
      x=t['team'];return dict(id=str(x['id']),name=x['displayName'],shortName=x.get('shortDisplayName'),crest=x.get('logo'))
     st=e['status']['type']['name'];status={'STATUS_SCHEDULED':'TIMED','STATUS_FINAL':'FINISHED','STATUS_FULL_TIME':'FINISHED','STATUS_POSTPONED':'POSTPONED'}.get(st,st)
     score=dict(home=int(h['score']),away=int(a['score'])) if status=='FINISHED' else dict(home=None,away=None)
-    pred=rates(rows,str(h['team']['id']),str(a['team']['id']),form=form,elo=elo_ratings(history,str(today))) if status=='TIMED' else None
+    pred=rates(rows,str(h['team']['id']),str(a['team']['id']),form=form,elo=elo_ratings(history,str(today)),home_advantage=learn_home_advantage(history,str(today))) if status=='TIMED' else None
     result.append(dict(id='espn-'+e['id'],utcDate=e['date'],competition=dict(code=code,name=name),homeTeam=team(h),awayTeam=team(a),status=status,score=dict(fullTime=score),europe_pred=pred))
    except (ValueError,TypeError,KeyError,IndexError,StopIteration):continue
  return result
