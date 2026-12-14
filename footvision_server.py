@@ -19,6 +19,19 @@ def archived_probability(pick):
   if type(p) in (int,float) and math.isfinite(p) and 0<=p<=100:return p
  return None
 
+def calibrated_probability(p, band):
+ # Conservative empirical correction; never extrapolate from sparse bins.
+ n=band.get('n',0)
+ if n<50:return p
+ observed=band.get('observed_rate')
+ expected=band.get('mean_probability')
+ if not all(type(x) in (int,float) and math.isfinite(x) and 0<=x<=1 for x in (observed,expected)):return p
+ delta=max(-.08,min(.08,(observed-expected)*n/(n+100)))
+ return max(0,min(100,round(p+100*delta,1)))
+
+assert calibrated_probability(80,{'n':10})==80
+assert calibrated_probability(80,{'n':100,'observed_rate':.6,'mean_probability':.8})==72
+
 def calibration_report(samples):
  # Only archived, pre-match probabilities with confirmed outcomes.
  groups={}
