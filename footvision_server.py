@@ -32,6 +32,28 @@ def calibrated_probability(p, band):
 assert calibrated_probability(80,{'n':10})==80
 assert calibrated_probability(80,{'n':100,'observed_rate':.6,'mean_probability':.8})==72
 
+def load_calibration():
+ key='calibration_model'
+ now=time.time()
+ cached=cache.get(key)
+ if cached and now-cached[0]<3600:return cached[1]
+ model={}
+ today=datetime.datetime.now(PARIS).date()
+ for offset in range(1,8):
+  day=str(today-datetime.timedelta(days=offset))
+  url='https://raw.githubusercontent.com/abheekaree3-dev/Footpredict-Ai/footvision-telegram-state/telegram-state/'+day+'-calibration-30d.json'
+  try:
+   with urllib.request.urlopen(url,timeout=3) as response:report=json.load(response)
+   if report.get('date')==day and isinstance(report.get('markets'),dict):
+    model=report['markets'];break
+  except Exception:continue
+ cache[key]=(now,model)
+ return model
+
+def calibrated_market(p,market,model):
+ band=model.get(market,{}).get(str(min(90,int(p)//10*10)),{})
+ return round(calibrated_probability(p,band))
+
 def calibration_report(samples):
  # Only archived, pre-match probabilities with confirmed outcomes.
  groups={}
@@ -459,8 +481,14 @@ class Handler(BaseHTTPRequestHandler):
     matchup=club(h)+'<div class="versus">VS</div>'+club(a)
     league_name=escape(c['name'],quote=True)
     if pred and m['status'] in ('TIMED','SCHEDULED') and local>datetime.datetime.now(ZoneInfo('Europe/Paris')):
-     groups={'1x2':['1','N','2'],'goals':['+1,5 buts','+2,5 buts','-2,5 buts','BTTS']}
+     groups={'1x2':['1','N','2'],'goals':['+1,5 buts','+2,5 buts','-2,5 buts']}
      values=dict(zip(labels,pred))
+     # Calibrate selected binary goal markets only; preserve coherent 1X2 and score distribution.
+     model=load_calibration()
+     for market in ('+1,5 buts','+2,5 buts','BTTS'):
+      values[market]=calibrated_market(values[market],market,model)
+     values['+2,5 buts']=min(values['+1,5 buts'],values['+2,5 buts'])
+     values['-2,5 buts']=100-values['+2,5 buts']
      for category,keys in groups.items():
       k,v=max(((k,values[k]) for k in keys),key=lambda x:x[1])
       if category!='1x2' and v<80:continue
