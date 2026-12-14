@@ -13,6 +13,12 @@ OUTCOME_CODES.update({'victoire extérieure':'2','x':'N'})
 def settle_pick(market, home, away):
  market=OUTCOME_CODES.get(str(market).strip().casefold(),market)
  return {'1':home>away,'N':home==away,'2':home<away,'+1,5 buts':home+away>=2,'+2,5 buts':home+away>=3,'BTTS':home>0 and away>0,'1X':home>=away,'X2':home<=away,'12':home!=away,'-2,5 buts':home+away<=2}.get(market)
+def archived_probability(pick):
+ for key in ('prob','probability','p'):
+  p=pick.get(key)
+  if type(p) in (int,float) and math.isfinite(p) and 0<=p<=100:return p
+ return None
+
 def calibration_report(samples):
  # Only archived, pre-match probabilities with confirmed outcomes.
  groups={}
@@ -86,6 +92,54 @@ def elo_ratings(matches,cutoff):
   ratings[h],ratings[a]=rh+delta,ra-delta
   counts[h]=counts.get(h,0)+1;counts[a]=counts.get(a,0)+1
  return {t:r for t,r in ratings.items() if counts[t]>=5}
+
+DOMESTIC_CODES={'PL','PD','BL1','SA','FL1','DED','PPL','ELC','BSA','CL'}
+history_lock=threading.Lock()
+history_windows={}
+history_next=0
+history_width=7
+history_status='not_loaded'
+
+def history_features(today):
+ # Refill one small bounded window per 90 seconds instead of a 90-day request.
+ global history_next,history_width,history_status
+ t=time.monotonic()
+ earliest=today-datetime.timedelta(days=28)
+ with history_lock:
+  for key in list(history_windows):
+   if key[1]<=earliest:del history_windows[key]
+  covered={lo+datetime.timedelta(days=i) for (lo,hi) in history_windows for i in range((hi-lo).days)}
+  first=today-datetime.timedelta(days=1)
+  while first in covered and first>=earliest:first-=datetime.timedelta(days=1)
+  if t>=history_next and first>=earliest:
+   history_next=t+90
+   hi=first+datetime.timedelta(days=1)
+   lo=max(earliest,hi-datetime.timedelta(days=history_width))
+   try:
+    rows=api(f'matches?dateFrom={lo}&dateTo={hi}')['matches']
+    if not isinstance(rows,list):raise ValueError('invalid history envelope')
+    rows=[m for m in rows if isinstance(m,dict) and m.get('status')=='FINISHED'
+          and isinstance(m.get('utcDate'),str) and str(lo)<=m['utcDate'][:10]<str(hi)
+          and type((m.get('score',{}).get('fullTime') or {}).get('home')) is int
+          and type((m.get('score',{}).get('fullTime') or {}).get('away')) is int
+          and m.get('id') is not None and m.get('competition',{}).get('code') in DOMESTIC_CODES]
+    history_windows[(lo,hi)]=rows
+    history_status='available'
+    print('Domestic history window:',lo,hi,'status=200','finished=',len(rows),flush=True)
+   except Exception as e:
+    code=getattr(e,'code',type(e).__name__)
+    history_status=str(code)
+    print('Domestic history window:',lo,hi,'status=',code,flush=True)
+    if code in (400,413,422) and history_width==7:history_width=3
+    elif code!=429:history_next=t+1200
+  match_map={m['id']:m for rows in history_windows.values() for m in rows if str(earliest)<=m['utcDate'][:10]<str(today)}
+  days=len({lo+datetime.timedelta(days=i) for (lo,hi) in history_windows
+            for i in range((hi-lo).days) if earliest<=lo+datetime.timedelta(days=i)<today})
+  status=history_status
+ by_code={}
+ for m in match_map.values():by_code.setdefault(m['competition']['code'],[]).append(m)
+ return ({k:(recent_form(v,str(today)),elo_ratings(v,str(today))) for k,v in by_code.items()},
+         dict(status=status,days_covered=days,finished_matches=len(match_map)))
 
 def rates(rows,home,away,home_rows=None,away_rows=None,form=None,elo=None):
  valid=[x for x in rows if x['playedGames']>=5]
@@ -230,8 +284,10 @@ class Handler(BaseHTTPRequestHandler):
      won=settle_pick(p['market'],home,away) if final else None
      if won is not None:
       settled+=1;wins+=int(won)
-      probability=p.get('probability',p.get('p'))
-      calibration_samples.setdefault(str(p['market']),[]).append((probability,won))
+      probability=archived_probability(p)
+      if probability is not None:
+       market=OUTCOME_CODES.get(str(p['market']).strip().casefold(),p['market'])
+       calibration_samples.setdefault(str(market),[]).append((probability,won))
      label='✅ Réussi' if won is True else '❌ Raté' if won is False else '⏳ En attente'
      ft=f' · {home}–{away}' if final else ''
      lines.append(f"{label} | {escape(str(p['name'])[:180])}{ft} · {escape(str(OUTCOME_LABELS.get(p['market'],p['market']))[:80])}")
@@ -335,7 +391,8 @@ class Handler(BaseHTTPRequestHandler):
    self.send_response(200);self.end_headers();self.wfile.write(b'ok; telegram=workflow-only');return
   if self.path.split('?')[0] in ('/favicon.ico','/apple-touch-icon.png','/apple-touch-icon-precomposed.png'):
    self.send_response(204);self.end_headers();return
-  cards=[];errors=[];records=[]
+  cards=[];errors=[];records=[];coverage={}
+  captured=datetime.datetime.now(datetime.timezone.utc)
   today=datetime.datetime.now(ZoneInfo('Europe/Paris')).date();end=today+datetime.timedelta(days=3)
   try:
    matches=api(f'matches?dateFrom={today}&dateTo={end}')['matches']
@@ -343,21 +400,22 @@ class Handler(BaseHTTPRequestHandler):
    if extra:
     codes={m['competition']['code'] for m in extra}
     matches=[m for m in matches if m['competition']['code'] not in codes]+extra
-   tables={};scorers={};history={};elo={}
-   try:
-    past=today-datetime.timedelta(days=90)
-    finished=api(f'matches?dateFrom={past}&dateTo={today-datetime.timedelta(days=1)}&status=FINISHED')['matches']
-    history=recent_form(finished,str(today));elo=elo_ratings(finished,str(today))
-   except Exception as e:
-    print('Recent form unavailable:',type(e).__name__,flush=True)
+   tables={};scorers={}
+   domestic_history,coverage=history_features(today)
+   coverage.update(domestic_predictions=0,with_recent_form=0,with_elo=0,standings_unavailable=[],scorers_unavailable=[])
    for m in sorted(matches,key=lambda x:x['utcDate']):
     c=m['competition'];h=m['homeTeam'];a=m['awayTeam'];cid=c['code'];pred=m.get('europe_pred')
-    if m['status'] in ('TIMED','SCHEDULED') and cid in ('PL','PD','BL1','SA','FL1','DED','PPL','ELC','BSA','CL'):
+    if m['status'] in ('TIMED','SCHEDULED') and cid in DOMESTIC_CODES:
      if cid not in tables:
       try:tables[cid]={s['type']:s['table'] for s in api(f'competitions/{cid}/standings')['standings']}
-      except Exception:tables[cid]={}
+      except Exception:tables[cid]={};coverage['standings_unavailable'].append(cid)
      table=tables[cid]
-     pred=rates(table.get('TOTAL',[]),h['id'],a['id'],table.get('HOME'),table.get('AWAY'),history,elo)
+     form,elo=domestic_history.get(cid,({},{}))
+     pred=rates(table.get('TOTAL',[]),h['id'],a['id'],table.get('HOME'),table.get('AWAY'),form,elo)
+     if pred and datetime.datetime.fromisoformat(m['utcDate'].replace('Z','+00:00'))>captured:
+      coverage['domestic_predictions']+=1
+      coverage['with_recent_form']+=int(any(len(form.get(t,[]))>=5 for t in (h['id'],a['id'])))
+      coverage['with_elo']+=int(all(t in elo for t in (h['id'],a['id'])) and elo[h['id']]!=elo[a['id']])
     score=m.get('score',{}).get('fullTime') or {'home':None,'away':None};result='' if score['home'] is None else f" • {score['home']} - {score['away']}"
     title=escape(str(h['name'])+' — '+str(a['name']))
     logos=''.join('<img loading="lazy" width="32" height="32" alt="" src="'+escape(t['crest'],quote=True)+'">' for t in (h,a) if str(t.get('crest','')).startswith('https://'))
@@ -367,7 +425,7 @@ class Handler(BaseHTTPRequestHandler):
     selected=sorted([(k,v) for k,v in zip(labels,pred or []) if isinstance(v,int) and v>=80],key=lambda x:x[1],reverse=True)[:1]
     body=''.join(f'<span>{k}<b>{v}{"%" if isinstance(v,int) else ""}</b></span>' for k,v in selected) if pred else '<small>Pas de prévision disponible</small>'
     records.append(dict(home=h['name'],away=a['name'],home_crest=h.get('crest'),away_crest=a.get('crest'),match=title,league=c['name'],date=str(local.date()),hour=local.strftime('%H:%M'),status=m['status'],match_id=m['id'],final_score=score,probabilities=dict(selected) if selected else None))
-    records[-1]['telegram_picks']={}
+    records[-1].update(kickoff_utc=local.astimezone(datetime.timezone.utc).isoformat(),display_markets={},telegram_picks={})
     def club(t):
      crest=str(t.get('crest') or '')
      img='<img loading="lazy" alt="" src="'+escape(crest,quote=True)+'">' if crest.startswith('https://') else '<i>⚽</i>'
@@ -380,16 +438,19 @@ class Handler(BaseHTTPRequestHandler):
      for category,keys in groups.items():
       k,v=max(((k,values[k]) for k in keys),key=lambda x:x[1])
       if category!='1x2' and v<80:continue
+      records[-1]['display_markets'][category]={'selection':k,'probability':v}
       if v>=80:records[-1]['telegram_picks']['1X2' if category=='1x2' else 'GOALS']=(v,k)
       cards.append(f'<article data-category="{category}" data-date="{local.date()}" data-league="{league_name}" data-max="{v}"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>{"ISSUE LA PLUS PROBABLE" if category=="1x2" else "MEILLEURE SÉLECTION"}</small><span>{k}<b>{v}%</b></span></section></article>')
      cards.append(f'<article data-category="btts" data-date="{local.date()}" data-league="{league_name}" data-max="{values["BTTS"]}"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>LES DEUX ÉQUIPES MARQUENT</small><span>BTTS Oui<b>{values["BTTS"]}%</b></span></section></article>')
+     records[-1]['display_markets']['btts']={'selection':'Oui','probability':values['BTTS']}
+     records[-1]['display_markets']['score']=[dict(selection=k,probability=v) for k,v in pred[11]]
      score_options="".join(f"<span>{escape(k)}<b>{v}%</b></span>" for k,v in pred[11])
      cards.append(f'<article data-category="score" data-date="{local.date()}" data-league="{league_name}" data-max="{pred[11][0][1]}"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>TOP 3 SCORES · ESTIMATIONS</small>{score_options}</section></article>')
      if cid not in ('EL','ECL'):
       if cid not in scorers:
        try:scorers[cid]=api(f'competitions/{cid}/scorers?limit=50').get('scorers',[])
        except Exception as e:
-        scorers[cid]=[];print('Scorers unavailable:',cid,getattr(e,'code',type(e).__name__),flush=True)
+        scorers[cid]=[];coverage['scorers_unavailable'].append(cid);print('Scorers unavailable:',cid,getattr(e,'code',type(e).__name__),flush=True)
       candidates=[]
       for player in scorers[cid]:
        if player.get('team',{}).get('id') not in (h['id'],a['id']):continue
@@ -399,6 +460,7 @@ class Handler(BaseHTTPRequestHandler):
        candidates.append((probability,player.get('player',{}).get('name',''),g,n))
       if candidates:
        p,name,g,n=max(candidates)
+       records[-1]['display_markets']['scorer']={'selection':name,'probability':p,'conditional_on_playing':True}
        records[-1]['telegram_picks']['BUTEURS']=(p,name+' marque (si participation)')
        cards.append(f'<article data-category="scorer" data-date="{local.date()}" data-league="{league_name}" data-max="{p}"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>ESTIMATION SI LE JOUEUR PARTICIPE</small><span>{escape(name)}<b>{p}%</b></span><small>{g} buts en {n} matchs · titularisation non confirmée</small></section></article>')
 
@@ -415,8 +477,8 @@ class Handler(BaseHTTPRequestHandler):
    if len(lines)==1:lines.append('Aucune sélection disponible')
    self.send_response(200);self.send_header('Content-Type','text/plain; charset=utf-8');self.end_headers();self.wfile.write(('\n'.join(lines)).encode());return
   if self.path.split('?')[0]=='/api/predictions':
-   self.send_response(503 if errors else 200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(json.dumps(dict(matches=records,errors=errors)).encode());return
-  page='''<!doctype html><html lang="fr"><meta http-equiv="refresh" content="900"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FOOTVISION AI</title><style>body{background:#091526;color:#e9f2ff;font:16px system-ui;margin:0 auto;max-width:900px;padding:20px}h1{color:#56e6a0}article{background:#14263c;border:1px solid #28435c;border-radius:16px;padding:16px;margin:12px 0}h2{font-size:19px}section{display:flex;flex-wrap:wrap;gap:8px}span{background:#203950;padding:10px;border-radius:9px;font-size:12px}b{display:block;color:#56e6a0;font-size:19px}select{background:#203950;color:white;border:1px solid #456;padding:10px;border-radius:8px}h2 img{vertical-align:middle;margin-right:5px;object-fit:contain}small,p{color:#b4c7db}button{background:#56e6a0;color:#092219;border:0;padding:12px;border-radius:10px;font-weight:bold}body{background:radial-gradient(ellipse at 15% 0%,#17634d 0%,transparent 35%),radial-gradient(ellipse at 90% 10%,#164e43 0%,transparent 35%),repeating-linear-gradient(105deg,transparent 0 90px,#ffffff05 91px 92px),#050e12;background-attachment:fixed}article{background:linear-gradient(145deg,#132d29,#09171e);border:1px solid #28644f;box-shadow:0 8px 24px #0005}h2 img{width:48px;height:48px;background:#ffffffed;border-radius:12px;padding:5px}h1{font-size:clamp(28px,6vw,48px);letter-spacing:2px;text-shadow:0 0 25px #36ff9970}span{background:#102e28;border:1px solid #23513f} .hero{position:relative;overflow:hidden;padding:32px 20px;border:1px solid #398a69;border-radius:24px;background:radial-gradient(ellipse at 50% 110%,#298452,transparent 65%),linear-gradient(160deg,#102d28,#061013);margin-bottom:20px}.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(120deg,transparent 0 45px,#b6ffdd08 46px 48px)}.hero small{color:#8df9c1}.hero h1{margin:8px 0}.hero p{letter-spacing:3px;font-size:12px} .matchup{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;text-align:center;gap:8px;margin:20px 0}.club{display:flex;flex-direction:column;align-items:center;gap:10px;overflow-wrap:anywhere}.club img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:14px;padding:8px}.club strong{font-size:15px}.versus{color:#8df9c1;font-weight:900;font-size:18px}article{border-color:#388a65;background:linear-gradient(145deg,#173b30,#081b18)}section span{flex:1 0 18%;text-align:center}section span b{font-size:21px}body{background:#091426 url('https://raw.githubusercontent.com/abheekaree3-dev/footstats-ai/main/background.png') center top/100% auto fixed no-repeat;color:#eee}body:before{content:'';position:fixed;inset:0;z-index:-1;background:#07122277}.hero{background:#071222b0;border:1px solid #b58b45;border-radius:16px;padding:20px}.hero:after{display:none}.hero h1,.hero small,h1,b,.versus{color:#e5bf69;text-shadow:none}.hero p{letter-spacing:1px}article{background:rgba(12,25,45,.94);border:1px solid #30415a;border-left:3px solid #c9a45b;border-radius:14px}.club img{width:48px;height:48px;background:transparent;padding:0;border-radius:0}.club strong{font-size:13px}.matchup{margin:14px 0}section{display:block}section span{display:flex;align-items:center;justify-content:space-between;background:transparent;border:0;border-top:1px solid #ffffff20;border-radius:0;padding:10px 0;font-size:13px}section span b{font-size:25px;color:#e5bf69}button,select{background:#182941;color:#e5bf69;border:1px solid #685b3d;font-size:13px}small,p{color:#c6d3e2}section small{font-size:10px;letter-spacing:1.5px;color:#c9a45b}section span{padding:7px 0;border:0}.matchup{margin:10px 0}.club img{width:42px;height:42px}article{padding:13px}#categories{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#categories button.active{background:#e5bf69;color:#0d192c}article[hidden]{display:none}</style><style>body{padding:12px}.hero{padding:12px;margin-bottom:10px}.hero h1{font-size:26px}#categories{display:flex;overflow-x:auto;gap:6px}#categories button{white-space:nowrap;flex-shrink:0}#dates{display:flex;overflow-x:auto;gap:6px;margin:12px 0}#dates button.active{background:#e5bf69;color:#091426}#search{background:#182941;color:white;border:1px solid #685b3d;border-radius:8px;padding:10px;box-sizing:border-box;width:100%}.league-heading{background:#26364b;color:#e5bf69;padding:10px;margin:12px 0 0;font-size:14px}.league-heading[hidden]{display:none}article{display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,30%);gap:4px 12px;border-radius:0;margin:0;padding:10px;border-left:0;box-shadow:none}article>small{grid-column:1/-1;font-size:10px}.matchup{display:flex;flex-direction:column;align-items:stretch;margin:0;gap:8px;text-align:left}.club{flex-direction:row;gap:8px}.club img{width:26px;height:26px}.versus{display:none}article section{align-self:center;text-align:right}section span{display:block;padding:3px 0;text-align:right}section span b{font-size:22px}section small{letter-spacing:0;font-size:9px}.fav{padding:4px 8px;justify-self:start}article[hidden]{display:none}</style><style>body{padding:8px;background-image:linear-gradient(#071222b8,#071222df),url(https://raw.githubusercontent.com/abheekaree3-dev/footstats-ai/main/background.png)}.compact-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px}.compact-head h1{font-size:21px;margin:0;letter-spacing:1px}.compact-head small{font-size:11px}.compact-head button{padding:5px 12px;font-size:20px}#dates,#categories{margin:6px 0;scrollbar-width:none}#dates button,#categories button{padding:8px;font-size:11px;flex-shrink:0}#search{padding:7px;font-size:12px}#day{display:none}#league,#sort{padding:6px;font-size:11px}#category-note,.risk{font-size:10px;margin:5px 0}.league-heading{margin:5px 0 0;padding:7px}article{padding:7px}.club img{width:22px;height:22px}</style><header class="compact-head"><h1>FOOTVISION AI <small>V7</small></h1><button onclick="location.reload()" aria-label="Actualiser">↻</button></header><div id="dates"></div><input id="search" placeholder="Rechercher une équipe ou un championnat"><nav id="categories"><button data-tab="top">TOP PRONOS</button><button data-tab="1x2">1X2</button><button data-tab="goals">OVER / UNDER</button><button data-tab="btts">BTTS</button><button data-tab="score">SCORE EXACT</button><button data-tab="scorer">BUTEURS PROBABLES</button></nav><div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"><select id="day"><option value="">Toutes les dates</option></select><select id="league"><option value="">Tous les championnats</option></select><button id="sort">Trier par probabilité</button></div><p id="category-note"></p><p class="risk">Estimations non calibrées · Aucun gain garanti.</p>'''+''.join('<p>'+e+'</p>' for e in errors)+(''.join(cards) or '<p>Aucun match disponible.</p>')+'''<script>const cards=[...document.querySelectorAll('article')],day=document.querySelector('#day'),league=document.querySelector('#league'),tabs=[...document.querySelectorAll('[data-tab]')],note=document.querySelector('#category-note');let category='top';for(const [el,key] of [[day,'date'],[league,'league']])for(const v of [...new Set(cards.map(a=>a.dataset[key]))].sort())el.add(new Option(v,v));day.value=cards.length?cards[0].dataset.date:"";const search=document.querySelector('#search'),dates=document.querySelector('#dates');const now=new Date();for(let i=0;i<7;i++){const d=new Date(now);d.setDate(d.getDate()+i);const v=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);if(![...day.options].some(o=>o.value===v))day.add(new Option(v,v));if(i===0)day.value=v}const opts=[...day.options].sort((a,b)=>a.value.localeCompare(b.value));for(const opt of opts){const b=document.createElement('button');b.textContent=opt.value?opt.value.slice(8)+'/'+opt.value.slice(5,7):'Toutes';b.dataset.day=opt.value;b.onclick=()=>{day.value=opt.value;filter()};dates.append(b)}function filter(){let count=0;cards.forEach(a=>{a.hidden=(category==='top'?(!['1x2','goals'].includes(a.dataset.category)||Number(a.dataset.max)<80):a.dataset.category!==category||(category==='goals'&&a.textContent.includes('BTTS')))||!a.textContent.toLowerCase().includes(search.value.toLowerCase())||(day.value&&a.dataset.date!==day.value)||(league.value&&a.dataset.league!==league.value);if(!a.hidden)count++});document.querySelectorAll('.league-heading').forEach(h=>h.remove());let last='';for(const a of document.querySelectorAll('article:not([hidden])')){if(a.dataset.league!==last){const h=document.createElement('h2');h.className='league-heading';h.textContent=a.dataset.league;a.before(h);last=a.dataset.league}}dates.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.day===day.value));tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===category));note.textContent=category==='scorer'?(count?count+' sélection(s) · estimations conditionnelles à la participation':'Aucun buteur disponible : statistiques individuelles absentes.'):category==='btts'?count+' match(s) · BTTS Oui, sans seuil':category==='score'?'Trois scores les plus probables · estimations non calibrées.':category==='1x2'?(count?count+' match(s) · issue la plus probable, sans seuil':'Aucune estimation disponible.'):count?count+' sélection(s) · seuil 80 %':'Aucune sélection au seuil de 80 %.'}tabs.forEach(t=>t.onclick=()=>{category=t.dataset.tab;filter()});day.onchange=league.onchange=search.oninput=filter;cards.sort((a,b)=>a.dataset.league.localeCompare(b.dataset.league)).forEach(a=>document.body.appendChild(a));filter();document.querySelector('#sort').onclick=()=>{cards.sort((a,b)=>a.dataset.league.localeCompare(b.dataset.league)||Number(b.dataset.max)-Number(a.dataset.max)).forEach(a=>document.body.appendChild(a));filter()};</script></html>'''
+   self.send_response(503 if errors else 200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(json.dumps(dict(matches=records,errors=errors,generated_at_utc=captured.isoformat(),revision=os.getenv('RENDER_GIT_COMMIT',''),model_coverage=coverage)).encode());return
+  page='''<!doctype html><html lang="fr"><meta http-equiv="refresh" content="900"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FOOTVISION AI</title><style>body{background:#091526;color:#e9f2ff;font:16px system-ui;margin:0 auto;max-width:900px;padding:20px}h1{color:#56e6a0}article{background:#14263c;border:1px solid #28435c;border-radius:16px;padding:16px;margin:12px 0}h2{font-size:19px}section{display:flex;flex-wrap:wrap;gap:8px}span{background:#203950;padding:10px;border-radius:9px;font-size:12px}b{display:block;color:#56e6a0;font-size:19px}select{background:#203950;color:white;border:1px solid #456;padding:10px;border-radius:8px}h2 img{vertical-align:middle;margin-right:5px;object-fit:contain}small,p{color:#b4c7db}button{background:#56e6a0;color:#092219;border:0;padding:12px;border-radius:10px;font-weight:bold}body{background:radial-gradient(ellipse at 15% 0%,#17634d 0%,transparent 35%),radial-gradient(ellipse at 90% 10%,#164e43 0%,transparent 35%),repeating-linear-gradient(105deg,transparent 0 90px,#ffffff05 91px 92px),#050e12;background-attachment:fixed}article{background:linear-gradient(145deg,#132d29,#09171e);border:1px solid #28644f;box-shadow:0 8px 24px #0005}h2 img{width:48px;height:48px;background:#ffffffed;border-radius:12px;padding:5px}h1{font-size:clamp(28px,6vw,48px);letter-spacing:2px;text-shadow:0 0 25px #36ff9970}span{background:#102e28;border:1px solid #23513f} .hero{position:relative;overflow:hidden;padding:32px 20px;border:1px solid #398a69;border-radius:24px;background:radial-gradient(ellipse at 50% 110%,#298452,transparent 65%),linear-gradient(160deg,#102d28,#061013);margin-bottom:20px}.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(120deg,transparent 0 45px,#b6ffdd08 46px 48px)}.hero small{color:#8df9c1}.hero h1{margin:8px 0}.hero p{letter-spacing:3px;font-size:12px} .matchup{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;text-align:center;gap:8px;margin:20px 0}.club{display:flex;flex-direction:column;align-items:center;gap:10px;overflow-wrap:anywhere}.club img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:14px;padding:8px}.club strong{font-size:15px}.versus{color:#8df9c1;font-weight:900;font-size:18px}article{border-color:#388a65;background:linear-gradient(145deg,#173b30,#081b18)}section span{flex:1 0 18%;text-align:center}section span b{font-size:21px}body{background:#091426 url('https://raw.githubusercontent.com/abheekaree3-dev/footstats-ai/main/background.png') center top/100% auto fixed no-repeat;color:#eee}body:before{content:'';position:fixed;inset:0;z-index:-1;background:#07122277}.hero{background:#071222b0;border:1px solid #b58b45;border-radius:16px;padding:20px}.hero:after{display:none}.hero h1,.hero small,h1,b,.versus{color:#e5bf69;text-shadow:none}.hero p{letter-spacing:1px}article{background:rgba(12,25,45,.94);border:1px solid #30415a;border-left:3px solid #c9a45b;border-radius:14px}.club img{width:48px;height:48px;background:transparent;padding:0;border-radius:0}.club strong{font-size:13px}.matchup{margin:14px 0}section{display:block}section span{display:flex;align-items:center;justify-content:space-between;background:transparent;border:0;border-top:1px solid #ffffff20;border-radius:0;padding:10px 0;font-size:13px}section span b{font-size:25px;color:#e5bf69}button,select{background:#182941;color:#e5bf69;border:1px solid #685b3d;font-size:13px}small,p{color:#c6d3e2}section small{font-size:10px;letter-spacing:1.5px;color:#c9a45b}section span{padding:7px 0;border:0}.matchup{margin:10px 0}.club img{width:42px;height:42px}article{padding:13px}#categories{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#categories button.active{background:#e5bf69;color:#0d192c}article[hidden]{display:none}</style><style>body{padding:12px}.hero{padding:12px;margin-bottom:10px}.hero h1{font-size:26px}#categories{display:flex;overflow-x:auto;gap:6px}#categories button{white-space:nowrap;flex-shrink:0}#dates{display:flex;overflow-x:auto;gap:6px;margin:12px 0}#dates button.active{background:#e5bf69;color:#091426}#search{background:#182941;color:white;border:1px solid #685b3d;border-radius:8px;padding:10px;box-sizing:border-box;width:100%}.league-heading{background:#26364b;color:#e5bf69;padding:10px;margin:12px 0 0;font-size:14px}.league-heading[hidden]{display:none}article{display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,30%);gap:4px 12px;border-radius:0;margin:0;padding:10px;border-left:0;box-shadow:none}article>small{grid-column:1/-1;font-size:10px}.matchup{display:flex;flex-direction:column;align-items:stretch;margin:0;gap:8px;text-align:left}.club{flex-direction:row;gap:8px}.club img{width:26px;height:26px}.versus{display:none}article section{align-self:center;text-align:right}section span{display:block;padding:3px 0;text-align:right}section span b{font-size:22px}section small{letter-spacing:0;font-size:9px}.fav{padding:4px 8px;justify-self:start}article[hidden]{display:none}</style><style>body{padding:8px;background-image:linear-gradient(#071222b8,#071222df),url(https://raw.githubusercontent.com/abheekaree3-dev/footstats-ai/main/background.png)}.compact-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px}.compact-head h1{font-size:21px;margin:0;letter-spacing:1px}.compact-head small{font-size:11px}.compact-head button{padding:5px 12px;font-size:20px}#dates,#categories{margin:6px 0;scrollbar-width:none}#dates button,#categories button{padding:8px;font-size:11px;flex-shrink:0}#search{padding:7px;font-size:12px}#day{display:none}#league,#sort{padding:6px;font-size:11px}#category-note,.risk{font-size:10px;margin:5px 0}.league-heading{margin:5px 0 0;padding:7px}article{padding:7px}.club img{width:22px;height:22px}</style><header class="compact-head"><h1>FOOTVISION AI <small>V7</small></h1><button onclick="location.reload()" aria-label="Actualiser">↻</button></header><div id="dates"></div><input id="search" placeholder="Rechercher une équipe ou un championnat"><nav id="categories"><button data-tab="top">TOP PRONOS</button><button data-tab="1x2">1X2</button><button data-tab="goals">OVER / UNDER</button><button data-tab="btts">BTTS</button><button data-tab="score">SCORE EXACT</button><button data-tab="scorer">BUTEURS PROBABLES</button></nav><div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"><select id="day"><option value="">Toutes les dates</option></select><select id="league"><option value="">Tous les championnats</option></select><button id="sort">Trier par probabilité</button></div><p id="category-note"></p><p><small>Football data provided by the Football-Data.org API</small></p><p class="risk">Estimations non calibrées · Aucun gain garanti.</p>'''+''.join('<p>'+e+'</p>' for e in errors)+(''.join(cards) or '<p>Aucun match disponible.</p>')+'''<script>const cards=[...document.querySelectorAll('article')],day=document.querySelector('#day'),league=document.querySelector('#league'),tabs=[...document.querySelectorAll('[data-tab]')],note=document.querySelector('#category-note');let category='top';for(const [el,key] of [[day,'date'],[league,'league']])for(const v of [...new Set(cards.map(a=>a.dataset[key]))].sort())el.add(new Option(v,v));day.value=cards.length?cards[0].dataset.date:"";const search=document.querySelector('#search'),dates=document.querySelector('#dates');const now=new Date();for(let i=0;i<7;i++){const d=new Date(now);d.setDate(d.getDate()+i);const v=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);if(![...day.options].some(o=>o.value===v))day.add(new Option(v,v));if(i===0)day.value=v}const opts=[...day.options].sort((a,b)=>a.value.localeCompare(b.value));for(const opt of opts){const b=document.createElement('button');b.textContent=opt.value?opt.value.slice(8)+'/'+opt.value.slice(5,7):'Toutes';b.dataset.day=opt.value;b.onclick=()=>{day.value=opt.value;filter()};dates.append(b)}function filter(){let count=0;cards.forEach(a=>{a.hidden=(category==='top'?(!['1x2','goals'].includes(a.dataset.category)||Number(a.dataset.max)<80):a.dataset.category!==category||(category==='goals'&&a.textContent.includes('BTTS')))||!a.textContent.toLowerCase().includes(search.value.toLowerCase())||(day.value&&a.dataset.date!==day.value)||(league.value&&a.dataset.league!==league.value);if(!a.hidden)count++});document.querySelectorAll('.league-heading').forEach(h=>h.remove());let last='';for(const a of document.querySelectorAll('article:not([hidden])')){if(a.dataset.league!==last){const h=document.createElement('h2');h.className='league-heading';h.textContent=a.dataset.league;a.before(h);last=a.dataset.league}}dates.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.day===day.value));tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===category));note.textContent=category==='scorer'?(count?count+' sélection(s) · estimations conditionnelles à la participation':'Aucun buteur disponible : statistiques individuelles absentes.'):category==='btts'?count+' match(s) · BTTS Oui, sans seuil':category==='score'?'Trois scores les plus probables · estimations non calibrées.':category==='1x2'?(count?count+' match(s) · issue la plus probable, sans seuil':'Aucune estimation disponible.'):count?count+' sélection(s) · seuil 80 %':'Aucune sélection au seuil de 80 %.'}tabs.forEach(t=>t.onclick=()=>{category=t.dataset.tab;filter()});day.onchange=league.onchange=search.oninput=filter;cards.sort((a,b)=>a.dataset.league.localeCompare(b.dataset.league)).forEach(a=>document.body.appendChild(a));filter();document.querySelector('#sort').onclick=()=>{cards.sort((a,b)=>a.dataset.league.localeCompare(b.dataset.league)||Number(b.dataset.max)-Number(a.dataset.max)).forEach(a=>document.body.appendChild(a));filter()};</script></html>'''
   self.send_response(200 if not errors else 503);self.send_header('Content-Type','text/html; charset=utf-8');self.end_headers();self.wfile.write(page.encode())
 if __name__=='__main__':
  assert predict(1,1)[0]==predict(1,1)[2]
