@@ -456,7 +456,18 @@ class Handler(BaseHTTPRequestHandler):
        if player.get('team',{}).get('id') not in (h['id'],a['id']):continue
        n=player.get('playedMatches');g=player.get('goals')
        if not isinstance(n,int) or n<5 or not isinstance(g,int) or g<1:continue
-       probability=round(100*(1-math.exp(-g/n)))
+       # Shrink small samples and adjust for opponent defensive record.
+       team_id=player.get('team',{}).get('id')
+       opponent=a if team_id==h['id'] else h
+       rows=table.get('TOTAL',[]) if cid in tables else []
+       valid=[x for x in rows if x.get('playedGames',0)>=5]
+       base=sum(x['goalsAgainst'] for x in valid)/sum(x['playedGames'] for x in valid) if valid else 0
+       opp=next((x for x in valid if x['team']['id']==opponent['id']),None)
+       factor=1.0
+       if opp and base>0:
+        factor=max(.7,min(1.3,(opp['goalsAgainst']+8*base)/(opp['playedGames']+8)/base))
+       rate=(g+5*.25)/(n+5)*factor
+       probability=round(100*(1-math.exp(-rate)))
        candidates.append((probability,player.get('player',{}).get('name',''),g,n))
       if candidates:
        p,name,g,n=max(candidates)
