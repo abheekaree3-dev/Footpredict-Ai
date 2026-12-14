@@ -186,10 +186,39 @@ def history_features(today):
   status=history_status
  by_code={}
  for m in match_map.values():by_code.setdefault(m['competition']['code'],[]).append(m)
- return ({k:(recent_form(v,str(today)),elo_ratings(v,str(today))) for k,v in by_code.items()},
+ return ({k:(recent_form(v,str(today)),elo_ratings(v,str(today)),fit_goal_model(v,str(today))) for k,v in by_code.items()},
          dict(status=status,days_covered=days,finished_matches=len(match_map)))
 
-def rates(rows,home,away,home_rows=None,away_rows=None,form=None,elo=None,home_advantage=(1.1,.9)):
+def fit_goal_model(matches,cutoff):
+ # Regularized Poisson regression with chronological holdout.
+ games=[]
+ for m in sorted(matches,key=lambda x:x.get('utcDate','')):
+  if m.get('status')!='FINISHED' or m.get('utcDate','')>=cutoff:continue
+  q=m.get('score',{}).get('fullTime') or {}
+  h,a=q.get('home'),q.get('away')
+  if type(h) is int and type(a) is int:
+   games.append((m['homeTeam']['id'],m['awayTeam']['id'],h,a))
+ if len(games)<100:return None
+ split=int(len(games)*.8)
+ train,test=games[:split],games[split:]
+ attack={};defense={};bias=[math.log(1.4),math.log(1.1)]
+ def rate(t,o,i):
+  return math.exp(max(-2,min(1.6,bias[i]+attack.get(t,0)+defense.get(o,0))))
+ for epoch in range(35):
+  for h,a,x,y in train:
+   for t,o,i,g in ((h,a,0,x),(a,h,1,y)):
+    err=g-rate(t,o,i)
+    bias[i]+=.003*err
+    attack[t]=attack.get(t,0)+.012*(err-.12*attack.get(t,0))
+    defense[o]=defense.get(o,0)+.012*(err-.12*defense.get(o,0))
+ def loss(g,l):return l-g*math.log(l)
+ base=[max(.1,sum(m[i+2] for m in train)/len(train)) for i in range(2)]
+ fitted=sum(loss(x,rate(h,a,0))+loss(y,rate(a,h,1)) for h,a,x,y in test)
+ naive=sum(loss(x,base[0])+loss(y,base[1]) for h,a,x,y in test)
+ if fitted>=naive:return None
+ return (attack,defense,bias)
+
+def rates(rows,home,away,home_rows=None,away_rows=None,form=None,elo=None,home_advantage=(1.1,.9),learned=None):
  valid=[x for x in rows if x['playedGames']>=5]
  if len(valid)<6:return None
  baseline=sum(x['goalsFor'] for x in valid)/sum(x['playedGames'] for x in valid)
@@ -214,7 +243,14 @@ def rates(rows,home,away,home_rows=None,away_rows=None,form=None,elo=None,home_a
  shift=0
  if elo and home in elo and away in elo:
   shift=max(-.15,min(.15,(elo[home]-elo[away])/1000))
- return predict(max(.15,min(5,h[0]*a[1]/baseline*(1 if home_rows else home_advantage[0])*math.exp(shift))),max(.15,min(5,a[0]*h[1]/baseline*(1 if away_rows else home_advantage[1])*math.exp(-shift))))
+ lh=h[0]*a[1]/baseline*(1 if home_rows else home_advantage[0])*math.exp(shift)
+ la=a[0]*h[1]/baseline*(1 if away_rows else home_advantage[1])*math.exp(-shift)
+ if learned:
+  attack,defense,bias=learned
+  if all(t in attack and t in defense for t in (home,away)):
+   lh=.8*lh+.2*math.exp(max(-2,min(1.6,bias[0]+attack[home]+defense[away])))
+   la=.8*la+.2*math.exp(max(-2,min(1.6,bias[1]+attack[away]+defense[home])))
+ return predict(max(.15,min(5,lh)),max(.15,min(5,la)))
 EUROPE=[('uefa.europa','EL','UEFA Europa League'),('uefa.europa.conf','ECL','UEFA Conference League'),('eng.league_cup','ESLC','Coupe de la Ligue anglaise'),('eng.3','ESL1','League One'),('eng.4','ESL2','League Two'),('esp.copa_del_rey','ESCDR','Coupe du Roi'),('ita.coppa_italia','ESCI','Coupe d’Italie'),('ger.dfb_pokal','ESDFB','Coupe d’Allemagne'),('fra.coupe_de_france','ESCDF','Coupe de France'),('ned.knvb_beker','ESKNVB','Coupe des Pays-Bas'),('sco.1','ESSCO','Premiership écossaise'),('bel.1','ESBEL','Belgique'),('tur.1','ESTUR','Turquie')]
 espn_request_lock=threading.Lock()
 espn_inflight={}
@@ -275,6 +311,7 @@ def european_matches(today,end):
     seen.add(event['id'])
    except (KeyError,ValueError,TypeError,IndexError,StopIteration):continue
   form=recent_form(history,str(today))
+  learned=fit_goal_model(history,str(today))
   for e in events.values():
    try:
     day=datetime.datetime.fromisoformat(e['date'].replace('Z','+00:00')).astimezone(PARIS).date()
@@ -285,7 +322,7 @@ def european_matches(today,end):
      x=t['team'];return dict(id=str(x['id']),name=x['displayName'],shortName=x.get('shortDisplayName'),crest=x.get('logo'))
     st=e['status']['type']['name'];status={'STATUS_SCHEDULED':'TIMED','STATUS_FINAL':'FINISHED','STATUS_FULL_TIME':'FINISHED','STATUS_POSTPONED':'POSTPONED'}.get(st,st)
     score=dict(home=int(h['score']),away=int(a['score'])) if status=='FINISHED' else dict(home=None,away=None)
-    pred=rates(rows,str(h['team']['id']),str(a['team']['id']),form=form,elo=elo_ratings(history,str(today)),home_advantage=learn_home_advantage(history,str(today))) if status=='TIMED' else None
+    pred=rates(rows,str(h['team']['id']),str(a['team']['id']),form=form,elo=elo_ratings(history,str(today)),home_advantage=learn_home_advantage(history,str(today)),learned=learned) if status=='TIMED' else None
     result.append(dict(id='espn-'+e['id'],utcDate=e['date'],competition=dict(code=code,name=name),homeTeam=team(h),awayTeam=team(a),status=status,score=dict(fullTime=score),europe_pred=pred))
    except (ValueError,TypeError,KeyError,IndexError,StopIteration):continue
  return result
@@ -458,8 +495,8 @@ class Handler(BaseHTTPRequestHandler):
       try:tables[cid]={s['type']:s['table'] for s in api(f'competitions/{cid}/standings')['standings']}
       except Exception:tables[cid]={};coverage['standings_unavailable'].append(cid)
      table=tables[cid]
-     form,elo=domestic_history.get(cid,({},{}))
-     pred=rates(table.get('TOTAL',[]),h['id'],a['id'],table.get('HOME'),table.get('AWAY'),form,elo)
+     form,elo,learned=domestic_history.get(cid,({},{},None))
+     pred=rates(table.get('TOTAL',[]),h['id'],a['id'],table.get('HOME'),table.get('AWAY'),form,elo,learned=learned)
      if pred and datetime.datetime.fromisoformat(m['utcDate'].replace('Z','+00:00'))>captured:
       coverage['domestic_predictions']+=1
       coverage['with_recent_form']+=int(any(len(form.get(t,[]))>=5 for t in (h['id'],a['id'])))
