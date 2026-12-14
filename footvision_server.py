@@ -72,7 +72,22 @@ def recent_form(matches, cutoff):
    if tid is not None and len(form.setdefault(tid,[]))<10:form[tid].append((gf,ga))
  return form
 
-def rates(rows,home,away,home_rows=None,away_rows=None,form=None):
+def elo_ratings(matches,cutoff):
+ ratings={}; counts={}
+ for m in sorted(matches,key=lambda x:x.get('utcDate','')):
+  if m.get('status')!='FINISHED' or m.get('utcDate','')>=cutoff:continue
+  score=m.get('score',{}).get('fullTime') or {}
+  hg,ag=score.get('home'),score.get('away')
+  h,a=m.get('homeTeam',{}).get('id'),m.get('awayTeam',{}).get('id')
+  if h is None or a is None or type(hg) is not int or type(ag) is not int:continue
+  rh,ra=ratings.get(h,1500),ratings.get(a,1500)
+  expected=1/(1+10**((ra-rh-55)/400))
+  delta=20*((1 if hg>ag else .5 if hg==ag else 0)-expected)
+  ratings[h],ratings[a]=rh+delta,ra-delta
+  counts[h]=counts.get(h,0)+1;counts[a]=counts.get(a,0)+1
+ return {t:r for t,r in ratings.items() if counts[t]>=5}
+
+def rates(rows,home,away,home_rows=None,away_rows=None,form=None,elo=None):
  valid=[x for x in rows if x['playedGames']>=5]
  if len(valid)<6:return None
  baseline=sum(x['goalsFor'] for x in valid)/sum(x['playedGames'] for x in valid)
@@ -93,7 +108,11 @@ def rates(rows,home,away,home_rows=None,away_rows=None,form=None):
   return overall
  h,a=team(home,home_rows),team(away,away_rows)
  if not h or not a:return None
- return predict(max(.15,min(5,h[0]*a[1]/baseline*(1 if home_rows else 1.1))),max(.15,min(5,a[0]*h[1]/baseline*(1 if away_rows else .9))))
+ # Modest Elo adjustment; avoid double counting team strength.
+ shift=0
+ if elo and home in elo and away in elo:
+  shift=max(-.15,min(.15,(elo[home]-elo[away])/1000))
+ return predict(max(.15,min(5,h[0]*a[1]/baseline*(1 if home_rows else 1.1)*math.exp(shift))),max(.15,min(5,a[0]*h[1]/baseline*(1 if away_rows else .9)*math.exp(-shift))))
 EUROPE=[('uefa.europa','EL','UEFA Europa League'),('uefa.europa.conf','ECL','UEFA Conference League')]
 espn_request_lock=threading.Lock()
 espn_inflight={}
@@ -164,7 +183,7 @@ def european_matches(today,end):
      x=t['team'];return dict(id=str(x['id']),name=x['displayName'],shortName=x.get('shortDisplayName'),crest=x.get('logo'))
     st=e['status']['type']['name'];status={'STATUS_SCHEDULED':'TIMED','STATUS_FINAL':'FINISHED','STATUS_FULL_TIME':'FINISHED','STATUS_POSTPONED':'POSTPONED'}.get(st,st)
     score=dict(home=int(h['score']),away=int(a['score'])) if status=='FINISHED' else dict(home=None,away=None)
-    pred=rates(rows,str(h['team']['id']),str(a['team']['id']),form=form) if status=='TIMED' else None
+    pred=rates(rows,str(h['team']['id']),str(a['team']['id']),form=form,elo=elo_ratings(history,str(today))) if status=='TIMED' else None
     result.append(dict(id='espn-'+e['id'],utcDate=e['date'],competition=dict(code=code,name=name),homeTeam=team(h),awayTeam=team(a),status=status,score=dict(fullTime=score),europe_pred=pred))
    except (ValueError,TypeError,KeyError,IndexError,StopIteration):continue
  return result
@@ -324,10 +343,11 @@ class Handler(BaseHTTPRequestHandler):
    if extra:
     codes={m['competition']['code'] for m in extra}
     matches=[m for m in matches if m['competition']['code'] not in codes]+extra
-   tables={};scorers={};history={}
+   tables={};scorers={};history={};elo={}
    try:
     past=today-datetime.timedelta(days=90)
-    history=recent_form(api(f'matches?dateFrom={past}&dateTo={today-datetime.timedelta(days=1)}&status=FINISHED')['matches'],str(today))
+    finished=api(f'matches?dateFrom={past}&dateTo={today-datetime.timedelta(days=1)}&status=FINISHED')['matches']
+    history=recent_form(finished,str(today));elo=elo_ratings(finished,str(today))
    except Exception as e:
     print('Recent form unavailable:',type(e).__name__,flush=True)
    for m in sorted(matches,key=lambda x:x['utcDate']):
@@ -337,7 +357,7 @@ class Handler(BaseHTTPRequestHandler):
       try:tables[cid]={s['type']:s['table'] for s in api(f'competitions/{cid}/standings')['standings']}
       except Exception:tables[cid]={}
      table=tables[cid]
-     pred=rates(table.get('TOTAL',[]),h['id'],a['id'],table.get('HOME'),table.get('AWAY'),history)
+     pred=rates(table.get('TOTAL',[]),h['id'],a['id'],table.get('HOME'),table.get('AWAY'),history,elo)
     score=m.get('score',{}).get('fullTime') or {'home':None,'away':None};result='' if score['home'] is None else f" • {score['home']} - {score['away']}"
     title=escape(str(h['name'])+' — '+str(a['name']))
     logos=''.join('<img loading="lazy" width="32" height="32" alt="" src="'+escape(t['crest'],quote=True)+'">' for t in (h,a) if str(t.get('crest','')).startswith('https://'))
