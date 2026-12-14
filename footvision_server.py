@@ -215,7 +215,7 @@ def rates(rows,home,away,home_rows=None,away_rows=None,form=None,elo=None,home_a
  if elo and home in elo and away in elo:
   shift=max(-.15,min(.15,(elo[home]-elo[away])/1000))
  return predict(max(.15,min(5,h[0]*a[1]/baseline*(1 if home_rows else home_advantage[0])*math.exp(shift))),max(.15,min(5,a[0]*h[1]/baseline*(1 if away_rows else home_advantage[1])*math.exp(-shift))))
-EUROPE=[('uefa.europa','EL','UEFA Europa League'),('uefa.europa.conf','ECL','UEFA Conference League')]
+EUROPE=[('uefa.europa','EL','UEFA Europa League'),('uefa.europa.conf','ECL','UEFA Conference League'),('eng.league_cup','ESLC','Coupe de la Ligue anglaise'),('eng.3','ESL1','League One'),('eng.4','ESL2','League Two'),('esp.copa_del_rey','ESCDR','Coupe du Roi'),('ita.coppa_italia','ESCI','Coupe d’Italie'),('ger.dfb_pokal','ESDFB','Coupe d’Allemagne'),('fra.coupe_de_france','ESCDF','Coupe de France'),('ned.knvb_beker','ESKNVB','Coupe des Pays-Bas'),('sco.1','ESSCO','Premiership écossaise'),('bel.1','ESBEL','Belgique'),('tur.1','ESTUR','Turquie')]
 espn_request_lock=threading.Lock()
 espn_inflight={}
 
@@ -502,7 +502,7 @@ class Handler(BaseHTTPRequestHandler):
      records[-1]['display_markets']['score']=[dict(selection=k,probability=v) for k,v in pred[11]]
      score_options="".join(f"<span>{escape(k)}<b>{v}%</b></span>" for k,v in pred[11])
      cards.append(f'<article data-category="score" data-date="{local.date()}" data-league="{league_name}" data-max="{pred[11][0][1]}"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>TOP 3 SCORES · ESTIMATIONS</small>{score_options}</section></article>')
-     if cid not in ('EL','ECL'):
+     if cid in DOMESTIC_CODES:
       if cid not in scorers:
        try:scorers[cid]=api(f'competitions/{cid}/scorers?limit=50').get('scorers',[])
        except Exception as e:
@@ -515,7 +515,7 @@ class Handler(BaseHTTPRequestHandler):
        # Shrink small samples and adjust for opponent defensive record.
        team_id=player.get('team',{}).get('id')
        opponent=a if team_id==h['id'] else h
-       rows=table.get('TOTAL',[]) if cid in tables else []
+       rows=tables.get(cid,{}).get('TOTAL',[])
        valid=[x for x in rows if x.get('playedGames',0)>=5]
        base=sum(x['goalsAgainst'] for x in valid)/sum(x['playedGames'] for x in valid) if valid else 0
        opp=next((x for x in valid if x['team']['id']==opponent['id']),None)
