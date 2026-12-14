@@ -1,0 +1,93 @@
+name: FOOTVISION prediction snapshot
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/footvision-snapshot.yml']
+permissions:
+  contents: write
+concurrency:
+  group: footvision-prediction-snapshot
+  cancel-in-progress: false
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read public app and save prediction snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import base64, json, os, re, urllib.error, urllib.request
+          from datetime import datetime, timedelta, timezone
+          
+          APP='https://footvision-ai-s79k.onrender.com'
+          BRANCH='footvision-public-data'
+          CATEGORIES={'1x2','goals','btts','score','scorer'}
+          
+          def time_at(s):
+              time=datetime.fromisoformat(s)
+              if time.tzinfo is None: raise ValueError('A source timestamp must include its time zone')
+              return time.astimezone(timezone.utc)
+          
+          def snapshot(source, now):
+              if source.get('errors') or not isinstance(source.get('matches'),list):
+                  raise ValueError('No valid app response; last snapshot preserved')
+              captured=time_at(source['generated_at_utc'])
+              if not now-timedelta(minutes=4)<=captured<=now+timedelta(seconds=30):
+                  raise ValueError('Source timestamp stale or invalid; last snapshot preserved')
+              if not re.fullmatch('[a-f0-9]{7,40}',source.get('revision','')):
+                  raise ValueError('Source deployment revision unavailable')
+              rows=[]
+              for m in source['matches']:
+                  markets=m['display_markets']
+                  if not markets or m['status'] not in ('TIMED','SCHEDULED') or time_at(m['kickoff_utc'])<=now:
+                      continue
+                  if not markets.keys()<=CATEGORIES: raise ValueError('Unknown app category')
+                  for category, items in markets.items():
+                      items=items if category=='score' else [items]
+                      if not isinstance(items,list) or not items: raise ValueError('Empty display category')
+                      for item in items:
+                          value=item['probability']
+                          if type(value) not in (int,float) or not 0<=value<=100 or not isinstance(item['selection'],str) or not item['selection']:
+                              raise ValueError('Bad estimate')
+                          if category=='scorer' and item.get('conditional_on_playing') is not True:
+                              raise ValueError('Missing participation caveat')
+                  rows.append({**{k:m[k] for k in ('match_id','home','away','league','kickoff_utc','date','hour')},'markets':markets})
+              if len(rows)>250 or len({r['match_id'] for r in rows})!=len(rows):
+                  raise ValueError('Fixture count or IDs unexpected')
+              rows.sort(key=lambda m:(m['kickoff_utc'],str(m['match_id'])))
+              return {'schema':1,'app':'FOOTVISION AI','source':APP,'attribution':'Football data provided by the Football-Data.org API · ESPN',
+                      'notice':'Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.',
+                      'captured_at_utc':captured.isoformat(),'expires_at_utc':(captured+timedelta(hours=4)).isoformat(),
+                      'revision':source['revision'],'model_coverage':source.get('model_coverage',{}),'matches':rows}
+          
+          def read_json(request,timeout=30):
+              with urllib.request.urlopen(request,timeout=timeout) as response:
+                  return json.load(response)
+          
+          def main():
+              source=read_json(urllib.request.Request(APP+'/api/predictions',headers={'Accept':'application/json'}),timeout=130)
+              doc=snapshot(source,datetime.now(timezone.utc))
+              file='https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/contents/latest-predictions.json'
+              headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'}
+              content=(json.dumps(doc,ensure_ascii=False,indent=2)+'\n').encode()
+              payload={'branch':BRANCH,'message':'Refresh FOOTVISION predictions snapshot [skip render]',
+                       'content':base64.b64encode(content).decode()}
+              try:
+                  old=read_json(urllib.request.Request(file+'?ref='+BRANCH,headers=headers))
+                  payload['sha']=old['sha']
+                  old_doc=json.loads(base64.b64decode(old['content']))
+                  if time_at(old_doc['captured_at_utc']) >= time_at(doc['captured_at_utc']):
+                      print('Skipped older snapshot');return
+              except urllib.error.HTTPError as error:
+                  if error.code!=404:raise
+              reply=read_json(urllib.request.Request(file,data=json.dumps(payload).encode(),headers=headers,method='PUT'))
+              if not reply.get('commit',{}).get('sha'):raise ValueError('Snapshot commit not confirmed')
+              print(f"Snapshot verified and saved: {len(doc['matches'])} upcoming fixtures at {doc['captured_at_utc']}")
+          
+          if __name__=='__main__':main()
+          PY
