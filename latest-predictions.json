@@ -4,14 +4,14 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-14T16:57:16.376915+00:00",
-  "expires_at_utc": "2026-12-14T20:57:16.376915+00:00",
+  "captured_at_utc": "2026-12-14T19:45:14.528111+00:00",
+  "expires_at_utc": "2026-12-14T23:45:14.528111+00:00",
   "revision": "20a35d858561b094a4c59dc30409bf70636dc728",
   "model_coverage": {
     "status": "available",
     "days_covered": 7,
     "finished_matches": 107,
-    "domestic_predictions": 47,
+    "domestic_predictions": 45,
     "with_recent_form": 0,
     "with_elo": 0,
     "standings_unavailable": [
@@ -23,127 +23,6 @@
     ]
   },
   "matches": [
-    {
-      "match_id": "espn-401888228",
-      "home": "Gaziantep FK",
-      "away": "Besiktas",
-      "league": "Turquie",
-      "kickoff_utc": "2026-12-14T17:00:00+00:00",
-      "date": "2026-12-14",
-      "hour": "18:00",
-      "markets": {
-        "1x2": {
-          "selection": "2",
-          "probability": 61
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 81
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 55
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 10.5
-          },
-          {
-            "selection": "0-2",
-            "probability": 10.3
-          },
-          {
-            "selection": "1-2",
-            "probability": 9.9
-          }
-        ]
-      }
-    },
-    {
-      "match_id": 558497,
-      "home": "Atalanta BC",
-      "away": "Genoa CFC",
-      "league": "Serie A",
-      "kickoff_utc": "2026-12-14T17:30:00+00:00",
-      "date": "2026-12-14",
-      "hour": "18:30",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 51
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 84
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 63
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 10.9
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.6
-          },
-          {
-            "selection": "2-0",
-            "probability": 7.4
-          }
-        ],
-        "scorer": {
-          "selection": "Nikola Krstović",
-          "probability": 41,
-          "conditional_on_playing": true
-        }
-      }
-    },
-    {
-      "match_id": 558496,
-      "home": "Juventus FC",
-      "away": "AC Monza",
-      "league": "Serie A",
-      "kickoff_utc": "2026-12-14T19:45:00+00:00",
-      "date": "2026-12-14",
-      "hour": "20:45",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 60
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 85
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 61
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 9.8
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.8
-          },
-          {
-            "selection": "2-0",
-            "probability": 8.7
-          }
-        ],
-        "scorer": {
-          "selection": "Gustavo Varela",
-          "probability": 45,
-          "conditional_on_playing": true
-        }
-      }
-    },
     {
       "match_id": 560684,
       "home": "Hull City AFC",
@@ -181,7 +60,7 @@
         ],
         "scorer": {
           "selection": "Oliver McBurnie",
-          "probability": 27,
+          "probability": 26,
           "conditional_on_playing": true
         }
       }
@@ -223,7 +102,7 @@
         ],
         "scorer": {
           "selection": "Roberto Fernández",
-          "probability": 33,
+          "probability": 32,
           "conditional_on_playing": true
         }
       }
@@ -265,7 +144,7 @@
         ],
         "scorer": {
           "selection": "Vangelis Pavlidis",
-          "probability": 57,
+          "probability": 55,
           "conditional_on_playing": true
         }
       }
@@ -2715,7 +2594,7 @@
         ],
         "scorer": {
           "selection": "Roberto Fernández",
-          "probability": 36,
+          "probability": 34,
           "conditional_on_playing": true
         }
       }
@@ -3553,28 +3432,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 45
+          "probability": 46
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 79
+          "probability": 80
         },
         "btts": {
           "selection": "Oui",
-          "probability": 58
+          "probability": 59
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 12.4
+            "probability": 12.2
           },
           {
             "selection": "2-1",
-            "probability": 9.3
+            "probability": 9.4
           },
           {
             "selection": "1-0",
-            "probability": 8.3
+            "probability": 8.1
           }
         ]
       }
@@ -3732,7 +3611,7 @@
         ],
         "scorer": {
           "selection": "Gustavo Varela",
-          "probability": 55,
+          "probability": 53,
           "conditional_on_playing": true
         }
       }
@@ -4069,11 +3948,11 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 60
+          "probability": 61
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 85
+          "probability": 86
         },
         "btts": {
           "selection": "Oui",
@@ -4082,15 +3961,15 @@
         "score": [
           {
             "selection": "2-1",
-            "probability": 9.8
+            "probability": 9.7
           },
           {
             "selection": "1-1",
-            "probability": 9.6
+            "probability": 9.4
           },
           {
             "selection": "2-0",
-            "probability": 8.4
+            "probability": 8.5
           }
         ]
       }
@@ -4148,7 +4027,7 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 51
+          "probability": 48
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -4161,15 +4040,15 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 12.0
+            "probability": 12.3
           },
           {
             "selection": "2-1",
-            "probability": 9.7
+            "probability": 9.5
           },
           {
             "selection": "1-0",
-            "probability": 9.0
+            "probability": 8.8
           }
         ],
         "scorer": {
@@ -4427,7 +4306,7 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 37
+          "probability": 40
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -4435,25 +4314,25 @@
         },
         "btts": {
           "selection": "Oui",
-          "probability": 61
+          "probability": 60
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 12.2
+            "probability": 12.3
           },
           {
             "selection": "2-1",
-            "probability": 8.5
+            "probability": 8.8
           },
           {
             "selection": "1-2",
-            "probability": 8.3
+            "probability": 8.0
           }
         ],
         "scorer": {
           "selection": "Nikola Krstović",
-          "probability": 34,
+          "probability": 36,
           "conditional_on_playing": true
         }
       }
