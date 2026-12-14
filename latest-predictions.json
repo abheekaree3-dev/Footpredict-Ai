@@ -1,0 +1,802 @@
+{
+  "schema": 1,
+  "app": "FOOTVISION AI",
+  "source": "https://footvision-ai-s79k.onrender.com",
+  "attribution": "Football data provided by the Football-Data.org API · ESPN",
+  "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
+  "captured_at_utc": "2026-12-14T13:47:46.176638+00:00",
+  "expires_at_utc": "2026-12-14T17:47:46.176638+00:00",
+  "revision": "a9759ffc2c7d7bfc5ed88250e5c9284579d2fa48",
+  "model_coverage": {
+    "status": "available",
+    "days_covered": 7,
+    "finished_matches": 107,
+    "domestic_predictions": 4,
+    "with_recent_form": 0,
+    "with_elo": 0,
+    "standings_unavailable": [
+      "PPL"
+    ],
+    "scorers_unavailable": []
+  },
+  "matches": [
+    {
+      "match_id": 558497,
+      "home": "Atalanta BC",
+      "away": "Genoa CFC",
+      "league": "Serie A",
+      "kickoff_utc": "2026-12-14T17:30:00+00:00",
+      "date": "2026-12-14",
+      "hour": "18:30",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 51
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 84
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 63
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 10.9
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.6
+          },
+          {
+            "selection": "2-0",
+            "probability": 7.4
+          }
+        ],
+        "scorer": {
+          "selection": "Nikola Krstović",
+          "probability": 47,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 558496,
+      "home": "Juventus FC",
+      "away": "AC Monza",
+      "league": "Serie A",
+      "kickoff_utc": "2026-12-14T19:45:00+00:00",
+      "date": "2026-12-14",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 60
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 85
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 61
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 9.8
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.8
+          },
+          {
+            "selection": "2-0",
+            "probability": 8.7
+          }
+        ],
+        "scorer": {
+          "selection": "Gustavo Varela",
+          "probability": 60,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 560684,
+      "home": "Hull City AFC",
+      "away": "Tottenham Hotspur FC",
+      "league": "Premier League",
+      "kickoff_utc": "2026-12-14T20:00:00+00:00",
+      "date": "2026-12-14",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 41
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 43
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 14.3
+          },
+          {
+            "selection": "1-0",
+            "probability": 13.5
+          },
+          {
+            "selection": "0-0",
+            "probability": 13.3
+          }
+        ],
+        "scorer": {
+          "selection": "Oliver McBurnie",
+          "probability": 37,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 564778,
+      "home": "RCD Espanyol de Barcelona",
+      "away": "RC Celta de Vigo",
+      "league": "Primera Division",
+      "kickoff_utc": "2026-12-14T20:00:00+00:00",
+      "date": "2026-12-14",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 43
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 39
+        },
+        "score": [
+          {
+            "selection": "1-0",
+            "probability": 15.4
+          },
+          {
+            "selection": "0-0",
+            "probability": 15.2
+          },
+          {
+            "selection": "1-1",
+            "probability": 14.1
+          }
+        ],
+        "scorer": {
+          "selection": "Roberto Fernández",
+          "probability": 41,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": "espn-401915613",
+      "home": "Universitatea Craiova",
+      "away": "F.C. København",
+      "league": "UEFA Conference League",
+      "kickoff_utc": "2026-12-17T20:00:00+00:00",
+      "date": "2026-12-17",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 45
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 58
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.4
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.3
+          },
+          {
+            "selection": "1-0",
+            "probability": 8.2
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401915614",
+      "home": "Braga",
+      "away": "Egnatia",
+      "league": "UEFA Conference League",
+      "kickoff_utc": "2026-12-17T20:00:00+00:00",
+      "date": "2026-12-17",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 43
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 50
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.8
+          },
+          {
+            "selection": "1-0",
+            "probability": 11.0
+          },
+          {
+            "selection": "0-0",
+            "probability": 9.8
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401915615",
+      "home": "CSKA Sofia",
+      "away": "FC Thun",
+      "league": "UEFA Conference League",
+      "kickoff_utc": "2026-12-17T20:00:00+00:00",
+      "date": "2026-12-17",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 48
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 58
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.2
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.6
+          },
+          {
+            "selection": "1-0",
+            "probability": 8.6
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401915616",
+      "home": "Panathinaikos",
+      "away": "Brighton & Hove Albion",
+      "league": "UEFA Conference League",
+      "kickoff_utc": "2026-12-17T20:00:00+00:00",
+      "date": "2026-12-17",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 41
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 82
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 62
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 11.8
+          },
+          {
+            "selection": "1-2",
+            "probability": 8.9
+          },
+          {
+            "selection": "2-1",
+            "probability": 7.8
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401915617",
+      "home": "Pafos",
+      "away": "Heart of Midlothian",
+      "league": "UEFA Conference League",
+      "kickoff_utc": "2026-12-17T20:00:00+00:00",
+      "date": "2026-12-17",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 40
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 55
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.2
+          },
+          {
+            "selection": "1-0",
+            "probability": 8.8
+          },
+          {
+            "selection": "2-1",
+            "probability": 8.8
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401915618",
+      "home": "KAA Gent",
+      "away": "SK Brann",
+      "league": "UEFA Conference League",
+      "kickoff_utc": "2026-12-17T20:00:00+00:00",
+      "date": "2026-12-17",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 39
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 54
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.4
+          },
+          {
+            "selection": "1-0",
+            "probability": 9.0
+          },
+          {
+            "selection": "2-1",
+            "probability": 8.6
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401915619",
+      "home": "Inter D'Escaldes",
+      "away": "AGF",
+      "league": "UEFA Conference League",
+      "kickoff_utc": "2026-12-17T20:00:00+00:00",
+      "date": "2026-12-17",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 45
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 52
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.5
+          },
+          {
+            "selection": "0-1",
+            "probability": 10.6
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.1
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401915620",
+      "home": "Kauno Zalgiris",
+      "away": "SC Freiburg",
+      "league": "UEFA Conference League",
+      "kickoff_utc": "2026-12-17T20:00:00+00:00",
+      "date": "2026-12-17",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 49
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 83
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 62
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 11.2
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.5
+          },
+          {
+            "selection": "0-2",
+            "probability": 7.4
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401915621",
+      "home": "Jablonec",
+      "away": "Iberia 1999",
+      "league": "UEFA Conference League",
+      "kickoff_utc": "2026-12-17T20:00:00+00:00",
+      "date": "2026-12-17",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 44
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 45
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 14.0
+          },
+          {
+            "selection": "1-0",
+            "probability": 12.9
+          },
+          {
+            "selection": "0-0",
+            "probability": 11.7
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401915622",
+      "home": "Red Star Belgrade",
+      "away": "Trabzonspor",
+      "league": "UEFA Conference League",
+      "kickoff_utc": "2026-12-17T20:00:00+00:00",
+      "date": "2026-12-17",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 39
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 58
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.7
+          },
+          {
+            "selection": "1-2",
+            "probability": 8.7
+          },
+          {
+            "selection": "2-1",
+            "probability": 8.0
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401915623",
+      "home": "Borac Banja Luka",
+      "away": "Riga FC",
+      "league": "UEFA Conference League",
+      "kickoff_utc": "2026-12-17T20:00:00+00:00",
+      "date": "2026-12-17",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 50
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 56
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.4
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.6
+          },
+          {
+            "selection": "1-0",
+            "probability": 9.4
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401915624",
+      "home": "FC Twente",
+      "away": "Kairat Almaty",
+      "league": "UEFA Conference League",
+      "kickoff_utc": "2026-12-17T20:00:00+00:00",
+      "date": "2026-12-17",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 61
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 80
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 53
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 10.8
+          },
+          {
+            "selection": "2-0",
+            "probability": 10.6
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.9
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401915625",
+      "home": "FC Lugano",
+      "away": "Sint-Truidense",
+      "league": "UEFA Conference League",
+      "kickoff_utc": "2026-12-17T20:00:00+00:00",
+      "date": "2026-12-17",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 36
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 55
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.4
+          },
+          {
+            "selection": "0-1",
+            "probability": 8.4
+          },
+          {
+            "selection": "1-0",
+            "probability": 8.3
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401915626",
+      "home": "Atalanta",
+      "away": "Mjällby AIF",
+      "league": "UEFA Conference League",
+      "kickoff_utc": "2026-12-17T20:00:00+00:00",
+      "date": "2026-12-17",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 47
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 55
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.7
+          },
+          {
+            "selection": "1-0",
+            "probability": 9.5
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.4
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401915627",
+      "home": "AS Monaco",
+      "away": "Lincoln Red Imps",
+      "league": "UEFA Conference League",
+      "kickoff_utc": "2026-12-17T20:00:00+00:00",
+      "date": "2026-12-17",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 71
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 86
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 57
+        },
+        "score": [
+          {
+            "selection": "2-0",
+            "probability": 10.0
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.4
+          },
+          {
+            "selection": "3-0",
+            "probability": 8.3
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401915729",
+      "home": "FC Nordsjælland",
+      "away": "KuPS Kuopio",
+      "league": "UEFA Conference League",
+      "kickoff_utc": "2026-12-17T20:00:00+00:00",
+      "date": "2026-12-17",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 66
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 82
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 54
+        },
+        "score": [
+          {
+            "selection": "2-0",
+            "probability": 10.7
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.8
+          },
+          {
+            "selection": "1-1",
+            "probability": 9.7
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401915730",
+      "home": "FC Midtjylland",
+      "away": "Hajduk Split",
+      "league": "UEFA Conference League",
+      "kickoff_utc": "2026-12-17T20:00:00+00:00",
+      "date": "2026-12-17",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 52
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 54
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.2
+          },
+          {
+            "selection": "1-0",
+            "probability": 10.0
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.7
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401915731",
+      "home": "Ajax Amsterdam",
+      "away": "Getafe",
+      "league": "UEFA Conference League",
+      "kickoff_utc": "2026-12-17T20:00:00+00:00",
+      "date": "2026-12-17",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 62
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 86
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 61
+        },
+        "score": [
+          {
+            "selection": "2-1",
+            "probability": 9.7
+          },
+          {
+            "selection": "1-1",
+            "probability": 9.2
+          },
+          {
+            "selection": "2-0",
+            "probability": 8.6
+          }
+        ]
+      }
+    }
+  ]
+}
