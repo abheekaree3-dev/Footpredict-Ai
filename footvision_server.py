@@ -291,11 +291,25 @@ def league_rows(slug,season):
    except (KeyError,TypeError):continue
  return rows
 def cup_prediction(home,away,leagues,form):
- # Only compare teams in the same league until cross-division strength is validated.
+ # Cross-division estimates use regularized league-relative rates and a provisional tier adjustment.
  for rows in leagues:
   p=rates(rows,home,away,form=form)
   if p is not None:return p
- return None
+ def profile(t):
+  for tier,rows in enumerate(leagues):
+   valid=[r for r in rows if r['playedGames']>=5]
+   if len(valid)<6:continue
+   base=sum(r['goalsFor'] for r in valid)/sum(r['playedGames'] for r in valid)
+   if base<=0:continue
+   for r in valid:
+    if r['team']['id']==t:
+     n=r['playedGames']
+     return tier,(r['goalsFor']+8*base)/(n+8)/base,(r['goalsAgainst']+8*base)/(n+8)/base,base
+ h,a=profile(home),profile(away)
+ if not h or not a:return None
+ base=(h[3]+a[3])/2
+ shift=max(-.55,min(.55,.18*(a[0]-h[0])))
+ return predict(max(.15,min(5,base*h[1]*a[2]*1.1*math.exp(shift))),max(.15,min(5,base*a[1]*h[2]*.9*math.exp(-shift))))
 def european_matches(today,end):
  from concurrent.futures import ThreadPoolExecutor
  result=[]
