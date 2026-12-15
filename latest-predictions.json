@@ -4,13 +4,13 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-15T19:49:12.825803+00:00",
-  "expires_at_utc": "2026-12-15T23:49:12.825803+00:00",
+  "captured_at_utc": "2026-12-15T22:38:02.066041+00:00",
+  "expires_at_utc": "2026-12-16T02:38:02.066041+00:00",
   "revision": "dc4741107b9a86f51145c3ca51304a02bd6b9cd5",
   "model_coverage": {
     "status": "available",
     "days_covered": 7,
-    "finished_matches": 108,
+    "finished_matches": 103,
     "domestic_predictions": 50,
     "with_recent_form": 0,
     "with_elo": 0,
@@ -23,80 +23,6 @@
     ]
   },
   "matches": [
-    {
-      "match_id": "espn-401912258",
-      "home": "Bologna",
-      "away": "Palermo",
-      "league": "Coupe d’Italie",
-      "kickoff_utc": "2026-12-15T20:00:00+00:00",
-      "date": "2026-12-15",
-      "hour": "21:00",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 43
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 79
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 59
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 12.4
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.1
-          },
-          {
-            "selection": "1-0",
-            "probability": 7.9
-          }
-        ]
-      }
-    },
-    {
-      "match_id": "espn-401932185",
-      "home": "Manchester City",
-      "away": "Bradford City",
-      "league": "Coupe de la Ligue anglaise",
-      "kickoff_utc": "2026-12-15T20:00:00+00:00",
-      "date": "2026-12-15",
-      "hour": "21:00",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 66
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 76
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 45
-        },
-        "score": [
-          {
-            "selection": "2-0",
-            "probability": 13.0
-          },
-          {
-            "selection": "1-0",
-            "probability": 12.5
-          },
-          {
-            "selection": "1-1",
-            "probability": 10.5
-          }
-        ]
-      }
-    },
     {
       "match_id": "espn-401938085",
       "home": "Girona",
@@ -1914,11 +1840,11 @@
           },
           {
             "selection": "0-1",
-            "probability": 13.2
+            "probability": 13.3
           },
           {
             "selection": "0-3",
-            "probability": 10.1
+            "probability": 10.0
           }
         ]
       }
@@ -2766,20 +2692,20 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 47
+          "probability": 46
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 88
+          "probability": 87
         },
         "btts": {
           "selection": "Oui",
-          "probability": 69
+          "probability": 68
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 9.7
+            "probability": 10.1
           },
           {
             "selection": "2-1",
@@ -2787,7 +2713,7 @@
           },
           {
             "selection": "1-2",
-            "probability": 7.0
+            "probability": 7.2
           }
         ]
       }
@@ -2803,28 +2729,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 36
+          "probability": 37
         },
         "goals": {
-          "selection": "-2,5 buts",
-          "probability": 65
+          "selection": "+1,5 buts",
+          "probability": 64
         },
         "btts": {
           "selection": "Oui",
-          "probability": 43
+          "probability": 44
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 14.6
+            "probability": 14.5
           },
           {
             "selection": "0-0",
-            "probability": 13.3
+            "probability": 12.8
           },
           {
             "selection": "1-0",
-            "probability": 12.2
+            "probability": 12.1
           }
         ]
       }
@@ -2848,12 +2774,12 @@
         },
         "btts": {
           "selection": "Oui",
-          "probability": 62
+          "probability": 61
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 11.4
+            "probability": 11.6
           },
           {
             "selection": "2-1",
@@ -2861,7 +2787,7 @@
           },
           {
             "selection": "1-0",
-            "probability": 7.2
+            "probability": 7.4
           }
         ]
       }
@@ -2951,28 +2877,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 44
+          "probability": 41
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 65
+          "probability": 67
         },
         "btts": {
           "selection": "Oui",
-          "probability": 43
+          "probability": 46
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 14.1
+            "probability": 14.2
           },
           {
             "selection": "1-0",
-            "probability": 13.6
+            "probability": 12.2
           },
           {
             "selection": "0-0",
-            "probability": 12.6
+            "probability": 11.6
           }
         ]
       }
@@ -3062,7 +2988,7 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 63
+          "probability": 62
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -3070,15 +2996,15 @@
         },
         "btts": {
           "selection": "Oui",
-          "probability": 57
+          "probability": 56
         },
         "score": [
           {
-            "selection": "1-2",
-            "probability": 9.9
+            "selection": "1-1",
+            "probability": 10.1
           },
           {
-            "selection": "1-1",
+            "selection": "1-2",
             "probability": 9.9
           },
           {
@@ -3247,7 +3173,7 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 62
+          "probability": 61
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -4064,7 +3990,7 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 37
+          "probability": 36
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -4072,7 +3998,7 @@
         },
         "btts": {
           "selection": "Oui",
-          "probability": 46
+          "probability": 47
         },
         "score": [
           {
@@ -4081,11 +4007,11 @@
           },
           {
             "selection": "0-0",
-            "probability": 11.7
+            "probability": 11.5
           },
           {
             "selection": "0-1",
-            "probability": 11.4
+            "probability": 11.0
           }
         ]
       }
