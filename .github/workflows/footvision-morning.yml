@@ -67,6 +67,24 @@ jobs:
               headers={'Authorization':'Bearer '+os.environ['TELEGRAM_BOT_TOKEN'],
                   'X-Footvision-Date':today,'X-Footvision-Mode':mode,'Content-Type':'application/json'}
               return json.loads(get(SERVER+'/api/telegram/publish', headers, json.dumps(receipt or {}).encode(), 'POST', 230))
+          def export_predictions():
+              import time
+              for attempt in range(8):
+                  try:
+                      data=json.loads(get(SERVER+'/api/predictions',timeout=25))
+                      if data.get('errors') or not data.get('matches'):raise ValueError('Snapshot unavailable')
+                      stamp=datetime.datetime.fromisoformat(data['generated_at_utc'])
+                      now=datetime.datetime.now(datetime.timezone.utc)
+                      if not 0 <= (now-stamp).total_seconds() <= 1800:raise ValueError('Stale snapshot')
+                      day=now.astimezone(PARIS).date().isoformat()
+                      path=day+'-snapshot-'+stamp.strftime('%H%M')+'.json'
+                      create_state(path,data)
+                      print('Verified snapshot exported:',path,len(data['matches']))
+                      return
+                  except (OSError,ValueError,KeyError) as error:
+                      print('Snapshot retry:',type(error).__name__)
+                      if attempt<7:time.sleep(20)
+              raise RuntimeError('No fresh prediction snapshot; no publication')
           def main():
               event=os.environ['GITHUB_EVENT_NAME']
               if event=='workflow_dispatch' and os.environ.get('SEND_TEST')=='true':
@@ -77,6 +95,7 @@ jobs:
                   print('Manual Telegram test accepted.')
                   return
               if event!='schedule':
+                  export_predictions()
                   d=datetime.datetime.fromisoformat('2026-07-01T06:00:00+00:00').astimezone(PARIS)
                   assert mode_at(d)=='morning' and mode_at(d.replace(hour=23,minute=29)) is None
                   assert mode_at(d.replace(hour=23,minute=30))=='recap'
@@ -88,6 +107,7 @@ jobs:
                   return
               now=datetime.datetime.now(PARIS); mode=mode_at(now)
               if not mode:return
+              if mode=='morning':export_predictions()
               today=now.date().isoformat()
               receipt=read_state(today+'-picks.json') if mode=='recap' else None
               if mode=='recap' and not (receipt and receipt.get('picks')):
