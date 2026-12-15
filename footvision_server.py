@@ -256,7 +256,7 @@ def rates(rows,home,away,home_rows=None,away_rows=None,form=None,elo=None,home_a
    lh=.8*lh+.2*math.exp(max(-2,min(1.6,bias[0]+attack[home]+defense[away])))
    la=.8*la+.2*math.exp(max(-2,min(1.6,bias[1]+attack[away]+defense[home])))
  return predict(max(.15,min(5,lh)),max(.15,min(5,la)))
-EUROPE=[('uefa.europa','EL','UEFA Europa League'),('uefa.europa.conf','ECL','UEFA Conference League'),('eng.league_cup','ESLC','Coupe de la Ligue anglaise'),('eng.3','ESL1','League One'),('eng.4','ESL2','League Two'),('esp.copa_del_rey','ESCDR','Coupe du Roi'),('ita.coppa_italia','ESCI','Coupe d’Italie'),('ger.dfb_pokal','ESDFB','Coupe d’Allemagne'),('fra.coupe_de_france','ESCDF','Coupe de France'),('ned.knvb_beker','ESKNVB','Coupe des Pays-Bas'),('sco.1','ESSCO','Premiership écossaise'),('bel.1','ESBEL','Belgique'),('tur.1','ESTUR','Turquie')]
+EUROPE=[('uefa.europa','EL','UEFA Europa League'),('uefa.europa.conf','ECL','UEFA Conference League'),('eng.fa','ESFA','FA Cup'),('eng.league_cup','ESLC','Coupe de la Ligue anglaise'),('eng.3','ESL1','League One'),('eng.4','ESL2','League Two'),('esp.copa_del_rey','ESCDR','Coupe du Roi'),('ita.coppa_italia','ESCI','Coupe d’Italie'),('ger.dfb_pokal','ESDFB','Coupe d’Allemagne'),('fra.coupe_de_france','ESCDF','Coupe de France'),('ned.knvb_beker','ESKNVB','Coupe des Pays-Bas'),('sco.1','ESSCO','Premiership écossaise'),('bel.1','ESBEL','Belgique'),('tur.1','ESTUR','Turquie')]
 espn_request_lock=threading.Lock()
 espn_inflight={}
 
@@ -279,6 +279,23 @@ def espn_json(path, ttl):
    cache[key]=(time.time(),previous,120)
    return previous
 
+CUP_LEAGUES={'eng.fa':['eng.1','eng.2','eng.3','eng.4','eng.5'],'eng.league_cup':['eng.1','eng.2','eng.3','eng.4'],'esp.copa_del_rey':['esp.1','esp.2'],'ita.coppa_italia':['ita.1','ita.2'],'ger.dfb_pokal':['ger.1','ger.2','ger.3'],'fra.coupe_de_france':['fra.1','fra.2'],'ned.knvb_beker':['ned.1','ned.2']}
+def league_rows(slug,season):
+ table=espn_json(f'/apis/v2/sports/soccer/{slug}/standings?season={season}',21600)
+ rows=[]
+ for group in table.get('children',[]):
+  for r in group.get('standings',{}).get('entries',[]):
+   try:
+    stats={a['name']:a.get('value') for a in r['stats']}
+    rows.append(dict(team=dict(id=str(r['team']['id'])),playedGames=stats['gamesPlayed'],goalsFor=stats['pointsFor'],goalsAgainst=stats['pointsAgainst']))
+   except (KeyError,TypeError):continue
+ return rows
+def cup_prediction(home,away,leagues,form):
+ # Only compare teams in the same league until cross-division strength is validated.
+ for rows in leagues:
+  p=rates(rows,home,away,form=form)
+  if p is not None:return p
+ return None
 def european_matches(today,end):
  from concurrent.futures import ThreadPoolExecutor
  result=[]
@@ -320,6 +337,8 @@ def european_matches(today,end):
     seen.add(event['id'])
    except (KeyError,ValueError,TypeError,IndexError,StopIteration):continue
   form=recent_form(history,str(today))
+  with ThreadPoolExecutor(max_workers=4) as pool:
+   cup_tables=list(pool.map(lambda league:league_rows(league,season),CUP_LEAGUES.get(slug,[])))
   learned=fit_goal_model(history,str(today))
   for e in events.values():
    try:
@@ -332,6 +351,8 @@ def european_matches(today,end):
     st=e['status']['type']['name'];status={'STATUS_SCHEDULED':'TIMED','STATUS_FINAL':'FINISHED','STATUS_FULL_TIME':'FINISHED','STATUS_POSTPONED':'POSTPONED'}.get(st,st)
     score=dict(home=int(h['score']),away=int(a['score'])) if status=='FINISHED' else dict(home=None,away=None)
     pred=rates(rows,str(h['team']['id']),str(a['team']['id']),form=form,elo=elo_ratings(history,str(today)),home_advantage=learn_home_advantage(history,str(today)),learned=learned) if status=='TIMED' else None
+    if pred is None and status=='TIMED' and cup_tables:
+     pred=cup_prediction(str(h['team']['id']),str(a['team']['id']),cup_tables,form)
     result.append(dict(id='espn-'+e['id'],utcDate=e['date'],competition=dict(code=code,name=name),homeTeam=team(h),awayTeam=team(a),status=status,score=dict(fullTime=score),europe_pred=pred))
    except (ValueError,TypeError,KeyError,IndexError,StopIteration):continue
  return result
