@@ -304,7 +304,13 @@ def european_matches(today,end):
     except (KeyError,TypeError):continue
   history=[]
   past=today-datetime.timedelta(days=90)
-  data=espn_json(f'/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={past:%Y%m%d}-{today-datetime.timedelta(days=1):%Y%m%d}&limit=500',21600)
+  # Use bounded weekly requests rather than a rejected 90-day range.
+  def history_week(start):
+   stop=min(start+datetime.timedelta(days=6),today-datetime.timedelta(days=1))
+   return espn_json(f'/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={start:%Y%m%d}-{stop:%Y%m%d}&limit=100',21600).get('events',[])
+  starts=[past+datetime.timedelta(days=n) for n in range(0,90,7)]
+  with ThreadPoolExecutor(max_workers=4) as pool:
+   data={'events':[event for batch in pool.map(history_week,starts) for event in batch]}
   seen=set()
   for event in data.get('events',[]):
    try:
