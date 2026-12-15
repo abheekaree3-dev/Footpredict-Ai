@@ -489,100 +489,13 @@ class Handler(BaseHTTPRequestHandler):
    self.send_response(200);self.end_headers();self.wfile.write(b'ok; telegram=workflow-only');return
   if self.path.split('?')[0] in ('/favicon.ico','/apple-touch-icon.png','/apple-touch-icon-precomposed.png'):
    self.send_response(204);self.end_headers();return
-  cards=[];errors=[];records=[];coverage={}
-  captured=datetime.datetime.now(datetime.timezone.utc)
-  today=datetime.datetime.now(ZoneInfo('Europe/Paris')).date();end=today+datetime.timedelta(days=7)
-  try:
-   matches=api(f'matches?dateFrom={today}&dateTo={end}')['matches']
-   extra=european_matches(today,today+datetime.timedelta(days=7))
-   if extra:
-    codes={m['competition']['code'] for m in extra}
-    matches=[m for m in matches if m['competition']['code'] not in codes]+extra
-   tables={};scorers={}
-   domestic_history,coverage=history_features(today)
-   coverage.update(domestic_predictions=0,with_recent_form=0,with_elo=0,standings_unavailable=[],scorers_unavailable=[])
-   for m in sorted(matches,key=lambda x:x['utcDate']):
-    c=m['competition'];h=m['homeTeam'];a=m['awayTeam'];cid=c['code'];pred=m.get('europe_pred')
-    if m['status'] in ('TIMED','SCHEDULED') and cid in DOMESTIC_CODES:
-     if cid not in tables:
-      try:tables[cid]={s['type']:s['table'] for s in api(f'competitions/{cid}/standings')['standings']}
-      except Exception:tables[cid]={};coverage['standings_unavailable'].append(cid)
-     table=tables[cid]
-     form,elo,learned=domestic_history.get(cid,({},{},None))
-     pred=rates(table.get('TOTAL',[]),h['id'],a['id'],table.get('HOME'),table.get('AWAY'),form,elo,learned=learned)
-     if pred and datetime.datetime.fromisoformat(m['utcDate'].replace('Z','+00:00'))>captured:
-      coverage['domestic_predictions']+=1
-      coverage['with_recent_form']+=int(any(len(form.get(t,[]))>=5 for t in (h['id'],a['id'])))
-      coverage['with_elo']+=int(all(t in elo for t in (h['id'],a['id'])) and elo[h['id']]!=elo[a['id']])
-    score=m.get('score',{}).get('fullTime') or {'home':None,'away':None};result='' if score['home'] is None else f" • {score['home']} - {score['away']}"
-    title=escape(str(h['name'])+' — '+str(a['name']))
-    logos=''.join('<img loading="lazy" width="32" height="32" alt="" src="'+escape(t['crest'],quote=True)+'">' for t in (h,a) if str(t.get('crest','')).startswith('https://'))
-    local=datetime.datetime.fromisoformat(m['utcDate'].replace('Z','+00:00')).astimezone(ZoneInfo('Europe/Paris'))
-    detail=escape(c['name']+' • '+local.strftime('%d/%m %H:%M')+' Paris • '+('À venir' if m['status'] in ('TIMED','SCHEDULED') else m['status'])+result)
-    labels=['1','N','2','+1,5 buts','+2,5 buts','BTTS','Score modal','1X','X2','12','-2,5 buts']
-    selected=sorted([(k,v) for k,v in zip(labels,pred or []) if isinstance(v,int) and v>=80],key=lambda x:x[1],reverse=True)[:1]
-    body=''.join(f'<span>{k}<b>{v}{"%" if isinstance(v,int) else ""}</b></span>' for k,v in selected) if pred else '<small>Pas de prévision disponible</small>'
-    records.append(dict(home=h['name'],away=a['name'],home_crest=h.get('crest'),away_crest=a.get('crest'),match=title,league=c['name'],date=str(local.date()),hour=local.strftime('%H:%M'),status=m['status'],match_id=m['id'],final_score=score,probabilities=dict(selected) if selected else None))
-    records[-1].update(kickoff_utc=local.astimezone(datetime.timezone.utc).isoformat(),display_markets={},telegram_picks={})
-    def club(t):
-     crest=str(t.get('crest') or '')
-     img='<img loading="lazy" alt="" src="'+escape(crest,quote=True)+'">' if crest.startswith('https://') else '<i>⚽</i>'
-     return '<div class="club">'+img+'<strong>'+escape(t.get('shortName') or t['name'])+'</strong></div>'
-    matchup=club(h)+'<div class="versus">VS</div>'+club(a)
-    league_name=escape(c['name'],quote=True)
-    if m['status'] in ('TIMED','SCHEDULED'):
-     status_note='Analyse disponible dans les rubriques' if pred else 'Statistiques insuffisantes : aucun pronostic calculé'
-     cards.append(f'<article data-category="fixtures" data-date="{local.date()}" data-league="{league_name}" data-max="0"><small>{detail}</small><div class="matchup">{matchup}</div><small>{status_note}</small></article>')
-    if pred and m['status'] in ('TIMED','SCHEDULED') and local>datetime.datetime.now(ZoneInfo('Europe/Paris')):
-     groups={'1x2':['1','N','2'],'goals':['+1,5 buts','+2,5 buts','-2,5 buts']}
-     values=dict(zip(labels,pred))
-     # Calibrate selected binary goal markets only; preserve coherent 1X2 and score distribution.
-     model=load_calibration()
-     for market in ('+1,5 buts','+2,5 buts','BTTS'):
-      values[market]=calibrated_market(values[market],market,model)
-     values['+2,5 buts']=min(values['+1,5 buts'],values['+2,5 buts'])
-     values['-2,5 buts']=100-values['+2,5 buts']
-     for category,keys in groups.items():
-      k,v=max(((k,values[k]) for k in keys),key=lambda x:x[1])
-      records[-1]['display_markets'][category]={'selection':k,'probability':v}
-      if v>=80:records[-1]['telegram_picks']['1X2' if category=='1x2' else 'GOALS']=(v,k)
-      cards.append(f'<article data-category="{category}" data-date="{local.date()}" data-league="{league_name}" data-max="{v}"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>{"ISSUE LA PLUS PROBABLE" if category=="1x2" else "MEILLEURE SÉLECTION"}</small><span>{k}<b>{v}%</b></span></section></article>')
-     cards.append(f'<article data-category="btts" data-date="{local.date()}" data-league="{league_name}" data-max="{values["BTTS"]}"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>LES DEUX ÉQUIPES MARQUENT</small><span>BTTS Oui<b>{values["BTTS"]}%</b></span></section></article>')
-     records[-1]['display_markets']['btts']={'selection':'Oui','probability':values['BTTS']}
-     records[-1]['display_markets']['score']=[dict(selection=k,probability=v) for k,v in pred[11]]
-     score_options="".join(f"<span>{escape(k)}<b>{v}%</b></span>" for k,v in pred[11])
-     cards.append(f'<article data-category="score" data-date="{local.date()}" data-league="{league_name}" data-max="{pred[11][0][1]}"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>TOP 3 SCORES · ESTIMATIONS</small>{score_options}</section></article>')
-     if cid in DOMESTIC_CODES:
-      if cid not in scorers:
-       try:scorers[cid]=api(f'competitions/{cid}/scorers?limit=50').get('scorers',[])
-       except Exception as e:
-        scorers[cid]=[];coverage['scorers_unavailable'].append(cid);print('Scorers unavailable:',cid,getattr(e,'code',type(e).__name__),flush=True)
-      candidates=[]
-      for player in scorers[cid]:
-       if player.get('team',{}).get('id') not in (h['id'],a['id']):continue
-       n=player.get('playedMatches');g=player.get('goals')
-       if not isinstance(n,int) or n<5 or not isinstance(g,int) or g<1:continue
-       # Shrink small samples and adjust for opponent defensive record.
-       team_id=player.get('team',{}).get('id')
-       opponent=a if team_id==h['id'] else h
-       rows=tables.get(cid,{}).get('TOTAL',[])
-       valid=[x for x in rows if x.get('playedGames',0)>=5]
-       base=sum(x['goalsAgainst'] for x in valid)/sum(x['playedGames'] for x in valid) if valid else 0
-       opp=next((x for x in valid if x['team']['id']==opponent['id']),None)
-       factor=1.0
-       if opp and base>0:
-        factor=max(.7,min(1.3,(opp['goalsAgainst']+8*base)/(opp['playedGames']+8)/base))
-       rate=(g+5*.25)/(n+5)*factor
-       probability=round(100*(1-math.exp(-rate)))
-       candidates.append((probability,player.get('player',{}).get('name',''),g,n))
-      if candidates:
-       p,name,g,n=max(candidates)
-       records[-1]['display_markets']['scorer']={'selection':name,'probability':p,'conditional_on_playing':True}
-       records[-1]['telegram_picks']['BUTEURS']=(p,name+' marque (si participation)')
-       cards.append(f'<article data-category="scorer" data-date="{local.date()}" data-league="{league_name}" data-max="{p}"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>ESTIMATION SI LE JOUEUR PARTICIPE</small><span>{escape(name)}<b>{p}%</b></span><small>{g} buts en {n} matchs · titularisation non confirmée</small></section></article>')
-
-
-  except Exception as e:errors.append('Source indisponible : '+(str(e.code) if isinstance(e,urllib.error.HTTPError) else type(e).__name__))
+  with snapshot_lock: current=snapshot
+  if current is None or current[5]!=datetime.datetime.now(ZoneInfo('Europe/Paris')).date():
+   self.send_response(503);self.send_header('Retry-After','60');self.send_header('Content-Type','application/json' if self.path.split('?')[0]=='/api/predictions' else 'text/plain; charset=utf-8');self.end_headers()
+   self.wfile.write(json.dumps(dict(matches=[],errors=['Actualisation en cours'])).encode() if self.path.split('?')[0]=='/api/predictions' else 'Actualisation des statistiques en cours. Réessayez dans une minute.'.encode());return
+  cards,errors,records,coverage,captured,today,end=current
+  if (datetime.datetime.now(datetime.timezone.utc)-captured).total_seconds()>1800:
+   errors=['Statistiques anciennes : actualisation en cours']
   if self.path.split('?')[0]=='/pronostics.txt':
    lines=['FOOTVISION AI — '+str(today)+' — estimations non calibrées']
    for m in records:
@@ -610,6 +523,112 @@ el('recover').onclick=()=>{if(el('auth-email').reportValidity())run(()=>client.a
 el('logout').onclick=()=>run(()=>client.auth.signOut(),'Déconnexion réussie.');
 </script><details style="padding:8px;background:#182941;border-radius:8px"><summary>Performance IA</summary><div id="ml-report">Chargement…</div></details><script>fetch('/api/performance').then(r=>r.json()).then(d=>{const el=document.getElementById('ml-report');const v=d.validation;el.textContent=v.length?v.map(x=>x.total+' matchs · '+x.tested+' testés · '+(x.tested?(x.accepted?'ML retenu':'ML non retenu')+' · perte ML '+x.ml_loss+' / référence '+x.reference_loss:'Données insuffisantes')).join(' | '):'Pas encore de données de validation';el.appendChild(document.createElement('hr'));el.append(d.prospective)}).catch(()=>document.getElementById('ml-report').textContent='Données indisponibles');</script><div id="dates"></div><input id="search" placeholder="Rechercher une équipe ou un championnat"><nav id="categories"><button data-tab="fixtures">MATCHS</button><button data-tab="top">TOP PRONOS</button><button data-tab="1x2">1X2</button><button data-tab="goals">OVER / UNDER</button><button data-tab="btts">BTTS</button><button data-tab="score">SCORE EXACT</button><button data-tab="scorer">BUTEURS PROBABLES</button></nav><div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"><select id="day"><option value="">Toutes les dates</option></select><select id="league"><option value="">Tous les championnats</option></select><button id="sort">Trier par probabilité</button></div><p id="category-note"></p><p><small>Football data provided by the Football-Data.org API</small></p><p class="risk">Estimations non calibrées · Aucun gain garanti.</p>'''+''.join('<p>'+e+'</p>' for e in errors)+(''.join(cards) or '<p>Aucun match disponible.</p>')+'''<script>const cards=[...document.querySelectorAll('article')],day=document.querySelector('#day'),league=document.querySelector('#league'),tabs=[...document.querySelectorAll('[data-tab]')],note=document.querySelector('#category-note');let category='fixtures';for(const [el,key] of [[day,'date'],[league,'league']])for(const v of [...new Set(cards.map(a=>a.dataset[key]))].sort())el.add(new Option(v,v));day.value=cards.length?cards[0].dataset.date:"";const search=document.querySelector('#search'),dates=document.querySelector('#dates');const now=new Date();for(let i=0;i<7;i++){const d=new Date(now);d.setDate(d.getDate()+i);const v=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);if(![...day.options].some(o=>o.value===v))day.add(new Option(v,v));if(i===0)day.value=v}const opts=[...day.options].sort((a,b)=>a.value.localeCompare(b.value));for(const opt of opts){const b=document.createElement('button');b.textContent=opt.value?opt.value.slice(8)+'/'+opt.value.slice(5,7):'Toutes';b.dataset.day=opt.value;b.onclick=()=>{day.value=opt.value;filter()};dates.append(b)}function filter(){let count=0;cards.forEach(a=>{a.hidden=(category==='top'?(!['1x2','goals','btts'].includes(a.dataset.category)||Number(a.dataset.max)<80):a.dataset.category!==category||(category==='goals'&&a.textContent.includes('BTTS')))||!a.textContent.toLowerCase().includes(search.value.toLowerCase())||(day.value&&a.dataset.date!==day.value)||(league.value&&a.dataset.league!==league.value);if(!a.hidden)count++});document.querySelectorAll('.league-heading').forEach(h=>h.remove());let last='';for(const a of document.querySelectorAll('article:not([hidden])')){if(a.dataset.league!==last){const h=document.createElement('h2');h.className='league-heading';h.textContent=a.dataset.league;a.before(h);last=a.dataset.league}}dates.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.day===day.value));tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===category));note.textContent=category==='fixtures'?(count?count+' match(s) programmés':'Aucun match fourni par les sources pour cette date.'):category==='scorer'?(count?count+' sélection(s) · estimations conditionnelles à la participation':'Aucun buteur disponible : statistiques individuelles absentes.'):category==='btts'?count+' match(s) · BTTS Oui, sans seuil':category==='score'?'Trois scores les plus probables · estimations non calibrées.':category==='1x2'?(count?count+' match(s) · issue la plus probable, sans seuil':'Aucune estimation disponible.'):category==='goals'?(count?count+' match(s) · sans seuil':'Aucune estimation de buts disponible.'):count?count+' sélection(s) · seuil 80 %':cards.some(a=>(!day.value||a.dataset.date===day.value)&&(!league.value||a.dataset.league===league.value))?'Matchs disponibles dans les autres rubriques, aucun top pronostic à 80 %.':'Aucun match analysé pour cette date et ces filtres.'}tabs.forEach(t=>t.onclick=()=>{category=t.dataset.tab;filter()});day.onchange=league.onchange=search.oninput=filter;cards.sort((a,b)=>a.dataset.league.localeCompare(b.dataset.league)).forEach(a=>document.body.appendChild(a));filter();document.querySelector('#sort').onclick=()=>{cards.sort((a,b)=>a.dataset.league.localeCompare(b.dataset.league)||Number(b.dataset.max)-Number(a.dataset.max)).forEach(a=>document.body.appendChild(a));filter()};</script></html>'''
   self.send_response(200 if not errors else 503);self.send_header('Content-Type','text/html; charset=utf-8');self.end_headers();self.wfile.write(page.encode())
+snapshot_lock=threading.Lock()
+snapshot=None
+
+def refresh_snapshot():
+ global snapshot
+ while True:
+  try:
+    cards=[];errors=[];records=[];coverage={}
+    captured=datetime.datetime.now(datetime.timezone.utc)
+    today=datetime.datetime.now(ZoneInfo('Europe/Paris')).date();end=today+datetime.timedelta(days=7)
+    try:
+     matches=api(f'matches?dateFrom={today}&dateTo={end}')['matches']
+     extra=european_matches(today,today+datetime.timedelta(days=7))
+     if extra:
+      codes={m['competition']['code'] for m in extra}
+      matches=[m for m in matches if m['competition']['code'] not in codes]+extra
+     tables={};scorers={}
+     domestic_history,coverage=history_features(today)
+     coverage.update(domestic_predictions=0,with_recent_form=0,with_elo=0,standings_unavailable=[],scorers_unavailable=[])
+     for m in sorted(matches,key=lambda x:x['utcDate']):
+      c=m['competition'];h=m['homeTeam'];a=m['awayTeam'];cid=c['code'];pred=m.get('europe_pred')
+      if m['status'] in ('TIMED','SCHEDULED') and cid in DOMESTIC_CODES:
+       if cid not in tables:
+        try:tables[cid]={s['type']:s['table'] for s in api(f'competitions/{cid}/standings')['standings']}
+        except Exception:tables[cid]={};coverage['standings_unavailable'].append(cid)
+       table=tables[cid]
+       form,elo,learned=domestic_history.get(cid,({},{},None))
+       pred=rates(table.get('TOTAL',[]),h['id'],a['id'],table.get('HOME'),table.get('AWAY'),form,elo,learned=learned)
+       if pred and datetime.datetime.fromisoformat(m['utcDate'].replace('Z','+00:00'))>captured:
+        coverage['domestic_predictions']+=1
+        coverage['with_recent_form']+=int(any(len(form.get(t,[]))>=5 for t in (h['id'],a['id'])))
+        coverage['with_elo']+=int(all(t in elo for t in (h['id'],a['id'])) and elo[h['id']]!=elo[a['id']])
+      score=m.get('score',{}).get('fullTime') or {'home':None,'away':None};result='' if score['home'] is None else f" • {score['home']} - {score['away']}"
+      title=escape(str(h['name'])+' — '+str(a['name']))
+      logos=''.join('<img loading="lazy" width="32" height="32" alt="" src="'+escape(t['crest'],quote=True)+'">' for t in (h,a) if str(t.get('crest','')).startswith('https://'))
+      local=datetime.datetime.fromisoformat(m['utcDate'].replace('Z','+00:00')).astimezone(ZoneInfo('Europe/Paris'))
+      detail=escape(c['name']+' • '+local.strftime('%d/%m %H:%M')+' Paris • '+('À venir' if m['status'] in ('TIMED','SCHEDULED') else m['status'])+result)
+      labels=['1','N','2','+1,5 buts','+2,5 buts','BTTS','Score modal','1X','X2','12','-2,5 buts']
+      selected=sorted([(k,v) for k,v in zip(labels,pred or []) if isinstance(v,int) and v>=80],key=lambda x:x[1],reverse=True)[:1]
+      body=''.join(f'<span>{k}<b>{v}{"%" if isinstance(v,int) else ""}</b></span>' for k,v in selected) if pred else '<small>Pas de prévision disponible</small>'
+      records.append(dict(home=h['name'],away=a['name'],home_crest=h.get('crest'),away_crest=a.get('crest'),match=title,league=c['name'],date=str(local.date()),hour=local.strftime('%H:%M'),status=m['status'],match_id=m['id'],final_score=score,probabilities=dict(selected) if selected else None))
+      records[-1].update(kickoff_utc=local.astimezone(datetime.timezone.utc).isoformat(),display_markets={},telegram_picks={})
+      def club(t):
+       crest=str(t.get('crest') or '')
+       img='<img loading="lazy" alt="" src="'+escape(crest,quote=True)+'">' if crest.startswith('https://') else '<i>⚽</i>'
+       return '<div class="club">'+img+'<strong>'+escape(t.get('shortName') or t['name'])+'</strong></div>'
+      matchup=club(h)+'<div class="versus">VS</div>'+club(a)
+      league_name=escape(c['name'],quote=True)
+      if m['status'] in ('TIMED','SCHEDULED'):
+       status_note='Analyse disponible dans les rubriques' if pred else 'Statistiques insuffisantes : aucun pronostic calculé'
+       cards.append(f'<article data-category="fixtures" data-date="{local.date()}" data-league="{league_name}" data-max="0"><small>{detail}</small><div class="matchup">{matchup}</div><small>{status_note}</small></article>')
+      if pred and m['status'] in ('TIMED','SCHEDULED') and local>datetime.datetime.now(ZoneInfo('Europe/Paris')):
+       groups={'1x2':['1','N','2'],'goals':['+1,5 buts','+2,5 buts','-2,5 buts']}
+       values=dict(zip(labels,pred))
+       # Calibrate selected binary goal markets only; preserve coherent 1X2 and score distribution.
+       model=load_calibration()
+       for market in ('+1,5 buts','+2,5 buts','BTTS'):
+        values[market]=calibrated_market(values[market],market,model)
+       values['+2,5 buts']=min(values['+1,5 buts'],values['+2,5 buts'])
+       values['-2,5 buts']=100-values['+2,5 buts']
+       for category,keys in groups.items():
+        k,v=max(((k,values[k]) for k in keys),key=lambda x:x[1])
+        records[-1]['display_markets'][category]={'selection':k,'probability':v}
+        if v>=80:records[-1]['telegram_picks']['1X2' if category=='1x2' else 'GOALS']=(v,k)
+        cards.append(f'<article data-category="{category}" data-date="{local.date()}" data-league="{league_name}" data-max="{v}"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>{"ISSUE LA PLUS PROBABLE" if category=="1x2" else "MEILLEURE SÉLECTION"}</small><span>{k}<b>{v}%</b></span></section></article>')
+       cards.append(f'<article data-category="btts" data-date="{local.date()}" data-league="{league_name}" data-max="{values["BTTS"]}"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>LES DEUX ÉQUIPES MARQUENT</small><span>BTTS Oui<b>{values["BTTS"]}%</b></span></section></article>')
+       records[-1]['display_markets']['btts']={'selection':'Oui','probability':values['BTTS']}
+       records[-1]['display_markets']['score']=[dict(selection=k,probability=v) for k,v in pred[11]]
+       score_options="".join(f"<span>{escape(k)}<b>{v}%</b></span>" for k,v in pred[11])
+       cards.append(f'<article data-category="score" data-date="{local.date()}" data-league="{league_name}" data-max="{pred[11][0][1]}"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>TOP 3 SCORES · ESTIMATIONS</small>{score_options}</section></article>')
+       if cid in DOMESTIC_CODES:
+        if cid not in scorers:
+         try:scorers[cid]=api(f'competitions/{cid}/scorers?limit=50').get('scorers',[])
+         except Exception as e:
+          scorers[cid]=[];coverage['scorers_unavailable'].append(cid);print('Scorers unavailable:',cid,getattr(e,'code',type(e).__name__),flush=True)
+        candidates=[]
+        for player in scorers[cid]:
+         if player.get('team',{}).get('id') not in (h['id'],a['id']):continue
+         n=player.get('playedMatches');g=player.get('goals')
+         if not isinstance(n,int) or n<5 or not isinstance(g,int) or g<1:continue
+         # Shrink small samples and adjust for opponent defensive record.
+         team_id=player.get('team',{}).get('id')
+         opponent=a if team_id==h['id'] else h
+         rows=tables.get(cid,{}).get('TOTAL',[])
+         valid=[x for x in rows if x.get('playedGames',0)>=5]
+         base=sum(x['goalsAgainst'] for x in valid)/sum(x['playedGames'] for x in valid) if valid else 0
+         opp=next((x for x in valid if x['team']['id']==opponent['id']),None)
+         factor=1.0
+         if opp and base>0:
+          factor=max(.7,min(1.3,(opp['goalsAgainst']+8*base)/(opp['playedGames']+8)/base))
+         rate=(g+5*.25)/(n+5)*factor
+         probability=round(100*(1-math.exp(-rate)))
+         candidates.append((probability,player.get('player',{}).get('name',''),g,n))
+        if candidates:
+         p,name,g,n=max(candidates)
+         records[-1]['display_markets']['scorer']={'selection':name,'probability':p,'conditional_on_playing':True}
+         records[-1]['telegram_picks']['BUTEURS']=(p,name+' marque (si participation)')
+         cards.append(f'<article data-category="scorer" data-date="{local.date()}" data-league="{league_name}" data-max="{p}"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>ESTIMATION SI LE JOUEUR PARTICIPE</small><span>{escape(name)}<b>{p}%</b></span><small>{g} buts en {n} matchs · titularisation non confirmée</small></section></article>')
+  
+  
+    except Exception as e:errors.append('Source indisponible : '+(str(e.code) if isinstance(e,urllib.error.HTTPError) else type(e).__name__))
+    if not errors:
+     with snapshot_lock:snapshot=(cards,errors,records,coverage,captured,today,end)
+  except Exception as e:print('Snapshot refresh failed:',type(e).__name__,flush=True)
+  time.sleep(300)
+
 if __name__=='__main__':
  assert predict(1,1)[0]==predict(1,1)[2]
  for h,a in ((.15,.15),(1,1),(3,.5),(.5,3),(5,5)):
@@ -618,4 +637,5 @@ if __name__=='__main__':
   assert q[11][0][0]==q[6]
  assert abs(predict(1,1)[4]+predict(1,1)[10]-100)<=1
  server=ThreadingHTTPServer(('0.0.0.0',int(os.getenv('PORT','10000'))),Handler)
+ threading.Thread(target=refresh_snapshot,daemon=True).start()
  server.serve_forever()
