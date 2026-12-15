@@ -4,14 +4,14 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-14T22:34:06.436017+00:00",
-  "expires_at_utc": "2026-12-15T02:34:06.436017+00:00",
-  "revision": "20a35d858561b094a4c59dc30409bf70636dc728",
+  "captured_at_utc": "2026-12-15T02:01:28.864775+00:00",
+  "expires_at_utc": "2026-12-15T06:01:28.864775+00:00",
+  "revision": "29e3cd05fda59e03ad0be07e04e4e1e68fac69ee",
   "model_coverage": {
     "status": "available",
     "days_covered": 7,
-    "finished_matches": 107,
-    "domestic_predictions": 49,
+    "finished_matches": 103,
+    "domestic_predictions": 50,
     "with_recent_form": 0,
     "with_elo": 0,
     "standings_unavailable": [
@@ -4622,6 +4622,80 @@
           {
             "selection": "2-0",
             "probability": 11.2
+          }
+        ]
+      }
+    },
+    {
+      "match_id": 560701,
+      "home": "Chelsea FC",
+      "away": "Aston Villa FC",
+      "league": "Premier League",
+      "kickoff_utc": "2026-12-21T20:00:00+00:00",
+      "date": "2026-12-21",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 45
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 90
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 73
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 8.4
+          },
+          {
+            "selection": "2-1",
+            "probability": 8.1
+          },
+          {
+            "selection": "2-2",
+            "probability": 7.2
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880833",
+      "home": "Mansfield Town",
+      "away": "Leyton Orient",
+      "league": "League One",
+      "kickoff_utc": "2026-12-22T19:45:00+00:00",
+      "date": "2026-12-22",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 40
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 73
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 52
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.7
+          },
+          {
+            "selection": "0-1",
+            "probability": 9.7
+          },
+          {
+            "selection": "0-0",
+            "probability": 9.0
           }
         ]
       }
