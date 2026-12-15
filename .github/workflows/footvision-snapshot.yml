@@ -21,7 +21,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python - <<'PY'
-          import base64, json, os, re, urllib.error, urllib.request
+          import base64, json, os, re, time, urllib.error, urllib.request
           from datetime import datetime, timedelta, timezone
           
           APP='https://footvision-ai-s79k.onrender.com'
@@ -69,8 +69,21 @@ jobs:
               with urllib.request.urlopen(request,timeout=timeout) as response:
                   return json.load(response)
           
+          def read_prediction_source():
+              request=urllib.request.Request(APP+'/api/predictions',headers={'Accept':'application/json'})
+              for attempt in range(6):
+                  try:
+                      return read_json(request,timeout=18)
+                  except urllib.error.HTTPError as error:
+                      if error.code not in {408,429,500,502,503,504} or attempt==5:raise
+                      print('App not ready:',error.code,'attempt',attempt+1)
+                  except (urllib.error.URLError,TimeoutError,json.JSONDecodeError) as error:
+                      if attempt==5:raise
+                      print('App not ready:',type(error).__name__,'attempt',attempt+1)
+                  time.sleep(12)
+          
           def main():
-              source=read_json(urllib.request.Request(APP+'/api/predictions',headers={'Accept':'application/json'}),timeout=130)
+              source=read_prediction_source()
               doc=snapshot(source,datetime.now(timezone.utc))
               file='https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/contents/latest-predictions.json'
               headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'}
