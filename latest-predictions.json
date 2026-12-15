@@ -4,23 +4,18 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-15T04:59:32.550427+00:00",
-  "expires_at_utc": "2026-12-15T08:59:32.550427+00:00",
-  "revision": "29e3cd05fda59e03ad0be07e04e4e1e68fac69ee",
+  "captured_at_utc": "2026-12-15T15:43:38.719619+00:00",
+  "expires_at_utc": "2026-12-15T19:43:38.719619+00:00",
+  "revision": "59686c4663920b1ac2bf3da1eef0705a8134eba4",
   "model_coverage": {
     "status": "available",
-    "days_covered": 7,
-    "finished_matches": 108,
-    "domestic_predictions": 50,
-    "with_recent_form": 0,
-    "with_elo": 0,
-    "standings_unavailable": [
-      "PD",
-      "PPL"
-    ],
-    "scorers_unavailable": [
-      "PL"
-    ]
+    "days_covered": 21,
+    "finished_matches": 327,
+    "domestic_predictions": 67,
+    "with_recent_form": 12,
+    "with_elo": 12,
+    "standings_unavailable": [],
+    "scorers_unavailable": []
   },
   "matches": [
     {
@@ -34,28 +29,28 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 37
+          "probability": 36
         },
         "goals": {
           "selection": "-2,5 buts",
-          "probability": 68
+          "probability": 72
         },
         "btts": {
           "selection": "Oui",
-          "probability": 41
+          "probability": 37
         },
         "score": [
           {
             "selection": "0-0",
-            "probability": 14.7
-          },
-          {
-            "selection": "1-1",
-            "probability": 14.6
+            "probability": 17.1
           },
           {
             "selection": "0-1",
-            "probability": 13.4
+            "probability": 14.6
+          },
+          {
+            "selection": "1-1",
+            "probability": 14.4
           }
         ]
       }
@@ -71,28 +66,28 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 54
+          "probability": 66
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 82
+          "probability": 81
         },
         "btts": {
           "selection": "Oui",
-          "probability": 59
+          "probability": 52
         },
         "score": [
           {
-            "selection": "1-1",
-            "probability": 11.1
-          },
-          {
-            "selection": "1-2",
-            "probability": 9.8
-          },
-          {
             "selection": "0-2",
-            "probability": 8.6
+            "probability": 11.4
+          },
+          {
+            "selection": "0-1",
+            "probability": 10.0
+          },
+          {
+            "selection": "1-1",
+            "probability": 9.9
           }
         ]
       }
@@ -108,28 +103,28 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 51
+          "probability": 60
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 81
+          "probability": 88
         },
         "btts": {
           "selection": "Oui",
-          "probability": 59
+          "probability": 66
         },
         "score": [
           {
-            "selection": "1-1",
-            "probability": 11.6
-          },
-          {
             "selection": "1-2",
-            "probability": 9.7
+            "probability": 9.4
           },
           {
-            "selection": "0-1",
-            "probability": 8.3
+            "selection": "1-1",
+            "probability": 8.8
+          },
+          {
+            "selection": "0-2",
+            "probability": 7.3
           }
         ]
       }
@@ -145,11 +140,270 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 37
+          "probability": 45
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 71
+          "probability": 78
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 57
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.6
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.3
+          },
+          {
+            "selection": "0-1",
+            "probability": 8.6
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401912258",
+      "home": "Bologna",
+      "away": "Palermo",
+      "league": "Coupe d’Italie",
+      "kickoff_utc": "2026-12-15T20:00:00+00:00",
+      "date": "2026-12-15",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 43
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 79
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 59
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.4
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.1
+          },
+          {
+            "selection": "1-0",
+            "probability": 7.9
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401932185",
+      "home": "Manchester City",
+      "away": "Bradford City",
+      "league": "Coupe de la Ligue anglaise",
+      "kickoff_utc": "2026-12-15T20:00:00+00:00",
+      "date": "2026-12-15",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 66
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 76
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 45
+        },
+        "score": [
+          {
+            "selection": "2-0",
+            "probability": 13.0
+          },
+          {
+            "selection": "1-0",
+            "probability": 12.5
+          },
+          {
+            "selection": "1-1",
+            "probability": 10.5
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401938085",
+      "home": "Girona",
+      "away": "Alavés",
+      "league": "Coupe du Roi",
+      "kickoff_utc": "2026-12-16T18:00:00+00:00",
+      "date": "2026-12-16",
+      "hour": "19:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 43
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 77
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 57
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.9
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.1
+          },
+          {
+            "selection": "1-0",
+            "probability": 8.6
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401938088",
+      "home": "Castellón",
+      "away": "Albacete",
+      "league": "Coupe du Roi",
+      "kickoff_utc": "2026-12-16T18:00:00+00:00",
+      "date": "2026-12-16",
+      "hour": "19:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 74
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 74
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 37
+        },
+        "score": [
+          {
+            "selection": "2-0",
+            "probability": 15.9
+          },
+          {
+            "selection": "1-0",
+            "probability": 14.5
+          },
+          {
+            "selection": "3-0",
+            "probability": 11.2
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401932163",
+      "home": "Crystal Palace",
+      "away": "Sunderland",
+      "league": "Coupe de la Ligue anglaise",
+      "kickoff_utc": "2026-12-16T19:30:00+00:00",
+      "date": "2026-12-16",
+      "hour": "20:30",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 43
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 80
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 59
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.3
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.1
+          },
+          {
+            "selection": "1-0",
+            "probability": 7.7
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401912251",
+      "home": "Napoli",
+      "away": "Fiorentina",
+      "league": "Coupe d’Italie",
+      "kickoff_utc": "2026-12-16T20:00:00+00:00",
+      "date": "2026-12-16",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 57
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 79
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 55
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 11.3
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.9
+          },
+          {
+            "selection": "2-0",
+            "probability": 9.8
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401932187",
+      "home": "Liverpool",
+      "away": "AFC Bournemouth",
+      "league": "Coupe de la Ligue anglaise",
+      "kickoff_utc": "2026-12-16T20:00:00+00:00",
+      "date": "2026-12-16",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 48
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 74
         },
         "btts": {
           "selection": "Oui",
@@ -158,15 +412,89 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 14.0
+            "probability": 13.1
           },
           {
-            "selection": "0-1",
-            "probability": 10.0
+            "selection": "1-0",
+            "probability": 10.9
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.4
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401938068",
+      "home": "Cádiz",
+      "away": "Sporting Gijón",
+      "league": "Coupe du Roi",
+      "kickoff_utc": "2026-12-17T18:00:00+00:00",
+      "date": "2026-12-17",
+      "hour": "19:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 44
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 70
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 49
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.8
+          },
+          {
+            "selection": "1-0",
+            "probability": 11.4
           },
           {
             "selection": "0-0",
-            "probability": 9.8
+            "probability": 10.1
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401938073",
+      "home": "FC Andorra",
+      "away": "Tenerife",
+      "league": "Coupe du Roi",
+      "kickoff_utc": "2026-12-17T18:00:00+00:00",
+      "date": "2026-12-17",
+      "hour": "19:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 39
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 78
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 58
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.8
+          },
+          {
+            "selection": "2-1",
+            "probability": 8.7
+          },
+          {
+            "selection": "1-2",
+            "probability": 8.0
           }
         ]
       }
@@ -182,7 +510,7 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 39
+          "probability": 38
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -195,15 +523,15 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 12.6
+            "probability": 12.7
           },
           {
             "selection": "1-2",
-            "probability": 8.7
+            "probability": 8.6
           },
           {
             "selection": "2-1",
-            "probability": 8.1
+            "probability": 8.2
           }
         ]
       }
@@ -875,6 +1203,80 @@
       }
     },
     {
+      "match_id": "espn-401932186",
+      "home": "Fleetwood Town",
+      "away": "Everton",
+      "league": "Coupe de la Ligue anglaise",
+      "kickoff_utc": "2026-12-17T20:00:00+00:00",
+      "date": "2026-12-17",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 55
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 71
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 47
+        },
+        "score": [
+          {
+            "selection": "0-1",
+            "probability": 12.9
+          },
+          {
+            "selection": "1-1",
+            "probability": 12.6
+          },
+          {
+            "selection": "0-2",
+            "probability": 11.2
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401938070",
+      "home": "Granada",
+      "away": "Athletic Club",
+      "league": "Coupe du Roi",
+      "kickoff_utc": "2026-12-17T20:00:00+00:00",
+      "date": "2026-12-17",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 41
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 70
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 49
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.9
+          },
+          {
+            "selection": "0-1",
+            "probability": 11.0
+          },
+          {
+            "selection": "0-0",
+            "probability": 10.1
+          }
+        ]
+      }
+    },
+    {
       "match_id": "espn-401888219",
       "home": "Kasimpasa",
       "away": "Fenerbahce",
@@ -944,6 +1346,43 @@
           {
             "selection": "3-1",
             "probability": 6.9
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401937565",
+      "home": "Nice",
+      "away": "Toulouse",
+      "league": "Coupe de France",
+      "kickoff_utc": "2026-12-18T17:00:00+00:00",
+      "date": "2026-12-18",
+      "hour": "18:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 46
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 79
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 58
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.2
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.4
+          },
+          {
+            "selection": "1-0",
+            "probability": 8.2
           }
         ]
       }
@@ -1163,29 +1602,66 @@
       "hour": "20:45",
       "markets": {
         "1x2": {
-          "selection": "1",
-          "probability": 35
+          "selection": "N",
+          "probability": 36
         },
         "goals": {
-          "selection": "+1,5 buts",
-          "probability": 71
+          "selection": "-2,5 buts",
+          "probability": 75
         },
         "btts": {
           "selection": "Oui",
-          "probability": 50
+          "probability": 34
+        },
+        "score": [
+          {
+            "selection": "0-0",
+            "probability": 18.9
+          },
+          {
+            "selection": "0-1",
+            "probability": 15.2
+          },
+          {
+            "selection": "1-1",
+            "probability": 14.3
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401937571",
+      "home": "Clermont Foot",
+      "away": "Red Star FC 93",
+      "league": "Coupe de France",
+      "kickoff_utc": "2026-12-18T19:45:00+00:00",
+      "date": "2026-12-18",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 37
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 72
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 51
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 14.1
+            "probability": 13.9
+          },
+          {
+            "selection": "0-1",
+            "probability": 9.6
           },
           {
             "selection": "0-0",
-            "probability": 10.0
-          },
-          {
-            "selection": "1-0",
-            "probability": 9.8
+            "probability": 9.4
           }
         ]
       }
@@ -1201,28 +1677,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 44
+          "probability": 45
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 72
+          "probability": 64
         },
         "btts": {
           "selection": "Oui",
-          "probability": 50
+          "probability": 42
         },
         "score": [
           {
-            "selection": "1-1",
-            "probability": 13.6
+            "selection": "1-0",
+            "probability": 14.2
           },
           {
-            "selection": "1-0",
-            "probability": 11.0
+            "selection": "1-1",
+            "probability": 14.0
           },
           {
             "selection": "0-0",
-            "probability": 9.5
+            "probability": 13.0
           }
         ],
         "scorer": {
@@ -1303,7 +1779,12 @@
             "selection": "2-0",
             "probability": 10.4
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Keane Lewis-Potter",
+          "probability": 26,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -1317,28 +1798,28 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 44
+          "probability": 55
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 83
+          "probability": 85
         },
         "btts": {
           "selection": "Oui",
-          "probability": 64
+          "probability": 63
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 11.3
+            "probability": 10.3
           },
           {
             "selection": "1-2",
-            "probability": 9.1
+            "probability": 9.7
           },
           {
-            "selection": "2-1",
-            "probability": 7.5
+            "selection": "0-2",
+            "probability": 7.8
           }
         ],
         "scorer": {
@@ -1359,28 +1840,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 46
+          "probability": 36
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 76
+          "probability": 71
         },
         "btts": {
           "selection": "Oui",
-          "probability": 54
+          "probability": 51
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 13.0
+            "probability": 14.0
           },
           {
             "selection": "1-0",
-            "probability": 9.7
+            "probability": 9.8
           },
           {
-            "selection": "2-1",
-            "probability": 9.3
+            "selection": "0-0",
+            "probability": 9.7
           }
         ],
         "scorer": {
@@ -1401,28 +1882,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 45
+          "probability": 41
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 83
+          "probability": 77
         },
         "btts": {
           "selection": "Oui",
-          "probability": 64
+          "probability": 57
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 11.2
+            "probability": 12.9
           },
           {
             "selection": "2-1",
-            "probability": 9.1
+            "probability": 8.9
           },
           {
-            "selection": "1-2",
-            "probability": 7.4
+            "selection": "1-0",
+            "probability": 8.3
           }
         ],
         "scorer": {
@@ -1443,21 +1924,17 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 62
+          "probability": 59
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 80
+          "probability": 82
         },
         "btts": {
           "selection": "Oui",
-          "probability": 54
+          "probability": 58
         },
         "score": [
-          {
-            "selection": "2-0",
-            "probability": 10.6
-          },
           {
             "selection": "1-1",
             "probability": 10.6
@@ -1465,6 +1942,10 @@
           {
             "selection": "2-1",
             "probability": 9.9
+          },
+          {
+            "selection": "2-0",
+            "probability": 9.4
           }
         ],
         "scorer": {
@@ -1485,28 +1966,28 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 41
+          "probability": 56
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 80
+          "probability": 86
         },
         "btts": {
           "selection": "Oui",
-          "probability": 59
+          "probability": 64
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 12.4
+            "probability": 10.0
           },
           {
             "selection": "1-2",
-            "probability": 8.9
+            "probability": 9.6
           },
           {
-            "selection": "2-1",
-            "probability": 7.8
+            "selection": "0-2",
+            "probability": 7.6
           }
         ],
         "scorer": {
@@ -1526,8 +2007,8 @@
       "hour": "13:30",
       "markets": {
         "1x2": {
-          "selection": "1",
-          "probability": 44
+          "selection": "2",
+          "probability": 50
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -1535,20 +2016,20 @@
         },
         "btts": {
           "selection": "Oui",
-          "probability": 63
+          "probability": 61
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 11.4
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.1
+            "probability": 11.2
           },
           {
             "selection": "1-2",
-            "probability": 7.5
+            "probability": 9.6
+          },
+          {
+            "selection": "0-2",
+            "probability": 7.6
           }
         ]
       }
@@ -1564,7 +2045,7 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 61
+          "probability": 71
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -1572,20 +2053,20 @@
         },
         "btts": {
           "selection": "Oui",
-          "probability": 48
+          "probability": 41
         },
         "score": [
           {
-            "selection": "0-1",
-            "probability": 11.8
-          },
-          {
             "selection": "0-2",
-            "probability": 11.8
+            "probability": 14.5
           },
           {
-            "selection": "1-1",
-            "probability": 11.3
+            "selection": "0-1",
+            "probability": 13.2
+          },
+          {
+            "selection": "0-3",
+            "probability": 10.1
           }
         ]
       }
@@ -1601,30 +2082,72 @@
       "markets": {
         "1x2": {
           "selection": "N",
-          "probability": 40
+          "probability": 38
         },
         "goals": {
           "selection": "-2,5 buts",
-          "probability": 84
+          "probability": 81
         },
         "btts": {
           "selection": "Oui",
-          "probability": 26
+          "probability": 28
         },
         "score": [
           {
             "selection": "0-0",
-            "probability": 25.9
+            "probability": 23.4
           },
           {
             "selection": "0-1",
-            "probability": 17.2
+            "probability": 18.5
           },
           {
-            "selection": "1-0",
-            "probability": 15.5
+            "selection": "1-1",
+            "probability": 13.2
           }
         ]
+      }
+    },
+    {
+      "match_id": 564797,
+      "home": "Sevilla FC",
+      "away": "Real Racing Club de Santander",
+      "league": "Primera Division",
+      "kickoff_utc": "2026-12-19T13:00:00+00:00",
+      "date": "2026-12-19",
+      "hour": "14:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 61
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 90
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 68
+        },
+        "score": [
+          {
+            "selection": "2-1",
+            "probability": 9.1
+          },
+          {
+            "selection": "1-1",
+            "probability": 8.1
+          },
+          {
+            "selection": "3-1",
+            "probability": 7.4
+          }
+        ],
+        "scorer": {
+          "selection": "Yassir Zabiri",
+          "probability": 48,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -1908,7 +2431,12 @@
             "selection": "0-0",
             "probability": 12.7
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Dominic Calvert-Lewin",
+          "probability": 33,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -1945,7 +2473,12 @@
             "selection": "1-0",
             "probability": 8.8
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Erling Haaland",
+          "probability": 43,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -1982,7 +2515,12 @@
             "selection": "2-0",
             "probability": 9.3
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Marcus Tavernier",
+          "probability": 38,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -1996,28 +2534,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 53
+          "probability": 56
         },
         "goals": {
-          "selection": "+1,5 buts",
-          "probability": 73
+          "selection": "-2,5 buts",
+          "probability": 69
         },
         "btts": {
           "selection": "Oui",
-          "probability": 49
+          "probability": 33
         },
         "score": [
           {
-            "selection": "1-1",
-            "probability": 12.6
+            "selection": "1-0",
+            "probability": 18.8
           },
           {
-            "selection": "1-0",
-            "probability": 11.8
+            "selection": "0-0",
+            "probability": 15.2
           },
           {
             "selection": "2-0",
-            "probability": 10.4
+            "probability": 13.5
           }
         ],
         "scorer": {
@@ -2038,28 +2576,28 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 38
+          "probability": 52
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 83
+          "probability": 74
         },
         "btts": {
           "selection": "Oui",
-          "probability": 64
+          "probability": 51
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 11.5
+            "probability": 12.7
           },
           {
-            "selection": "1-2",
-            "probability": 8.4
+            "selection": "0-1",
+            "probability": 11.1
           },
           {
-            "selection": "2-1",
-            "probability": 8.3
+            "selection": "0-2",
+            "probability": 9.9
           }
         ],
         "scorer": {
@@ -2080,28 +2618,28 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 45
+          "probability": 44
         },
         "goals": {
-          "selection": "+1,5 buts",
-          "probability": 77
+          "selection": "-2,5 buts",
+          "probability": 70
         },
         "btts": {
           "selection": "Oui",
-          "probability": 56
+          "probability": 37
         },
         "score": [
           {
-            "selection": "1-1",
-            "probability": 12.8
-          },
-          {
-            "selection": "1-2",
-            "probability": 9.3
-          },
-          {
             "selection": "0-1",
-            "probability": 9.1
+            "probability": 16.1
+          },
+          {
+            "selection": "0-0",
+            "probability": 15.7
+          },
+          {
+            "selection": "1-1",
+            "probability": 13.9
           }
         ],
         "scorer": {
@@ -2122,28 +2660,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 40
+          "probability": 47
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 72
+          "probability": 68
         },
         "btts": {
           "selection": "Oui",
-          "probability": 51
+          "probability": 46
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 13.8
+            "probability": 13.7
           },
           {
             "selection": "1-0",
-            "probability": 10.0
+            "probability": 13.0
           },
           {
             "selection": "0-0",
-            "probability": 9.4
+            "probability": 11.1
           }
         ],
         "scorer": {
@@ -2164,28 +2702,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 37
+          "probability": 43
         },
         "goals": {
-          "selection": "+1,5 buts",
-          "probability": 66
+          "selection": "-2,5 buts",
+          "probability": 74
         },
         "btts": {
           "selection": "Oui",
-          "probability": 46
+          "probability": 34
         },
         "score": [
           {
-            "selection": "1-1",
-            "probability": 14.4
-          },
-          {
             "selection": "0-0",
-            "probability": 11.9
+            "probability": 17.9
           },
           {
             "selection": "1-0",
-            "probability": 11.4
+            "probability": 17.1
+          },
+          {
+            "selection": "1-1",
+            "probability": 13.8
           }
         ],
         "scorer": {
@@ -2206,28 +2744,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 55
+          "probability": 43
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 81
+          "probability": 77
         },
         "btts": {
           "selection": "Oui",
-          "probability": 58
+          "probability": 56
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 11.3
+            "probability": 12.9
           },
           {
             "selection": "2-1",
-            "probability": 9.9
+            "probability": 9.0
           },
           {
-            "selection": "2-0",
-            "probability": 8.9
+            "selection": "1-0",
+            "probability": 8.7
           }
         ],
         "scorer": {
@@ -2248,7 +2786,7 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 46
+          "probability": 45
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -2256,20 +2794,20 @@
         },
         "btts": {
           "selection": "Oui",
-          "probability": 52
+          "probability": 53
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 13.2
+            "probability": 13.3
           },
           {
             "selection": "0-1",
-            "probability": 10.5
+            "probability": 10.0
           },
           {
             "selection": "1-2",
-            "probability": 9.2
+            "probability": 9.1
           }
         ]
       }
@@ -2285,28 +2823,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 44
+          "probability": 55
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 77
+          "probability": 73
         },
         "btts": {
           "selection": "Oui",
-          "probability": 56
+          "probability": 48
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 12.9
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.2
+            "probability": 12.4
           },
           {
             "selection": "1-0",
-            "probability": 9.1
+            "probability": 12.2
+          },
+          {
+            "selection": "2-0",
+            "probability": 10.9
           }
         ]
       }
@@ -2321,29 +2859,29 @@
       "hour": "16:00",
       "markets": {
         "1x2": {
-          "selection": "1",
-          "probability": 41
+          "selection": "2",
+          "probability": 42
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 83
+          "probability": 84
         },
         "btts": {
           "selection": "Oui",
-          "probability": 63
+          "probability": 64
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 11.5
-          },
-          {
-            "selection": "2-1",
-            "probability": 8.9
+            "probability": 11.2
           },
           {
             "selection": "1-2",
-            "probability": 7.8
+            "probability": 8.9
+          },
+          {
+            "selection": "2-1",
+            "probability": 7.7
           }
         ]
       }
@@ -2358,29 +2896,29 @@
       "hour": "16:00",
       "markets": {
         "1x2": {
-          "selection": "1",
-          "probability": 52
+          "selection": "2",
+          "probability": 43
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 86
+          "probability": 91
         },
         "btts": {
           "selection": "Oui",
-          "probability": 66
+          "probability": 75
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 10.1
+            "probability": 7.9
           },
           {
-            "selection": "2-1",
-            "probability": 9.4
+            "selection": "1-2",
+            "probability": 7.7
           },
           {
-            "selection": "2-0",
-            "probability": 6.8
+            "selection": "2-2",
+            "probability": 7.3
           }
         ]
       }
@@ -2433,28 +2971,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 51
+          "probability": 47
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 86
+          "probability": 88
         },
         "btts": {
           "selection": "Oui",
-          "probability": 66
+          "probability": 69
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 10.1
+            "probability": 9.7
           },
           {
             "selection": "2-1",
-            "probability": 9.4
+            "probability": 8.9
           },
           {
-            "selection": "2-0",
-            "probability": 6.8
+            "selection": "1-2",
+            "probability": 7.0
           }
         ]
       }
@@ -2470,28 +3008,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 46
+          "probability": 36
         },
         "goals": {
-          "selection": "+1,5 buts",
-          "probability": 69
+          "selection": "-2,5 buts",
+          "probability": 65
         },
         "btts": {
           "selection": "Oui",
-          "probability": 47
+          "probability": 43
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 13.8
-          },
-          {
-            "selection": "1-0",
-            "probability": 12.4
+            "probability": 14.6
           },
           {
             "selection": "0-0",
-            "probability": 10.8
+            "probability": 13.3
+          },
+          {
+            "selection": "1-0",
+            "probability": 12.2
           }
         ]
       }
@@ -2507,28 +3045,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 53
+          "probability": 48
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 83
+          "probability": 82
         },
         "btts": {
           "selection": "Oui",
-          "probability": 61
+          "probability": 62
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 11.0
+            "probability": 11.4
           },
           {
             "selection": "2-1",
-            "probability": 9.7
+            "probability": 9.4
           },
           {
-            "selection": "2-0",
-            "probability": 8.0
+            "selection": "1-0",
+            "probability": 7.2
           }
         ]
       }
@@ -2544,28 +3082,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 50
+          "probability": 41
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 82
+          "probability": 73
         },
         "btts": {
           "selection": "Oui",
-          "probability": 60
+          "probability": 52
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 11.5
+            "probability": 13.6
           },
           {
-            "selection": "2-1",
-            "probability": 9.6
+            "selection": "1-0",
+            "probability": 10.0
           },
           {
-            "selection": "2-0",
-            "probability": 7.8
+            "selection": "0-0",
+            "probability": 8.9
           }
         ]
       }
@@ -2581,11 +3119,11 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 41
+          "probability": 36
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 74
+          "probability": 75
         },
         "btts": {
           "selection": "Oui",
@@ -2594,15 +3132,15 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 13.4
+            "probability": 13.5
+          },
+          {
+            "selection": "0-1",
+            "probability": 8.6
           },
           {
             "selection": "1-0",
-            "probability": 9.3
-          },
-          {
-            "selection": "2-1",
-            "probability": 8.7
+            "probability": 8.5
           }
         ]
       }
@@ -2618,7 +3156,7 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 49
+          "probability": 44
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -2630,16 +3168,16 @@
         },
         "score": [
           {
-            "selection": "1-0",
-            "probability": 14.3
+            "selection": "1-1",
+            "probability": 14.1
           },
           {
-            "selection": "1-1",
+            "selection": "1-0",
             "probability": 13.6
           },
           {
             "selection": "0-0",
-            "probability": 12.2
+            "probability": 12.6
           }
         ]
       }
@@ -2655,28 +3193,28 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 52
+          "probability": 62
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 70
+          "probability": 77
         },
         "btts": {
           "selection": "Oui",
-          "probability": 46
+          "probability": 49
         },
         "score": [
           {
+            "selection": "0-2",
+            "probability": 11.8
+          },
+          {
             "selection": "0-1",
-            "probability": 13.1
+            "probability": 11.5
           },
           {
             "selection": "1-1",
-            "probability": 13.0
-          },
-          {
-            "selection": "0-2",
-            "probability": 10.7
+            "probability": 11.1
           }
         ]
       }
@@ -2691,29 +3229,29 @@
       "hour": "16:00",
       "markets": {
         "1x2": {
-          "selection": "1",
-          "probability": 41
+          "selection": "2",
+          "probability": 46
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 82
+          "probability": 77
         },
         "btts": {
           "selection": "Oui",
-          "probability": 62
+          "probability": 56
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 11.8
-          },
-          {
-            "selection": "2-1",
-            "probability": 8.8
+            "probability": 12.8
           },
           {
             "selection": "1-2",
-            "probability": 7.9
+            "probability": 9.4
+          },
+          {
+            "selection": "0-1",
+            "probability": 9.2
           }
         ]
       }
@@ -2729,28 +3267,28 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 55
+          "probability": 63
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 74
+          "probability": 83
         },
         "btts": {
           "selection": "Oui",
-          "probability": 50
+          "probability": 57
         },
         "score": [
           {
-            "selection": "1-1",
-            "probability": 12.3
+            "selection": "1-2",
+            "probability": 9.9
           },
           {
-            "selection": "0-1",
-            "probability": 11.5
+            "selection": "1-1",
+            "probability": 9.9
           },
           {
             "selection": "0-2",
-            "probability": 10.5
+            "probability": 9.9
           }
         ]
       }
@@ -2766,28 +3304,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 54
+          "probability": 51
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 79
+          "probability": 73
         },
         "btts": {
           "selection": "Oui",
-          "probability": 56
+          "probability": 50
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 11.6
+            "probability": 13.0
           },
           {
-            "selection": "2-1",
-            "probability": 9.9
+            "selection": "1-0",
+            "probability": 11.7
           },
           {
             "selection": "2-0",
-            "probability": 9.2
+            "probability": 9.9
           }
         ]
       }
@@ -2803,28 +3341,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 66
+          "probability": 67
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 81
+          "probability": 79
         },
         "btts": {
           "selection": "Oui",
-          "probability": 53
+          "probability": 48
         },
         "score": [
           {
             "selection": "2-0",
-            "probability": 11.1
+            "probability": 12.3
+          },
+          {
+            "selection": "1-0",
+            "probability": 11.0
           },
           {
             "selection": "1-1",
             "probability": 9.9
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.8
           }
         ]
       }
@@ -2840,7 +3378,7 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 46
+          "probability": 45
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -2857,7 +3395,7 @@
           },
           {
             "selection": "0-1",
-            "probability": 11.9
+            "probability": 11.8
           },
           {
             "selection": "0-0",
@@ -2914,28 +3452,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 51
+          "probability": 62
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 79
+          "probability": 86
         },
         "btts": {
           "selection": "Oui",
-          "probability": 57
+          "probability": 62
         },
         "score": [
-          {
-            "selection": "1-1",
-            "probability": 12.0
-          },
           {
             "selection": "2-1",
             "probability": 9.7
           },
           {
-            "selection": "1-0",
-            "probability": 9.0
+            "selection": "1-1",
+            "probability": 9.3
+          },
+          {
+            "selection": "2-0",
+            "probability": 8.4
           }
         ]
       }
@@ -2964,11 +3502,11 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 12.0
+            "probability": 11.9
           },
           {
             "selection": "1-0",
-            "probability": 9.8
+            "probability": 9.9
           },
           {
             "selection": "2-1",
@@ -2987,29 +3525,29 @@
       "hour": "16:00",
       "markets": {
         "1x2": {
-          "selection": "1",
-          "probability": 40
+          "selection": "2",
+          "probability": 37
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 82
+          "probability": 74
         },
         "btts": {
           "selection": "Oui",
-          "probability": 62
+          "probability": 53
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 11.7
+            "probability": 13.7
           },
           {
-            "selection": "2-1",
-            "probability": 8.8
+            "selection": "0-1",
+            "probability": 9.1
           },
           {
-            "selection": "1-2",
-            "probability": 8.0
+            "selection": "0-0",
+            "probability": 8.7
           }
         ]
       }
@@ -3042,11 +3580,11 @@
           },
           {
             "selection": "2-1",
-            "probability": 9.1
+            "probability": 9.2
           },
           {
             "selection": "1-2",
-            "probability": 7.1
+            "probability": 7.0
           }
         ]
       }
@@ -3078,14 +3616,56 @@
             "probability": 12.4
           },
           {
-            "selection": "1-2",
-            "probability": 8.4
+            "selection": "2-1",
+            "probability": 8.5
           },
           {
-            "selection": "2-1",
-            "probability": 8.4
+            "selection": "1-2",
+            "probability": 8.3
           }
         ]
+      }
+    },
+    {
+      "match_id": 564791,
+      "home": "Valencia CF",
+      "away": "RCD Espanyol de Barcelona",
+      "league": "Primera Division",
+      "kickoff_utc": "2026-12-19T15:15:00+00:00",
+      "date": "2026-12-19",
+      "hour": "16:15",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 35
+        },
+        "goals": {
+          "selection": "-2,5 buts",
+          "probability": 66
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 42
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 14.6
+          },
+          {
+            "selection": "0-0",
+            "probability": 14.0
+          },
+          {
+            "selection": "0-1",
+            "probability": 12.5
+          }
+        ],
+        "scorer": {
+          "selection": "Roberto Fernández",
+          "probability": 35,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -3280,7 +3860,54 @@
             "selection": "0-0",
             "probability": 13.0
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Alexander Isak",
+          "probability": 30,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 564792,
+      "home": "CA Osasuna",
+      "away": "Villarreal CF",
+      "league": "Primera Division",
+      "kickoff_utc": "2026-12-19T17:30:00+00:00",
+      "date": "2026-12-19",
+      "hour": "18:30",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 47
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 77
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 55
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.7
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.5
+          },
+          {
+            "selection": "0-1",
+            "probability": 9.4
+          }
+        ],
+        "scorer": {
+          "selection": "Ante Budimir",
+          "probability": 38,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -3363,6 +3990,48 @@
         "scorer": {
           "selection": "Anthony Descotte",
           "probability": 37,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 567388,
+      "home": "FC Alverca",
+      "away": "Gil Vicente FC",
+      "league": "Primeira Liga",
+      "kickoff_utc": "2026-12-19T18:00:00+00:00",
+      "date": "2026-12-19",
+      "hour": "19:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 42
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 70
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 49
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 14.0
+          },
+          {
+            "selection": "1-0",
+            "probability": 11.3
+          },
+          {
+            "selection": "0-0",
+            "probability": 10.4
+          }
+        ],
+        "scorer": {
+          "selection": "Walace",
+          "probability": 34,
           "conditional_on_playing": true
         }
       }
@@ -3526,6 +4195,90 @@
       }
     },
     {
+      "match_id": 564793,
+      "home": "FC Barcelona",
+      "away": "Real Sociedad de Fútbol",
+      "league": "Primera Division",
+      "kickoff_utc": "2026-12-19T20:00:00+00:00",
+      "date": "2026-12-19",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 88
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 97
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 67
+        },
+        "score": [
+          {
+            "selection": "4-1",
+            "probability": 7.1
+          },
+          {
+            "selection": "3-1",
+            "probability": 6.6
+          },
+          {
+            "selection": "4-0",
+            "probability": 6.2
+          }
+        ],
+        "scorer": {
+          "selection": "Raphinha",
+          "probability": 74,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 567391,
+      "home": "FC Arouca",
+      "away": "Casa Pia AC",
+      "league": "Primeira Liga",
+      "kickoff_utc": "2026-12-19T20:30:00+00:00",
+      "date": "2026-12-19",
+      "hour": "21:30",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 59
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 65
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 37
+        },
+        "score": [
+          {
+            "selection": "1-0",
+            "probability": 16.7
+          },
+          {
+            "selection": "2-0",
+            "probability": 13.7
+          },
+          {
+            "selection": "0-0",
+            "probability": 12.1
+          }
+        ],
+        "scorer": {
+          "selection": "Barbero",
+          "probability": 40,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
       "match_id": "espn-401888362",
       "home": "Genclerbirligi",
       "away": "Çorum FK",
@@ -3657,20 +4410,20 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 58
+          "probability": 59
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 81
+          "probability": 84
         },
         "btts": {
           "selection": "Oui",
-          "probability": 57
+          "probability": 60
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 10.9
+            "probability": 10.1
           },
           {
             "selection": "1-2",
@@ -3678,7 +4431,7 @@
           },
           {
             "selection": "0-2",
-            "probability": 9.3
+            "probability": 8.8
           }
         ]
       }
@@ -3721,6 +4474,48 @@
       }
     },
     {
+      "match_id": 564795,
+      "home": "Rayo Vallecano de Madrid",
+      "away": "Málaga CF",
+      "league": "Primera Division",
+      "kickoff_utc": "2026-12-20T13:00:00+00:00",
+      "date": "2026-12-20",
+      "hour": "14:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 57
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 82
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 58
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 10.9
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.9
+          },
+          {
+            "selection": "2-0",
+            "probability": 9.1
+          }
+        ],
+        "scorer": {
+          "selection": "Adrián",
+          "probability": 43,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
       "match_id": "espn-401881215",
       "home": "Colchester United",
       "away": "Fleetwood Town",
@@ -3731,7 +4526,7 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 38
+          "probability": 37
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -3752,7 +4547,7 @@
           },
           {
             "selection": "0-1",
-            "probability": 11.5
+            "probability": 11.4
           }
         ]
       }
@@ -3879,6 +4674,80 @@
       }
     },
     {
+      "match_id": "espn-401937584",
+      "home": "Lyon",
+      "away": "AS Nancy Lorraine",
+      "league": "Coupe de France",
+      "kickoff_utc": "2026-12-20T13:45:00+00:00",
+      "date": "2026-12-20",
+      "hour": "14:45",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 44
+        },
+        "goals": {
+          "selection": "-2,5 buts",
+          "probability": 66
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 41
+        },
+        "score": [
+          {
+            "selection": "1-0",
+            "probability": 14.5
+          },
+          {
+            "selection": "1-1",
+            "probability": 14.1
+          },
+          {
+            "selection": "0-0",
+            "probability": 13.8
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401937599",
+      "home": "Paris FC",
+      "away": "Sochaux",
+      "league": "Coupe de France",
+      "kickoff_utc": "2026-12-20T13:45:00+00:00",
+      "date": "2026-12-20",
+      "hour": "14:45",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 66
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 67
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 35
+        },
+        "score": [
+          {
+            "selection": "1-0",
+            "probability": 16.9
+          },
+          {
+            "selection": "2-0",
+            "probability": 15.4
+          },
+          {
+            "selection": "0-0",
+            "probability": 10.9
+          }
+        ]
+      }
+    },
+    {
       "match_id": 558487,
       "home": "Torino FC",
       "away": "Cagliari Calcio",
@@ -3996,7 +4865,12 @@
             "selection": "2-1",
             "probability": 9.3
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Pascal Groß",
+          "probability": 33,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -4033,7 +4907,12 @@
             "selection": "0-0",
             "probability": 10.8
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Thierno Barry",
+          "probability": 33,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -4070,7 +4949,12 @@
             "selection": "1-0",
             "probability": 7.8
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Jean-Philippe Mateta",
+          "probability": 43,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -4125,8 +5009,8 @@
       "hour": "15:30",
       "markets": {
         "1x2": {
-          "selection": "1",
-          "probability": 46
+          "selection": "2",
+          "probability": 49
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -4134,20 +5018,20 @@
         },
         "btts": {
           "selection": "Oui",
-          "probability": 67
+          "probability": 66
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 10.4
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.0
+            "probability": 10.3
           },
           {
             "selection": "1-2",
-            "probability": 7.2
+            "probability": 9.2
+          },
+          {
+            "selection": "2-1",
+            "probability": 6.9
           }
         ]
       }
@@ -4187,6 +5071,90 @@
             "probability": 8.8
           }
         ]
+      }
+    },
+    {
+      "match_id": 564794,
+      "home": "RC Celta de Vigo",
+      "away": "Club Atlético de Madrid",
+      "league": "Primera Division",
+      "kickoff_utc": "2026-12-20T15:15:00+00:00",
+      "date": "2026-12-20",
+      "hour": "16:15",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 46
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 74
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 52
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.2
+          },
+          {
+            "selection": "0-1",
+            "probability": 10.4
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.2
+          }
+        ],
+        "scorer": {
+          "selection": "Alejandro Grimaldo",
+          "probability": 30,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 567390,
+      "home": "CD Nacional",
+      "away": "Moreirense FC",
+      "league": "Primeira Liga",
+      "kickoff_utc": "2026-12-20T15:30:00+00:00",
+      "date": "2026-12-20",
+      "hour": "16:30",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 41
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 79
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 58
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.6
+          },
+          {
+            "selection": "2-1",
+            "probability": 8.9
+          },
+          {
+            "selection": "1-0",
+            "probability": 7.9
+          }
+        ],
+        "scorer": {
+          "selection": "Leonardo Vonic",
+          "probability": 28,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -4302,7 +5270,12 @@
             "selection": "1-0",
             "probability": 9.0
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Bukayo Saka",
+          "probability": 37,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -4390,6 +5363,90 @@
       }
     },
     {
+      "match_id": 564789,
+      "home": "Getafe CF",
+      "away": "Levante UD",
+      "league": "Primera Division",
+      "kickoff_utc": "2026-12-20T17:30:00+00:00",
+      "date": "2026-12-20",
+      "hour": "18:30",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 42
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 70
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 49
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.9
+          },
+          {
+            "selection": "0-1",
+            "probability": 11.0
+          },
+          {
+            "selection": "0-0",
+            "probability": 10.1
+          }
+        ],
+        "scorer": {
+          "selection": "Brugui",
+          "probability": 28,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 564790,
+      "home": "Deportivo Alavés",
+      "away": "Elche CF",
+      "league": "Primera Division",
+      "kickoff_utc": "2026-12-20T17:30:00+00:00",
+      "date": "2026-12-20",
+      "hour": "18:30",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 53
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 79
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 56
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 11.9
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.8
+          },
+          {
+            "selection": "1-0",
+            "probability": 9.3
+          }
+        ],
+        "scorer": {
+          "selection": "Lucas Boyé",
+          "probability": 35,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
       "match_id": "espn-401878908",
       "home": "Union St.-Gilloise",
       "away": "Club Brugge",
@@ -4424,6 +5481,48 @@
             "probability": 8.5
           }
         ]
+      }
+    },
+    {
+      "match_id": 567386,
+      "home": "CF Estrela da Amadora",
+      "away": "CS Marítimo",
+      "league": "Primeira Liga",
+      "kickoff_utc": "2026-12-20T18:00:00+00:00",
+      "date": "2026-12-20",
+      "hour": "19:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 57
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 86
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 64
+        },
+        "score": [
+          {
+            "selection": "2-1",
+            "probability": 9.6
+          },
+          {
+            "selection": "1-1",
+            "probability": 9.6
+          },
+          {
+            "selection": "2-0",
+            "probability": 7.6
+          }
+        ],
+        "scorer": {
+          "selection": "Leandro Antonetti",
+          "probability": 35,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -4590,6 +5689,90 @@
       }
     },
     {
+      "match_id": 564796,
+      "home": "RC Deportivo La Coruña",
+      "away": "Real Madrid CF",
+      "league": "Primera Division",
+      "kickoff_utc": "2026-12-20T20:00:00+00:00",
+      "date": "2026-12-20",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 59
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 81
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 56
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 10.8
+          },
+          {
+            "selection": "1-2",
+            "probability": 10.0
+          },
+          {
+            "selection": "0-2",
+            "probability": 9.8
+          }
+        ],
+        "scorer": {
+          "selection": "Kylian Mbappé",
+          "probability": 52,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 567389,
+      "home": "CD Santa Clara",
+      "away": "Vitória SC",
+      "league": "Primeira Liga",
+      "kickoff_utc": "2026-12-20T20:30:00+00:00",
+      "date": "2026-12-20",
+      "hour": "21:30",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 47
+        },
+        "goals": {
+          "selection": "-2,5 buts",
+          "probability": 66
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 40
+        },
+        "score": [
+          {
+            "selection": "1-0",
+            "probability": 15.3
+          },
+          {
+            "selection": "0-0",
+            "probability": 13.8
+          },
+          {
+            "selection": "1-1",
+            "probability": 13.7
+          }
+        ],
+        "scorer": {
+          "selection": "Gonçalo Paciência",
+          "probability": 26,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
       "match_id": "espn-401888220",
       "home": "Trabzonspor",
       "away": "Kocaelispor",
@@ -4627,6 +5810,48 @@
       }
     },
     {
+      "match_id": 567383,
+      "home": "Rio Ave FC",
+      "away": "Sport Lisboa e Benfica",
+      "league": "Primeira Liga",
+      "kickoff_utc": "2026-12-21T18:45:00+00:00",
+      "date": "2026-12-21",
+      "hour": "19:45",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 74
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 88
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 56
+        },
+        "score": [
+          {
+            "selection": "0-2",
+            "probability": 9.9
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.0
+          },
+          {
+            "selection": "0-3",
+            "probability": 8.8
+          }
+        ],
+        "scorer": {
+          "selection": "Vangelis Pavlidis",
+          "probability": 68,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
       "match_id": 560701,
       "home": "Chelsea FC",
       "away": "Aston Villa FC",
@@ -4660,7 +5885,96 @@
             "selection": "2-2",
             "probability": 7.2
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Nicolas Jackson",
+          "probability": 47,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 564788,
+      "home": "Athletic Club",
+      "away": "Real Betis Balompié",
+      "league": "Primera Division",
+      "kickoff_utc": "2026-12-21T20:00:00+00:00",
+      "date": "2026-12-21",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 48
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 79
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 58
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.2
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.5
+          },
+          {
+            "selection": "1-0",
+            "probability": 8.5
+          }
+        ],
+        "scorer": {
+          "selection": "Álex Berenguer",
+          "probability": 28,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 567387,
+      "home": "FC Famalicão",
+      "away": "FC Porto",
+      "league": "Primeira Liga",
+      "kickoff_utc": "2026-12-21T20:45:00+00:00",
+      "date": "2026-12-21",
+      "hour": "21:45",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 58
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 81
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 56
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 11.0
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.9
+          },
+          {
+            "selection": "0-2",
+            "probability": 9.7
+          }
+        ],
+        "scorer": {
+          "selection": "Gabriel Veiga",
+          "probability": 37,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -4674,11 +5988,11 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 40
+          "probability": 45
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 73
+          "probability": 74
         },
         "btts": {
           "selection": "Oui",
@@ -4687,15 +6001,15 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 13.7
+            "probability": 13.4
           },
           {
             "selection": "0-1",
-            "probability": 9.7
+            "probability": 10.3
           },
           {
-            "selection": "0-0",
-            "probability": 9.0
+            "selection": "1-2",
+            "probability": 9.1
           }
         ]
       }
