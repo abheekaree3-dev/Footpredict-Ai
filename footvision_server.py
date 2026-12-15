@@ -70,7 +70,7 @@ def api(path):
  with football_request_lock:
   t=time.monotonic()
   old=cache.get(path)
-  if old and t-old[0]<900:return old[1]
+  if old and t-old[0]<(21600 if '/scorers?' in path else 900):return old[1]
   def fallback(error):
    if old and '/scorers?' in path and t-old[0]<21600:return old[1]
    raise error
@@ -82,7 +82,7 @@ def api(path):
   except urllib.error.HTTPError as e:
    if e.code!=429:raise
    retry=(e.headers or {}).get('Retry-After','60')
-   football_retry_at=time.monotonic()+min(120,max(10,int(retry) if str(retry).isdigit() else 60))
+   football_retry_at=time.monotonic()+max(60,int(retry) if str(retry).isdigit() else 60)
    return fallback(e)
   cache[path]=(time.monotonic(),d)
   return d
@@ -303,14 +303,12 @@ def european_matches(today,end):
      rows.append(dict(team=dict(id=str(r['team']['id'])),playedGames=stats['gamesPlayed'],goalsFor=stats['pointsFor'],goalsAgainst=stats['pointsAgainst']))
     except (KeyError,TypeError):continue
   history=[]
-  past=today-datetime.timedelta(days=90)
-  # Use bounded weekly requests rather than a rejected 90-day range.
-  def history_week(start):
-   stop=min(start+datetime.timedelta(days=6),today-datetime.timedelta(days=1))
-   return espn_json(f'/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={start:%Y%m%d}-{stop:%Y%m%d}&limit=100',21600).get('events',[])
-  starts=[past+datetime.timedelta(days=n) for n in range(0,90,7)]
+  # Single-date scoreboard queries match the working fixture endpoint.
+  def history_day(day):
+   return espn_json(f'/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={day:%Y%m%d}',86400).get('events',[])
+  historical_days=[today-datetime.timedelta(days=n) for n in range(1,29)]
   with ThreadPoolExecutor(max_workers=4) as pool:
-   data={'events':[event for batch in pool.map(history_week,starts) for event in batch]}
+   data={'events':[event for batch in pool.map(history_day,historical_days) for event in batch]}
   seen=set()
   for event in data.get('events',[]):
    try:
@@ -626,6 +624,8 @@ def refresh_snapshot():
     except Exception as e:errors.append('Source indisponible : '+(str(e.code) if isinstance(e,urllib.error.HTTPError) else type(e).__name__))
     if not errors:
      with snapshot_lock:snapshot=(cards,errors,records,coverage,captured,today,end)
+     print('Snapshot ready:',len(records),'matches',flush=True)
+    else:print('Snapshot incomplete:',errors,flush=True)
   except Exception as e:print('Snapshot refresh failed:',type(e).__name__,flush=True)
   time.sleep(300)
 
