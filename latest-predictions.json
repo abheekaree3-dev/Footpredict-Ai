@@ -4,13 +4,13 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-15T22:38:02.066041+00:00",
-  "expires_at_utc": "2026-12-16T02:38:02.066041+00:00",
+  "captured_at_utc": "2026-12-16T01:30:09.284604+00:00",
+  "expires_at_utc": "2026-12-16T05:30:09.284604+00:00",
   "revision": "dc4741107b9a86f51145c3ca51304a02bd6b9cd5",
   "model_coverage": {
     "status": "available",
     "days_covered": 7,
-    "finished_matches": 103,
+    "finished_matches": 91,
     "domestic_predictions": 50,
     "with_recent_form": 0,
     "with_elo": 0,
@@ -1403,11 +1403,11 @@
           },
           {
             "selection": "0-1",
-            "probability": 15.2
+            "probability": 15.4
           },
           {
             "selection": "1-1",
-            "probability": 14.3
+            "probability": 14.2
           }
         ]
       }
@@ -1786,7 +1786,7 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 50
+          "probability": 51
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -1807,7 +1807,7 @@
           },
           {
             "selection": "0-2",
-            "probability": 7.6
+            "probability": 7.7
           }
         ]
       }
@@ -1823,11 +1823,11 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 71
+          "probability": 69
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 76
+          "probability": 74
         },
         "btts": {
           "selection": "Oui",
@@ -1840,11 +1840,11 @@
           },
           {
             "selection": "0-1",
-            "probability": 13.3
+            "probability": 13.8
           },
           {
-            "selection": "0-3",
-            "probability": 10.0
+            "selection": "1-1",
+            "probability": 9.8
           }
         ]
       }
@@ -1873,7 +1873,7 @@
         "score": [
           {
             "selection": "0-0",
-            "probability": 23.4
+            "probability": 23.5
           },
           {
             "selection": "0-1",
@@ -2692,28 +2692,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 46
+          "probability": 39
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 87
+          "probability": 88
         },
         "btts": {
           "selection": "Oui",
-          "probability": 68
+          "probability": 70
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 10.1
+            "probability": 9.7
           },
           {
             "selection": "2-1",
-            "probability": 8.9
+            "probability": 8.1
           },
           {
             "selection": "1-2",
-            "probability": 7.2
+            "probability": 7.9
           }
         ]
       }
@@ -2729,28 +2729,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 37
+          "probability": 44
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 64
+          "probability": 69
         },
         "btts": {
           "selection": "Oui",
-          "probability": 44
+          "probability": 48
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 14.5
-          },
-          {
-            "selection": "0-0",
-            "probability": 12.8
+            "probability": 13.9
           },
           {
             "selection": "1-0",
-            "probability": 12.1
+            "probability": 12.0
+          },
+          {
+            "selection": "0-0",
+            "probability": 10.6
           }
         ]
       }
@@ -2766,28 +2766,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 48
+          "probability": 41
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 82
+          "probability": 75
         },
         "btts": {
           "selection": "Oui",
-          "probability": 61
+          "probability": 54
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 11.6
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.4
+            "probability": 13.4
           },
           {
             "selection": "1-0",
-            "probability": 7.4
+            "probability": 9.3
+          },
+          {
+            "selection": "2-1",
+            "probability": 8.8
           }
         ]
       }
@@ -2816,11 +2816,11 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 13.6
+            "probability": 13.7
           },
           {
             "selection": "1-0",
-            "probability": 10.0
+            "probability": 9.9
           },
           {
             "selection": "0-0",
@@ -2839,8 +2839,8 @@
       "hour": "16:00",
       "markets": {
         "1x2": {
-          "selection": "1",
-          "probability": 36
+          "selection": "2",
+          "probability": 37
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -2857,11 +2857,11 @@
           },
           {
             "selection": "0-1",
-            "probability": 8.6
+            "probability": 8.7
           },
           {
             "selection": "1-0",
-            "probability": 8.5
+            "probability": 8.4
           }
         ]
       }
@@ -2876,29 +2876,29 @@
       "hour": "16:00",
       "markets": {
         "1x2": {
-          "selection": "1",
-          "probability": 41
+          "selection": "2",
+          "probability": 34
         },
         "goals": {
-          "selection": "+1,5 buts",
-          "probability": 67
+          "selection": "-2,5 buts",
+          "probability": 68
         },
         "btts": {
           "selection": "Oui",
-          "probability": 46
+          "probability": 41
         },
         "score": [
           {
-            "selection": "1-1",
-            "probability": 14.2
-          },
-          {
-            "selection": "1-0",
-            "probability": 12.2
-          },
-          {
             "selection": "0-0",
-            "probability": 11.6
+            "probability": 14.9
+          },
+          {
+            "selection": "1-1",
+            "probability": 14.6
+          },
+          {
+            "selection": "0-1",
+            "probability": 12.7
           }
         ]
       }
@@ -2914,7 +2914,7 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 62
+          "probability": 63
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -2927,7 +2927,7 @@
         "score": [
           {
             "selection": "0-2",
-            "probability": 11.8
+            "probability": 11.9
           },
           {
             "selection": "0-1",
@@ -2935,7 +2935,7 @@
           },
           {
             "selection": "1-1",
-            "probability": 11.1
+            "probability": 10.9
           }
         ]
       }
@@ -2951,7 +2951,7 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 46
+          "probability": 47
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -2964,7 +2964,7 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 12.8
+            "probability": 12.7
           },
           {
             "selection": "1-2",
@@ -2972,7 +2972,7 @@
           },
           {
             "selection": "0-1",
-            "probability": 9.2
+            "probability": 9.3
           }
         ]
       }
@@ -2988,28 +2988,28 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 62
+          "probability": 59
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 83
+          "probability": 77
         },
         "btts": {
           "selection": "Oui",
-          "probability": 56
+          "probability": 52
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 10.1
-          },
-          {
-            "selection": "1-2",
-            "probability": 9.9
+            "probability": 11.4
           },
           {
             "selection": "0-2",
-            "probability": 9.9
+            "probability": 10.8
+          },
+          {
+            "selection": "0-1",
+            "probability": 10.7
           }
         ]
       }
@@ -3038,7 +3038,7 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 13.0
+            "probability": 12.9
           },
           {
             "selection": "1-0",
@@ -3046,7 +3046,7 @@
           },
           {
             "selection": "2-0",
-            "probability": 9.9
+            "probability": 10.0
           }
         ]
       }
@@ -3112,7 +3112,7 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 13.7
+            "probability": 13.8
           },
           {
             "selection": "0-1",
@@ -3120,7 +3120,7 @@
           },
           {
             "selection": "0-0",
-            "probability": 10.2
+            "probability": 10.3
           }
         ]
       }
@@ -3136,7 +3136,7 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 44
+          "probability": 45
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -3157,7 +3157,7 @@
           },
           {
             "selection": "1-0",
-            "probability": 7.6
+            "probability": 7.7
           }
         ]
       }
@@ -3173,7 +3173,7 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 61
+          "probability": 60
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -3190,11 +3190,11 @@
           },
           {
             "selection": "1-1",
-            "probability": 9.3
+            "probability": 9.5
           },
           {
             "selection": "2-0",
-            "probability": 8.4
+            "probability": 8.2
           }
         ]
       }
@@ -3210,7 +3210,7 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 54
+          "probability": 55
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -3284,7 +3284,7 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 47
+          "probability": 48
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -3994,24 +3994,24 @@
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 67
+          "probability": 68
         },
         "btts": {
           "selection": "Oui",
-          "probability": 47
+          "probability": 48
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 14.4
+            "probability": 14.3
           },
           {
             "selection": "0-0",
-            "probability": 11.5
+            "probability": 11.1
           },
           {
             "selection": "0-1",
-            "probability": 11.0
+            "probability": 10.7
           }
         ]
       }
@@ -5020,7 +5020,7 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 13.4
+            "probability": 13.3
           },
           {
             "selection": "0-1",
