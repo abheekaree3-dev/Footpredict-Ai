@@ -4,8 +4,8 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-16T15:56:47.047922+00:00",
-  "expires_at_utc": "2026-12-16T19:56:47.047922+00:00",
+  "captured_at_utc": "2026-12-16T19:01:53.452191+00:00",
+  "expires_at_utc": "2026-12-16T23:01:53.452191+00:00",
   "revision": "b8e1a0d79ca8a01f44644f45b091872cd0d8beb0",
   "model_coverage": {
     "status": "available",
@@ -19,84 +19,11 @@
       "PPL"
     ],
     "scorers_unavailable": [
+      "SA",
       "PL"
     ]
   },
   "matches": [
-    {
-      "match_id": "espn-401938085",
-      "home": "Girona",
-      "away": "Alavés",
-      "league": "Coupe du Roi",
-      "kickoff_utc": "2026-12-16T18:00:00+00:00",
-      "date": "2026-12-16",
-      "hour": "19:00",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 43
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 77
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 57
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 12.9
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.1
-          },
-          {
-            "selection": "1-0",
-            "probability": 8.6
-          }
-        ]
-      }
-    },
-    {
-      "match_id": "espn-401938088",
-      "home": "Castellón",
-      "away": "Albacete",
-      "league": "Coupe du Roi",
-      "kickoff_utc": "2026-12-16T18:00:00+00:00",
-      "date": "2026-12-16",
-      "hour": "19:00",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 74
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 74
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 37
-        },
-        "score": [
-          {
-            "selection": "2-0",
-            "probability": 15.9
-          },
-          {
-            "selection": "1-0",
-            "probability": 14.5
-          },
-          {
-            "selection": "3-0",
-            "probability": 11.2
-          }
-        ]
-      }
-    },
     {
       "match_id": "espn-401932163",
       "home": "Crystal Palace",
@@ -1204,12 +1131,7 @@
             "selection": "2-1",
             "probability": 7.2
           }
-        ],
-        "scorer": {
-          "selection": "Tijjani Noslin",
-          "probability": 36,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -1330,12 +1252,7 @@
             "selection": "1-3",
             "probability": 7.5
           }
-        ],
-        "scorer": {
-          "selection": "Lautaro Martínez",
-          "probability": 47,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -1957,12 +1874,7 @@
             "selection": "1-0",
             "probability": 9.2
           }
-        ],
-        "scorer": {
-          "selection": "Vasilije Adzic",
-          "probability": 25,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -3460,12 +3372,7 @@
             "selection": "2-1",
             "probability": 9.1
           }
-        ],
-        "scorer": {
-          "selection": "Anastasios Douvikas",
-          "probability": 27,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -3660,12 +3567,7 @@
             "selection": "2-0",
             "probability": 9.4
           }
-        ],
-        "scorer": {
-          "selection": "Donyell Malen",
-          "probability": 49,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -3897,12 +3799,7 @@
             "selection": "0-1",
             "probability": 8.3
           }
-        ],
-        "scorer": {
-          "selection": "Mateo Pellegrino",
-          "probability": 26,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -4245,12 +4142,7 @@
             "selection": "2-0",
             "probability": 9.6
           }
-        ],
-        "scorer": {
-          "selection": "Che Adams",
-          "probability": 32,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -4287,12 +4179,7 @@
             "selection": "0-1",
             "probability": 8.3
           }
-        ],
-        "scorer": {
-          "selection": "Gustavo Varela",
-          "probability": 53,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -4714,12 +4601,7 @@
             "selection": "1-0",
             "probability": 8.8
           }
-        ],
-        "scorer": {
-          "selection": "Milutin Osmajić",
-          "probability": 39,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -4914,12 +4796,7 @@
             "selection": "1-2",
             "probability": 8.0
           }
-        ],
-        "scorer": {
-          "selection": "Nikola Krstović",
-          "probability": 36,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
