@@ -4,8 +4,8 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-16T19:01:53.452191+00:00",
-  "expires_at_utc": "2026-12-16T23:01:53.452191+00:00",
+  "captured_at_utc": "2026-12-16T21:56:00.371049+00:00",
+  "expires_at_utc": "2026-12-17T01:56:00.371049+00:00",
   "revision": "b8e1a0d79ca8a01f44644f45b091872cd0d8beb0",
   "model_coverage": {
     "status": "available",
@@ -24,117 +24,6 @@
     ]
   },
   "matches": [
-    {
-      "match_id": "espn-401932163",
-      "home": "Crystal Palace",
-      "away": "Sunderland",
-      "league": "Coupe de la Ligue anglaise",
-      "kickoff_utc": "2026-12-16T19:30:00+00:00",
-      "date": "2026-12-16",
-      "hour": "20:30",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 43
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 80
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 59
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 12.3
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.1
-          },
-          {
-            "selection": "1-0",
-            "probability": 7.7
-          }
-        ]
-      }
-    },
-    {
-      "match_id": "espn-401912251",
-      "home": "Napoli",
-      "away": "Fiorentina",
-      "league": "Coupe d’Italie",
-      "kickoff_utc": "2026-12-16T20:00:00+00:00",
-      "date": "2026-12-16",
-      "hour": "21:00",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 57
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 79
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 55
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 11.3
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.9
-          },
-          {
-            "selection": "2-0",
-            "probability": 9.8
-          }
-        ]
-      }
-    },
-    {
-      "match_id": "espn-401932187",
-      "home": "Liverpool",
-      "away": "AFC Bournemouth",
-      "league": "Coupe de la Ligue anglaise",
-      "kickoff_utc": "2026-12-16T20:00:00+00:00",
-      "date": "2026-12-16",
-      "hour": "21:00",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 48
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 74
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 51
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 13.1
-          },
-          {
-            "selection": "1-0",
-            "probability": 10.9
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.4
-          }
-        ]
-      }
-    },
     {
       "match_id": "espn-401938068",
       "home": "Cádiz",
