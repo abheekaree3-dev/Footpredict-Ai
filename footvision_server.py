@@ -311,20 +311,32 @@ def cup_prediction(home,away,leagues,form):
  shift=max(-.55,min(.55,.18*(a[0]-h[0])))
  return predict(max(.15,min(5,base*h[1]*a[2]*1.1*math.exp(shift))),max(.15,min(5,base*a[1]*h[2]*.9*math.exp(-shift))))
 FR_RULES_SOURCE='https://ressources.anj.fr/sport/competitions_sportives_support_paris_autorises.pdf#page=16'
-FR_RULES_CHECKED='2026-12-15'
+FR_RULES_CHECKED='2026-12-16'
 FR_VERIFIED_COMPETITIONS={'PL','ELC','FL1','PD','BL1','SA','PPL','ESLC'}
-FR_FA_ELIGIBLE_ROUNDS={'third-round','fourth-round','fifth-round','round-of-32',
-                      'round-of-16','quarterfinals','quarter-finals','semifinals','semi-finals','final','finals'}
+FR_FROM_ROUND_OF_16={'round-of-16','quarterfinals','quarter-finals','semifinals','semi-finals','final','finals'}
+FR_EARLY_CUP_ROUNDS={'qualifying','preliminary-round','first-round','second-round'}
+FR_ELIGIBLE_ROUNDS={
+ 'ESFA':FR_FROM_ROUND_OF_16 | {'third-round','third-round-proper','fourth-round','fifth-round','round-of-32'},
+ 'ESCDR':FR_FROM_ROUND_OF_16 | {'round-of-32'},
+ 'ESCI':FR_FROM_ROUND_OF_16,
+ # A generic qualification stage is ambiguous; keep it unverified.
+ 'ECL':FR_FROM_ROUND_OF_16 | {'league-phase','group-stage','knockout-round-playoffs',
+                             'knockout-phase-play-offs','knockout-round-play-offs'},
+}
+FR_OUTSIDE_ROUNDS={
+ 'ESFA':FR_EARLY_CUP_ROUNDS | {'first-round-proper','second-round-proper'},
+ 'ESCDR':FR_EARLY_CUP_ROUNDS,
+ 'ESCI':FR_EARLY_CUP_ROUNDS | {'round-of-64','round-of-32'},
+ 'ECL':{'first-qualifying-round-main-path','main-path-first-qualifying-round'},
+}
 def fr_eligibility(code,round_slug=None):
  # This is competition/round eligibility only, never sportsbook availability.
  status='not_verified'
- if code in FR_VERIFIED_COMPETITIONS:
+ stage=str(round_slug or '').strip().lower()
+ if code in FR_VERIFIED_COMPETITIONS or stage in FR_ELIGIBLE_ROUNDS.get(code,()):
   status='eligible_competition'
- elif code=='ESFA':
-  stage=str(round_slug or '').strip().lower()
-  if stage in FR_FA_ELIGIBLE_ROUNDS:status='eligible_competition'
-  elif stage in {'qualifying','first-round','second-round','first-round-proper','second-round-proper'}:
-   status='outside_eligible_round'
+ elif stage in FR_OUTSIDE_ROUNDS.get(code,()):
+  status='outside_eligible_round'
  return dict(status=status,operator_status='not_verified',checked_on=FR_RULES_CHECKED,source=FR_RULES_SOURCE)
 
 def european_matches(today,end):
