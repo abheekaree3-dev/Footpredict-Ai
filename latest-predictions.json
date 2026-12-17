@@ -4,8 +4,8 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-17T15:56:35.891653+00:00",
-  "expires_at_utc": "2026-12-17T19:56:35.891653+00:00",
+  "captured_at_utc": "2026-12-17T19:04:29.451296+00:00",
+  "expires_at_utc": "2026-12-17T23:04:29.451296+00:00",
   "revision": "a1bbd94ae9de5d3bc3da37d41809a023dc763861",
   "model_coverage": {
     "status": "available",
@@ -23,80 +23,6 @@
     ]
   },
   "matches": [
-    {
-      "match_id": "espn-401938068",
-      "home": "Cádiz",
-      "away": "Sporting Gijón",
-      "league": "Coupe du Roi",
-      "kickoff_utc": "2026-12-17T18:00:00+00:00",
-      "date": "2026-12-17",
-      "hour": "19:00",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 44
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 70
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 49
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 13.8
-          },
-          {
-            "selection": "1-0",
-            "probability": 11.4
-          },
-          {
-            "selection": "0-0",
-            "probability": 10.1
-          }
-        ]
-      }
-    },
-    {
-      "match_id": "espn-401938073",
-      "home": "FC Andorra",
-      "away": "Tenerife",
-      "league": "Coupe du Roi",
-      "kickoff_utc": "2026-12-17T18:00:00+00:00",
-      "date": "2026-12-17",
-      "hour": "19:00",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 39
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 78
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 58
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 12.8
-          },
-          {
-            "selection": "2-1",
-            "probability": 8.7
-          },
-          {
-            "selection": "1-2",
-            "probability": 8.0
-          }
-        ]
-      }
-    },
     {
       "match_id": "espn-401881214",
       "home": "Crewe Alexandra",
