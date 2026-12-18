@@ -4,8 +4,8 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-17T21:53:54.229256+00:00",
-  "expires_at_utc": "2026-12-18T01:53:54.229256+00:00",
+  "captured_at_utc": "2026-12-18T01:21:29.993441+00:00",
+  "expires_at_utc": "2026-12-18T05:21:29.993441+00:00",
   "revision": "a1bbd94ae9de5d3bc3da37d41809a023dc763861",
   "model_coverage": {
     "status": "available",
@@ -837,7 +837,7 @@
         "score": [
           {
             "selection": "0-0",
-            "probability": 23.5
+            "probability": 23.4
           },
           {
             "selection": "0-1",
@@ -2010,7 +2010,7 @@
           },
           {
             "selection": "2-0",
-            "probability": 10.0
+            "probability": 9.9
           }
         ]
       }
@@ -2043,7 +2043,7 @@
           },
           {
             "selection": "1-0",
-            "probability": 11.0
+            "probability": 10.9
           },
           {
             "selection": "1-1",
@@ -2084,7 +2084,7 @@
           },
           {
             "selection": "0-0",
-            "probability": 10.3
+            "probability": 10.2
           }
         ]
       }
@@ -2121,7 +2121,7 @@
           },
           {
             "selection": "1-0",
-            "probability": 7.7
+            "probability": 7.6
           }
         ]
       }
@@ -2174,7 +2174,7 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 55
+          "probability": 54
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -2261,7 +2261,7 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 10.4
+            "probability": 10.3
           },
           {
             "selection": "2-1",
