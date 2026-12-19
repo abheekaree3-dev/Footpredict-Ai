@@ -4,14 +4,14 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-19T09:53:02.713764+00:00",
-  "expires_at_utc": "2026-12-19T13:53:02.713764+00:00",
+  "captured_at_utc": "2026-12-19T13:05:49.422886+00:00",
+  "expires_at_utc": "2026-12-19T17:05:49.422886+00:00",
   "revision": "a1bbd94ae9de5d3bc3da37d41809a023dc763861",
   "model_coverage": {
     "status": "available",
     "days_covered": 7,
     "finished_matches": 76,
-    "domestic_predictions": 47,
+    "domestic_predictions": 40,
     "with_recent_form": 0,
     "with_elo": 0,
     "standings_unavailable": [
@@ -19,489 +19,10 @@
       "PPL"
     ],
     "scorers_unavailable": [
-      "BL1"
+      "PD"
     ]
   },
   "matches": [
-    {
-      "match_id": "espn-401888217",
-      "home": "Konyaspor",
-      "away": "Eyupspor",
-      "league": "Turquie",
-      "kickoff_utc": "2026-12-19T10:30:00+00:00",
-      "date": "2026-12-19",
-      "hour": "11:30",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 65
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 70
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 39
-        },
-        "score": [
-          {
-            "selection": "1-0",
-            "probability": 15.3
-          },
-          {
-            "selection": "2-0",
-            "probability": 14.4
-          },
-          {
-            "selection": "1-1",
-            "probability": 10.7
-          }
-        ]
-      }
-    },
-    {
-      "match_id": 560695,
-      "home": "Brentford FC",
-      "away": "Newcastle United FC",
-      "league": "Premier League",
-      "kickoff_utc": "2026-12-19T12:30:00+00:00",
-      "date": "2026-12-19",
-      "hour": "13:30",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 57
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 77
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 52
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 11.7
-          },
-          {
-            "selection": "1-0",
-            "probability": 10.6
-          },
-          {
-            "selection": "2-0",
-            "probability": 10.4
-          }
-        ],
-        "scorer": {
-          "selection": "Keane Lewis-Potter",
-          "probability": 26,
-          "conditional_on_playing": true
-        }
-      }
-    },
-    {
-      "match_id": 562014,
-      "home": "Bristol City FC",
-      "away": "Cardiff City FC",
-      "league": "Championship",
-      "kickoff_utc": "2026-12-19T12:30:00+00:00",
-      "date": "2026-12-19",
-      "hour": "13:30",
-      "markets": {
-        "1x2": {
-          "selection": "2",
-          "probability": 44
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 83
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 64
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 11.3
-          },
-          {
-            "selection": "1-2",
-            "probability": 9.1
-          },
-          {
-            "selection": "2-1",
-            "probability": 7.5
-          }
-        ],
-        "scorer": {
-          "selection": "Jack Moylan",
-          "probability": 75,
-          "conditional_on_playing": true
-        }
-      }
-    },
-    {
-      "match_id": 562016,
-      "home": "Millwall FC",
-      "away": "Charlton Athletic FC",
-      "league": "Championship",
-      "kickoff_utc": "2026-12-19T12:30:00+00:00",
-      "date": "2026-12-19",
-      "hour": "13:30",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 46
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 76
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 54
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 13.0
-          },
-          {
-            "selection": "1-0",
-            "probability": 9.7
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.3
-          }
-        ],
-        "scorer": {
-          "selection": "Tyreece Campbell",
-          "probability": 42,
-          "conditional_on_playing": true
-        }
-      }
-    },
-    {
-      "match_id": 562022,
-      "home": "Birmingham City FC",
-      "away": "West Ham United FC",
-      "league": "Championship",
-      "kickoff_utc": "2026-12-19T12:30:00+00:00",
-      "date": "2026-12-19",
-      "hour": "13:30",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 45
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 84
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 64
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 11.2
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.1
-          },
-          {
-            "selection": "1-2",
-            "probability": 7.4
-          }
-        ],
-        "scorer": {
-          "selection": "August Priske",
-          "probability": 56,
-          "conditional_on_playing": true
-        }
-      }
-    },
-    {
-      "match_id": 562023,
-      "home": "Swansea City AFC",
-      "away": "Preston North End FC",
-      "league": "Championship",
-      "kickoff_utc": "2026-12-19T12:30:00+00:00",
-      "date": "2026-12-19",
-      "hour": "13:30",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 62
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 80
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 54
-        },
-        "score": [
-          {
-            "selection": "2-0",
-            "probability": 10.6
-          },
-          {
-            "selection": "1-1",
-            "probability": 10.6
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.9
-          }
-        ],
-        "scorer": {
-          "selection": "Ji-sung Eom",
-          "probability": 49,
-          "conditional_on_playing": true
-        }
-      }
-    },
-    {
-      "match_id": 562024,
-      "home": "Watford FC",
-      "away": "Bolton Wanderers FC",
-      "league": "Championship",
-      "kickoff_utc": "2026-12-19T12:30:00+00:00",
-      "date": "2026-12-19",
-      "hour": "13:30",
-      "markets": {
-        "1x2": {
-          "selection": "2",
-          "probability": 41
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 80
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 59
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 12.4
-          },
-          {
-            "selection": "1-2",
-            "probability": 8.9
-          },
-          {
-            "selection": "2-1",
-            "probability": 7.8
-          }
-        ],
-        "scorer": {
-          "selection": "Sam Dalby",
-          "probability": 55,
-          "conditional_on_playing": true
-        }
-      }
-    },
-    {
-      "match_id": "espn-401880053",
-      "home": "Sheffield Wednesday",
-      "away": "Luton Town",
-      "league": "League One",
-      "kickoff_utc": "2026-12-19T12:30:00+00:00",
-      "date": "2026-12-19",
-      "hour": "13:30",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 39
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 83
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 64
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 11.5
-          },
-          {
-            "selection": "2-1",
-            "probability": 8.5
-          },
-          {
-            "selection": "1-2",
-            "probability": 8.2
-          }
-        ]
-      }
-    },
-    {
-      "match_id": "espn-401880060",
-      "home": "Barnsley",
-      "away": "Huddersfield Town",
-      "league": "League One",
-      "kickoff_utc": "2026-12-19T12:30:00+00:00",
-      "date": "2026-12-19",
-      "hour": "13:30",
-      "markets": {
-        "1x2": {
-          "selection": "2",
-          "probability": 69
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 74
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 41
-        },
-        "score": [
-          {
-            "selection": "0-2",
-            "probability": 14.5
-          },
-          {
-            "selection": "0-1",
-            "probability": 14.0
-          },
-          {
-            "selection": "1-1",
-            "probability": 9.9
-          }
-        ]
-      }
-    },
-    {
-      "match_id": "espn-401881210",
-      "home": "Northampton Town",
-      "away": "Exeter City",
-      "league": "League Two",
-      "kickoff_utc": "2026-12-19T12:30:00+00:00",
-      "date": "2026-12-19",
-      "hour": "13:30",
-      "markets": {
-        "1x2": {
-          "selection": "N",
-          "probability": 38
-        },
-        "goals": {
-          "selection": "-2,5 buts",
-          "probability": 81
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 28
-        },
-        "score": [
-          {
-            "selection": "0-0",
-            "probability": 23.4
-          },
-          {
-            "selection": "0-1",
-            "probability": 18.5
-          },
-          {
-            "selection": "1-1",
-            "probability": 13.2
-          }
-        ]
-      }
-    },
-    {
-      "match_id": 564797,
-      "home": "Sevilla FC",
-      "away": "Real Racing Club de Santander",
-      "league": "Primera Division",
-      "kickoff_utc": "2026-12-19T13:00:00+00:00",
-      "date": "2026-12-19",
-      "hour": "14:00",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 61
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 90
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 68
-        },
-        "score": [
-          {
-            "selection": "2-1",
-            "probability": 9.1
-          },
-          {
-            "selection": "1-1",
-            "probability": 8.1
-          },
-          {
-            "selection": "3-1",
-            "probability": 7.4
-          }
-        ],
-        "scorer": {
-          "selection": "Yassir Zabiri",
-          "probability": 48,
-          "conditional_on_playing": true
-        }
-      }
-    },
-    {
-      "match_id": "espn-401888218",
-      "home": "Istanbul Basaksehir",
-      "away": "Erzurum BB",
-      "league": "Turquie",
-      "kickoff_utc": "2026-12-19T13:00:00+00:00",
-      "date": "2026-12-19",
-      "hour": "14:00",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 62
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 82
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 55
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 10.3
-          },
-          {
-            "selection": "2-0",
-            "probability": 10.2
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.9
-          }
-        ]
-      }
-    },
     {
       "match_id": 558480,
       "home": "US Sassuolo Calcio",
@@ -578,7 +99,12 @@
             "selection": "3-1",
             "probability": 7.4
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Miro Muheim",
+          "probability": 35,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -615,7 +141,12 @@
             "selection": "1-1",
             "probability": 7.4
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Patrik Schick",
+          "probability": 57,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -652,7 +183,12 @@
             "selection": "1-2",
             "probability": 7.9
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Said El Mala",
+          "probability": 39,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -689,7 +225,12 @@
             "selection": "3-1",
             "probability": 6.9
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Michael Gregoritsch",
+          "probability": 35,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -766,7 +307,7 @@
           },
           {
             "selection": "1-0",
-            "probability": 8.8
+            "probability": 8.7
           }
         ],
         "scorer": {
@@ -1955,12 +1496,7 @@
             "selection": "0-1",
             "probability": 12.5
           }
-        ],
-        "scorer": {
-          "selection": "Roberto Fernández",
-          "probability": 35,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -1987,11 +1523,11 @@
         "score": [
           {
             "selection": "2-0",
-            "probability": 10.7
+            "probability": 10.6
           },
           {
             "selection": "2-1",
-            "probability": 9.4
+            "probability": 9.3
           },
           {
             "selection": "3-0",
@@ -2132,7 +1668,7 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 47
+          "probability": 48
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -2145,7 +1681,7 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 12.7
+            "probability": 12.6
           },
           {
             "selection": "1-2",
@@ -2155,12 +1691,7 @@
             "selection": "0-1",
             "probability": 9.4
           }
-        ],
-        "scorer": {
-          "selection": "Ante Budimir",
-          "probability": 38,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -2197,7 +1728,12 @@
             "selection": "1-2",
             "probability": 7.7
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Felix Kalu Nmecha",
+          "probability": 37,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2348,14 +1884,9 @@
           },
           {
             "selection": "4-0",
-            "probability": 6.2
+            "probability": 6.1
           }
-        ],
-        "scorer": {
-          "selection": "Raphinha",
-          "probability": 74,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -2373,7 +1904,7 @@
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 83
+          "probability": 84
         },
         "btts": {
           "selection": "Oui",
@@ -2535,7 +2066,7 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 10.9
+            "probability": 10.8
           },
           {
             "selection": "2-1",
@@ -2545,12 +2076,7 @@
             "selection": "2-0",
             "probability": 9.1
           }
-        ],
-        "scorer": {
-          "selection": "Adrián",
-          "probability": 43,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -2614,7 +2140,7 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 12.2
+            "probability": 12.1
           },
           {
             "selection": "2-1",
@@ -2796,7 +2322,7 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 73
+          "probability": 74
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -2804,12 +2330,12 @@
         },
         "btts": {
           "selection": "Oui",
-          "probability": 50
+          "probability": 51
         },
         "score": [
           {
             "selection": "2-0",
-            "probability": 11.8
+            "probability": 11.7
           },
           {
             "selection": "3-0",
@@ -2945,7 +2471,12 @@
             "selection": "2-0",
             "probability": 8.5
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Igor Matanovic",
+          "probability": 40,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -3056,12 +2587,7 @@
             "selection": "1-2",
             "probability": 9.2
           }
-        ],
-        "scorer": {
-          "selection": "Alejandro Grimaldo",
-          "probability": 30,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -3177,7 +2703,12 @@
             "selection": "2-1",
             "probability": 7.0
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Adam Hložek",
+          "probability": 31,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -3254,14 +2785,9 @@
           },
           {
             "selection": "0-0",
-            "probability": 10.1
+            "probability": 10.0
           }
-        ],
-        "scorer": {
-          "selection": "Brugui",
-          "probability": 28,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -3298,12 +2824,7 @@
             "selection": "1-0",
             "probability": 9.3
           }
-        ],
-        "scorer": {
-          "selection": "Lucas Boyé",
-          "probability": 35,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -3414,7 +2935,12 @@
             "selection": "1-0",
             "probability": 7.9
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Wael Mohya",
+          "probability": 24,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -3470,7 +2996,7 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 59
+          "probability": 60
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -3483,7 +3009,7 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 10.8
+            "probability": 10.7
           },
           {
             "selection": "1-2",
@@ -3493,12 +3019,7 @@
             "selection": "0-2",
             "probability": 9.8
           }
-        ],
-        "scorer": {
-          "selection": "Kylian Mbappé",
-          "probability": 52,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -3553,11 +3074,11 @@
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 90
+          "probability": 91
         },
         "btts": {
           "selection": "Oui",
-          "probability": 73
+          "probability": 74
         },
         "score": [
           {
@@ -3614,12 +3135,7 @@
             "selection": "1-0",
             "probability": 8.5
           }
-        ],
-        "scorer": {
-          "selection": "Álex Berenguer",
-          "probability": 28,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
