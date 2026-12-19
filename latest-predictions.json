@@ -4,8 +4,8 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-19T01:21:23.980693+00:00",
-  "expires_at_utc": "2026-12-19T05:21:23.980693+00:00",
+  "captured_at_utc": "2026-12-19T03:57:43.107724+00:00",
+  "expires_at_utc": "2026-12-19T07:57:43.107724+00:00",
   "revision": "a1bbd94ae9de5d3bc3da37d41809a023dc763861",
   "model_coverage": {
     "status": "available",
@@ -19,7 +19,7 @@
       "PPL"
     ],
     "scorers_unavailable": [
-      "SA"
+      "BL1"
     ]
   },
   "matches": [
@@ -536,7 +536,12 @@
             "selection": "1-0",
             "probability": 9.3
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Vasilije Adzic",
+          "probability": 25,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -573,12 +578,7 @@
             "selection": "3-1",
             "probability": 7.4
           }
-        ],
-        "scorer": {
-          "selection": "Miro Muheim",
-          "probability": 35,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -615,12 +615,7 @@
             "selection": "1-1",
             "probability": 7.4
           }
-        ],
-        "scorer": {
-          "selection": "Patrik Schick",
-          "probability": 57,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -657,12 +652,7 @@
             "selection": "1-2",
             "probability": 7.9
           }
-        ],
-        "scorer": {
-          "selection": "Said El Mala",
-          "probability": 39,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -699,12 +689,7 @@
             "selection": "3-1",
             "probability": 6.9
           }
-        ],
-        "scorer": {
-          "selection": "Michael Gregoritsch",
-          "probability": 35,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -2049,7 +2034,12 @@
             "selection": "2-1",
             "probability": 9.1
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Anastasios Douvikas",
+          "probability": 27,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2207,12 +2197,7 @@
             "selection": "1-2",
             "probability": 7.7
           }
-        ],
-        "scorer": {
-          "selection": "Felix Kalu Nmecha",
-          "probability": 37,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -2249,7 +2234,12 @@
             "selection": "2-0",
             "probability": 9.4
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Donyell Malen",
+          "probability": 48,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2439,7 +2429,12 @@
             "selection": "0-1",
             "probability": 8.4
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Mateo Pellegrino",
+          "probability": 26,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2740,7 +2735,12 @@
             "selection": "2-0",
             "probability": 9.6
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Che Adams",
+          "probability": 31,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2777,7 +2777,12 @@
             "selection": "0-1",
             "probability": 8.3
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Gustavo Varela",
+          "probability": 53,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2940,12 +2945,7 @@
             "selection": "2-0",
             "probability": 8.5
           }
-        ],
-        "scorer": {
-          "selection": "Igor Matanovic",
-          "probability": 40,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -3177,12 +3177,7 @@
             "selection": "2-1",
             "probability": 7.0
           }
-        ],
-        "scorer": {
-          "selection": "Adam Hložek",
-          "probability": 31,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -3219,7 +3214,12 @@
             "selection": "1-0",
             "probability": 8.9
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Milutin Osmajić",
+          "probability": 38,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -3414,12 +3414,7 @@
             "selection": "1-0",
             "probability": 7.9
           }
-        ],
-        "scorer": {
-          "selection": "Wael Mohya",
-          "probability": 24,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -3456,7 +3451,12 @@
             "selection": "1-2",
             "probability": 8.0
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Nikola Krstović",
+          "probability": 36,
+          "conditional_on_playing": true
+        }
       }
     },
     {
