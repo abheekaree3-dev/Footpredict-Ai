@@ -4,14 +4,14 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-20T09:52:21.903376+00:00",
-  "expires_at_utc": "2026-12-20T13:52:21.903376+00:00",
+  "captured_at_utc": "2026-12-20T13:09:50.682583+00:00",
+  "expires_at_utc": "2026-12-20T17:09:50.682583+00:00",
   "revision": "a1bbd94ae9de5d3bc3da37d41809a023dc763861",
   "model_coverage": {
     "status": "available",
     "days_covered": 7,
     "finished_matches": 72,
-    "domestic_predictions": 31,
+    "domestic_predictions": 28,
     "with_recent_form": 0,
     "with_elo": 0,
     "standings_unavailable": [
@@ -19,321 +19,10 @@
       "ELC"
     ],
     "scorers_unavailable": [
-      "BL1"
+      "PD"
     ]
   },
   "matches": [
-    {
-      "match_id": "espn-401888362",
-      "home": "Genclerbirligi",
-      "away": "Çorum FK",
-      "league": "Turquie",
-      "kickoff_utc": "2026-12-20T10:30:00+00:00",
-      "date": "2026-12-20",
-      "hour": "11:30",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 41
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 84
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 64
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 11.3
-          },
-          {
-            "selection": "2-1",
-            "probability": 8.8
-          },
-          {
-            "selection": "1-2",
-            "probability": 7.9
-          }
-        ]
-      }
-    },
-    {
-      "match_id": 558798,
-      "home": "NEC",
-      "away": "ADO Den Haag",
-      "league": "Eredivisie",
-      "kickoff_utc": "2026-12-20T11:15:00+00:00",
-      "date": "2026-12-20",
-      "hour": "12:15",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 55
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 84
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 62
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 10.5
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.8
-          },
-          {
-            "selection": "2-0",
-            "probability": 8.0
-          }
-        ],
-        "scorer": {
-          "selection": "Yannick Eduardo",
-          "probability": 26,
-          "conditional_on_playing": true
-        }
-      }
-    },
-    {
-      "match_id": 558484,
-      "home": "ACF Fiorentina",
-      "away": "Bologna FC 1909",
-      "league": "Serie A",
-      "kickoff_utc": "2026-12-20T11:30:00+00:00",
-      "date": "2026-12-20",
-      "hour": "12:30",
-      "markets": {
-        "1x2": {
-          "selection": "2",
-          "probability": 41
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 77
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 57
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 12.9
-          },
-          {
-            "selection": "1-2",
-            "probability": 8.9
-          },
-          {
-            "selection": "0-1",
-            "probability": 8.4
-          }
-        ],
-        "scorer": {
-          "selection": "Mateo Pellegrino",
-          "probability": 26,
-          "conditional_on_playing": true
-        }
-      }
-    },
-    {
-      "match_id": "espn-401878308",
-      "home": "Aberdeen",
-      "away": "Celtic",
-      "league": "Premiership écossaise",
-      "kickoff_utc": "2026-12-20T12:00:00+00:00",
-      "date": "2026-12-20",
-      "hour": "13:00",
-      "markets": {
-        "1x2": {
-          "selection": "2",
-          "probability": 61
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 82
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 57
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 10.3
-          },
-          {
-            "selection": "1-2",
-            "probability": 9.9
-          },
-          {
-            "selection": "0-2",
-            "probability": 9.7
-          }
-        ]
-      }
-    },
-    {
-      "match_id": "espn-401878910",
-      "home": "Standard Liege",
-      "away": "Anderlecht",
-      "league": "Belgique",
-      "kickoff_utc": "2026-12-20T12:30:00+00:00",
-      "date": "2026-12-20",
-      "hour": "13:30",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 37
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 75
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 54
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 13.5
-          },
-          {
-            "selection": "1-0",
-            "probability": 8.7
-          },
-          {
-            "selection": "0-1",
-            "probability": 8.4
-          }
-        ]
-      }
-    },
-    {
-      "match_id": 564795,
-      "home": "Rayo Vallecano de Madrid",
-      "away": "Málaga CF",
-      "league": "Primera Division",
-      "kickoff_utc": "2026-12-20T13:00:00+00:00",
-      "date": "2026-12-20",
-      "hour": "14:00",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 57
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 82
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 58
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 10.9
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.9
-          },
-          {
-            "selection": "2-0",
-            "probability": 9.1
-          }
-        ],
-        "scorer": {
-          "selection": "Adrián",
-          "probability": 43,
-          "conditional_on_playing": true
-        }
-      }
-    },
-    {
-      "match_id": "espn-401881215",
-      "home": "Colchester United",
-      "away": "Fleetwood Town",
-      "league": "League Two",
-      "kickoff_utc": "2026-12-20T13:00:00+00:00",
-      "date": "2026-12-20",
-      "hour": "14:00",
-      "markets": {
-        "1x2": {
-          "selection": "2",
-          "probability": 35
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 67
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 47
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 14.4
-          },
-          {
-            "selection": "0-0",
-            "probability": 11.5
-          },
-          {
-            "selection": "0-1",
-            "probability": 10.8
-          }
-        ]
-      }
-    },
-    {
-      "match_id": "espn-401888214",
-      "home": "Samsunspor",
-      "away": "Gaziantep FK",
-      "league": "Turquie",
-      "kickoff_utc": "2026-12-20T13:00:00+00:00",
-      "date": "2026-12-20",
-      "hour": "14:00",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 46
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 80
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 59
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 12.1
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.4
-          },
-          {
-            "selection": "1-0",
-            "probability": 8.1
-          }
-        ]
-      }
-    },
     {
       "match_id": 558792,
       "home": "SC Cambuur-Leeuwarden",
@@ -371,7 +60,7 @@
         ],
         "scorer": {
           "selection": "Thom van Bergen",
-          "probability": 51,
+          "probability": 49,
           "conditional_on_playing": true
         }
       }
@@ -613,7 +302,7 @@
         ],
         "scorer": {
           "selection": "Pascal Groß",
-          "probability": 33,
+          "probability": 32,
           "conditional_on_playing": true
         }
       }
@@ -655,7 +344,7 @@
         ],
         "scorer": {
           "selection": "Thierno Barry",
-          "probability": 33,
+          "probability": 32,
           "conditional_on_playing": true
         }
       }
@@ -697,7 +386,7 @@
         ],
         "scorer": {
           "selection": "Jean-Philippe Mateta",
-          "probability": 42,
+          "probability": 40,
           "conditional_on_playing": true
         }
       }
@@ -736,7 +425,12 @@
             "selection": "2-0",
             "probability": 8.5
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Igor Matanovic",
+          "probability": 40,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -847,12 +541,7 @@
             "selection": "1-2",
             "probability": 9.2
           }
-        ],
-        "scorer": {
-          "selection": "Alejandro Grimaldo",
-          "probability": 30,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -883,7 +572,7 @@
           },
           {
             "selection": "1-1",
-            "probability": 7.8
+            "probability": 7.7
           },
           {
             "selection": "1-3",
@@ -1010,7 +699,12 @@
             "selection": "2-1",
             "probability": 7.0
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Adam Hložek",
+          "probability": 31,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -1087,14 +781,9 @@
           },
           {
             "selection": "0-0",
-            "probability": 10.1
+            "probability": 10.0
           }
-        ],
-        "scorer": {
-          "selection": "Brugui",
-          "probability": 28,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -1131,12 +820,7 @@
             "selection": "1-0",
             "probability": 9.3
           }
-        ],
-        "scorer": {
-          "selection": "Lucas Boyé",
-          "probability": 35,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -1247,7 +931,12 @@
             "selection": "1-0",
             "probability": 7.9
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Wael Mohya",
+          "probability": 24,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -1358,7 +1047,7 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 10.8
+            "probability": 10.7
           },
           {
             "selection": "1-2",
@@ -1368,12 +1057,7 @@
             "selection": "0-2",
             "probability": 9.8
           }
-        ],
-        "scorer": {
-          "selection": "Kylian Mbappé",
-          "probability": 52,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -1489,12 +1173,7 @@
             "selection": "1-0",
             "probability": 8.5
           }
-        ],
-        "scorer": {
-          "selection": "Álex Berenguer",
-          "probability": 28,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -1650,7 +1329,7 @@
         ],
         "scorer": {
           "selection": "Thierno Barry",
-          "probability": 35,
+          "probability": 34,
           "conditional_on_playing": true
         }
       }
@@ -1692,7 +1371,7 @@
         ],
         "scorer": {
           "selection": "Pascal Groß",
-          "probability": 27,
+          "probability": 26,
           "conditional_on_playing": true
         }
       }
