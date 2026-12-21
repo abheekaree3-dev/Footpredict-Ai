@@ -1,8 +1,8 @@
 name: FOOTVISION daily Telegram
 on:
   schedule:
-    - cron: '0 6,7 * * *'
-    - cron: '30 21,22 * * *'
+    - cron: '0,20,40 6,7,8 * * *'
+    - cron: '30,45 21,22 * * *'
   workflow_dispatch:
     inputs:
       send_test:
@@ -60,7 +60,7 @@ jobs:
                   raise
               return True
           def mode_at(now):
-              if now.hour==8:return 'morning'
+              if now.hour in (8,9):return 'morning'
               if now.hour==23 and now.minute>=30:return 'recap'
               return None
           def make_post(today, mode, receipt):
@@ -69,10 +69,10 @@ jobs:
               return json.loads(get(SERVER+'/api/telegram/publish', headers, json.dumps(receipt or {}).encode(), 'POST', 230))
           def export_predictions():
               import time
-              for attempt in range(8):
+              for attempt in range(5):
                   try:
                       data=json.loads(get(SERVER+'/api/predictions',timeout=25))
-                      if data.get('errors') or not data.get('matches'):raise ValueError('Snapshot unavailable')
+                      if data.get('errors') or data.get('model_coverage',{}).get('source_warnings') or not data.get('matches'):raise ValueError('Snapshot unavailable')
                       stamp=datetime.datetime.fromisoformat(data['generated_at_utc'])
                       now=datetime.datetime.now(datetime.timezone.utc)
                       if not 0 <= (now-stamp).total_seconds() <= 1800:raise ValueError('Stale snapshot')
@@ -83,8 +83,25 @@ jobs:
                       return
                   except (OSError,ValueError,KeyError) as error:
                       print('Snapshot retry:',type(error).__name__)
-                      if attempt<7:time.sleep(20)
+                      if attempt<4:time.sleep(12)
               raise RuntimeError('No fresh prediction snapshot; no publication')
+          def check_preview(today):
+              import time
+              for attempt in range(4):
+                  try:
+                      preview=json.loads(get(SERVER+'/api/telegram/preview',timeout=20))
+                      if preview.get('date')!=today or not preview.get('ready') or preview.get('source_warnings'):
+                          raise ValueError('Preview unavailable')
+                      if preview.get('mode')!='morning':return False
+                      if not preview.get('eligible_count'):
+                          print('No eligible upcoming selections; leave slot unclaimed.')
+                          return False
+                      print('Morning preview verified:',preview['eligible_count'],'unique selections')
+                      return True
+                  except (OSError,ValueError,KeyError) as error:
+                      print('Preview retry:',type(error).__name__)
+                      if attempt<3:time.sleep(10)
+              raise RuntimeError('No fresh Telegram preview; no publication claim.')
           def main():
               event=os.environ['GITHUB_EVENT_NAME']
               if event=='workflow_dispatch' and os.environ.get('SEND_TEST')=='true':
@@ -97,7 +114,7 @@ jobs:
               if event!='schedule':
                   export_predictions()
                   d=datetime.datetime.fromisoformat('2026-07-01T06:00:00+00:00').astimezone(PARIS)
-                  assert mode_at(d)=='morning' and mode_at(d.replace(hour=23,minute=29)) is None
+                  assert mode_at(d)=='morning' and mode_at(d.replace(hour=9,minute=59))=='morning' and mode_at(d.replace(hour=10)) is None and mode_at(d.replace(hour=23,minute=29)) is None
                   assert mode_at(d.replace(hour=23,minute=30))=='recap'
                   path='probe-'+os.environ['GITHUB_RUN_ID']+'.json'
                   probe={'no_telegram':True}
@@ -106,9 +123,16 @@ jobs:
                   print('Read/write and duplicate-claim check passed. No Telegram call.')
                   return
               now=datetime.datetime.now(PARIS); mode=mode_at(now)
-              if not mode:return
-              if mode=='morning':export_predictions()
+              if not mode:
+                  print('Outside Paris publication window; no send.')
+                  return
               today=now.date().isoformat()
+              if read_state(today+'-'+mode+'.json') is not None:
+                  print('Publication already reserved; no repeat.')
+                  return
+              if mode=='morning':
+                  if not check_preview(today):return
+                  export_predictions()
               receipt=read_state(today+'-picks.json') if mode=='recap' else None
               if mode=='recap' and not (receipt and receipt.get('picks')):
                   print('No confirmed morning selections to settle; no send.')
@@ -116,6 +140,10 @@ jobs:
               if not os.environ.get('TELEGRAM_BOT_TOKEN'):raise RuntimeError('Telegram secret not configured')
               if get(SERVER+'/health',timeout=100)!=b'ok; telegram=workflow-only':
                   raise RuntimeError('Render cutover not live; no send attempted')
+              current=datetime.datetime.now(PARIS)
+              if current.date().isoformat()!=today or mode_at(current)!=mode:
+                  print('Publication window ended during checks; no claim.')
+                  return
               if not create_state(today+'-'+mode+'.json',{'date':today,'type':mode,'run':os.environ['GITHUB_RUN_ID']}):
                   print('Publication already reserved; no repeat.')
                   return
@@ -125,10 +153,12 @@ jobs:
               except Exception as error:
                   raise RuntimeError('Send outcome not confirmed; claim retained. Inspect private Render logs before any retry.') from None
               if mode=='morning':
-                  if not create_state(today+'-picks.json',{'date':today,'picks':reply['picks']}):
+                  if not create_state(today+'-picks.json',{'date':today,'picks':reply['picks'],'message_id':reply['message_id'],'run':os.environ['GITHUB_RUN_ID']}):
                       raise RuntimeError('Morning receipt already exists: investigate, do not resend.')
                   print('Morning text accepted by Telegram. Poster: '+reply['combo_status'])
               else:
+                  if not create_state(today+'-recap-confirmed.json',{'date':today,'message_id':reply['message_id'],'run':os.environ['GITHUB_RUN_ID']}):
+                      raise RuntimeError('Recap receipt already exists: investigate, do not resend.')
                   calibration=reply.get('calibration')
                   if isinstance(calibration,dict):
                       create_state(today+'-calibration.json',{'date':today,'markets':calibration})
