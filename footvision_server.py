@@ -519,6 +519,11 @@ def historical_report():
  with archive_lock: archives=dict(archive_cache);checked=archive_checked
  return archive_report(datetime.datetime.now(PARIS).date(),archives,confirmed_score_index(),checked)
 
+def publication_mode(now):
+ if now.hour in (8,9):return 'morning'
+ if now.hour==23 and now.minute>=30:return 'recap'
+ return None
+
 def telegram_groups(records,today,now):
  pools={'1X2':[],'GOALS':[],'BUTEURS':[]}
  for m in records:
@@ -548,7 +553,7 @@ class Handler(BaseHTTPRequestHandler):
   now=datetime.datetime.now(PARIS)
   today=now.date().isoformat()
   mode=self.headers.get('X-Footvision-Mode')
-  if self.headers.get('X-Footvision-Date')!=today or not ((mode=='manual' or (mode=='morning' and now.hour==8)) or (mode=='recap' and now.hour==23 and now.minute>=30)):
+  if self.headers.get('X-Footvision-Date')!=today or not (mode=='manual' or (mode in ('morning','recap') and mode==publication_mode(now))):
    self.send_error(409,'Outside Paris publication window');return
   key=(today,mode)
   if not publish_lock.acquire(blocking=False):
@@ -584,7 +589,8 @@ class Handler(BaseHTTPRequestHandler):
       if probability is not None:
        market=OUTCOME_CODES.get(str(p['market']).strip().casefold(),p['market'])
        calibration_samples.setdefault(str(market),[]).append((probability,won))
-     label='✅ Réussi' if won is True else '❌ Raté' if won is False else '⏳ En attente'
+     market_code=OUTCOME_CODES.get(str(p['market']).strip().casefold(),p['market'])
+     label='✅ Réussi' if won is True else '❌ Raté' if won is False else '⚪ Non évaluable' if market_code not in ARCHIVE_MARKETS else '⏳ Résultat non confirmé'
      ft=f' · {home}–{away}' if final else ''
      lines.append(f"{label} | {escape(str(p['name'])[:180])}{ft} · {escape(str(OUTCOME_LABELS.get(p['market'],p['market']))[:80])}")
     tally=f"{wins}/{settled} réussis · {len(lines)-settled} non évalués" if settled else f"Aucun résultat confirmé · {len(lines)} non évalués"
@@ -691,17 +697,18 @@ class Handler(BaseHTTPRequestHandler):
   with snapshot_lock: current=snapshot
   if current is None or current[5]!=datetime.datetime.now(ZoneInfo('Europe/Paris')).date():
    path=self.path.split('?')[0]
-   self.send_response(503);self.send_header('Retry-After','30');self.send_header('Cache-Control','no-store');self.send_header('Content-Type','application/json' if path=='/api/predictions' else 'text/plain; charset=utf-8' if path=='/pronostics.txt' else 'text/html; charset=utf-8');self.end_headers()
+   self.send_response(503);self.send_header('Retry-After','30');self.send_header('Cache-Control','no-store');self.send_header('Content-Type','application/json' if path in ('/api/predictions','/api/telegram/preview') else 'text/plain; charset=utf-8' if path=='/pronostics.txt' else 'text/html; charset=utf-8');self.end_headers()
    message='Actualisation des statistiques en cours. Réessayez dans quelques secondes.'
-   body=json.dumps(dict(matches=[],errors=['Actualisation en cours'],ready=False)) if path=='/api/predictions' else message if path=='/pronostics.txt' else '<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="15"><title>FOOTVISION AI</title><body style="background:#091526;color:#e9f2ff;font:16px system-ui;padding:24px"><h1>FOOTVISION AI</h1><p>'+message+'</p><p>Chargement automatique…</p></body></html>'
+   body=json.dumps(dict(matches=[],errors=['Actualisation en cours'],ready=False)) if path in ('/api/predictions','/api/telegram/preview') else message if path=='/pronostics.txt' else '<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="15"><title>FOOTVISION AI</title><body style="background:#091526;color:#e9f2ff;font:16px system-ui;padding:24px"><h1>FOOTVISION AI</h1><p>'+message+'</p><p>Chargement automatique…</p></body></html>'
    self.wfile.write(body.encode());return
   cards,errors,records,coverage,captured,today,end=current
   if (datetime.datetime.now(datetime.timezone.utc)-captured).total_seconds()>1800:
    errors=['Statistiques anciennes : actualisation en cours']
   if self.path.split('?')[0]=='/api/telegram/preview':
    now=datetime.datetime.now(PARIS)
-   groups=telegram_groups(records,str(today),now.strftime('%H:%M')) if not errors else {}
-   self.reply_json(dict(date=str(today),groups=groups,ready=not bool(errors),published=False,errors=errors,source_warnings=coverage.get('source_warnings',[])));return
+   warnings=coverage.get('source_warnings',[])
+   groups=telegram_groups(records,str(today),now.strftime('%H:%M')) if not errors and not warnings else {}
+   self.reply_json(dict(date=str(today),groups=groups,ready=not bool(errors or warnings),published=False,errors=errors,source_warnings=warnings,mode=publication_mode(now),eligible_count=sum(len(items) for items in groups.values()),generated_at_utc=captured.isoformat()));return
   if self.path.split('?')[0]=='/pronostics.txt':
    lines=['FOOTVISION AI — '+str(today)+' — estimations non calibrées']
    for m in records:
