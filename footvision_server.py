@@ -103,6 +103,8 @@ def predict(h,a):
  outcomes=[100*sum(v for i,j,v in scores if f(i,j))/total for f in (lambda i,j:i>j,lambda i,j:i==j,lambda i,j:i<j)]
  rounded=[math.floor(x) for x in outcomes]
  for k in sorted(range(3),key=lambda k:outcomes[k]-rounded[k],reverse=True)[:100-sum(rounded)]:rounded[k]+=1
+ if h==a:
+  side=round((outcomes[0]+outcomes[2])/2);rounded=[side,100-2*side,side]
  return [*rounded,pct(lambda i,j:i+j>1),pct(lambda i,j:i+j>2),pct(lambda i,j:i>0 and j>0),f'{best[0]}-{best[1]}',100-rounded[2],100-rounded[0],100-rounded[1],100-pct(lambda i,j:i+j>2),[(f'{i}-{j}',round(100*v/total,1)) for i,j,v in sorted(scores,key=lambda x:x[2],reverse=True)[:3]]]
 def recent_form(matches, cutoff):
  form={}
