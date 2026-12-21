@@ -105,14 +105,18 @@ def predict(h,a):
  for k in sorted(range(3),key=lambda k:outcomes[k]-rounded[k],reverse=True)[:100-sum(rounded)]:rounded[k]+=1
  if h==a:
   side=round((outcomes[0]+outcomes[2])/2);rounded=[side,100-2*side,side]
- return [*rounded,pct(lambda i,j:i+j>1),pct(lambda i,j:i+j>2),pct(lambda i,j:i>0 and j>0),f'{best[0]}-{best[1]}',100-rounded[2],100-rounded[0],100-rounded[1],100-pct(lambda i,j:i+j>2),[(f'{i}-{j}',round(100*v/total,1)) for i,j,v in sorted(scores,key=lambda x:x[2],reverse=True)[:3]]]
+ return [*rounded,pct(lambda i,j:i+j>1),pct(lambda i,j:i+j>2),pct(lambda i,j:i>0 and j>0),f'{best[0]}-{best[1]}',100-rounded[2],100-rounded[0],100-rounded[1],100-pct(lambda i,j:i+j>2),[(f'{i}-{j}',round(100*v/total,1)) for i,j,v in sorted(scores,key=lambda x:x[2],reverse=True)[:3]],{'home_mean':round(sum(i*v for i,j,v in scores)/total,3),'away_mean':round(sum(j*v for i,j,v in scores)/total,3)}]
 def recent_form(matches, cutoff):
- form={}
+ form={};seen=set()
  for m in sorted(matches,key=lambda x:x.get('utcDate',''),reverse=True):
   if m.get('status')!='FINISHED' or m.get('utcDate','')>=cutoff:continue
   score=m.get('score',{}).get('fullTime') or {}
   h,a=score.get('home'),score.get('away')
-  if type(h) is not int or type(a) is not int:continue
+  if type(h) is not int or type(a) is not int or min(h,a)<0:continue
+  match_key=m.get('id')
+  if match_key is not None:
+   if match_key in seen:continue
+   seen.add(match_key)
   for side,gf,ga in [('homeTeam',h,a),('awayTeam',a,h)]:
    tid=m.get(side,{}).get('id')
    if tid is not None and len(form.setdefault(tid,[]))<10:form[tid].append((gf,ga))
@@ -157,7 +161,7 @@ def history_features(today):
  # Refill one small bounded window per 90 seconds instead of a 90-day request.
  global history_next,history_width,history_status
  t=time.monotonic()
- earliest=today-datetime.timedelta(days=30)
+ earliest=today-datetime.timedelta(days=56)
  with history_lock:
   for key in list(history_windows):
    if key[1]<=earliest:del history_windows[key]
@@ -229,6 +233,21 @@ def fit_goal_model(matches,cutoff):
  if fitted>=naive:return None
  return (attack,defense,bias)
 
+def form_profile(recent):
+ recent=list(recent or [])[:10]
+ return dict(matches=len(recent),wins=sum(gf>ga for gf,ga in recent),draws=sum(gf==ga for gf,ga in recent),losses=sum(gf<ga for gf,ga in recent),goals_for=sum(gf for gf,ga in recent),goals_against=sum(ga for gf,ga in recent))
+def blend_recent(overall,recent):
+ recent=list(recent or [])[:10]
+ if len(recent)<3:return overall
+ weights=[0.86**i for i in range(len(recent))]
+ strength=min(.38,.04*len(recent))
+ return tuple((1-strength)*prior+strength*sum(w*min(6,max(0,g[j])) for w,g in zip(weights,recent))/sum(weights) for j,prior in enumerate(overall))
+def scorer_probability(goals,appearances,team_expected,season_rate):
+ if type(goals) is not int or type(appearances) is not int or appearances<5 or goals<1:return None
+ rate=(goals+5*.25)/(appearances+5)
+ if season_rate>0:rate*=max(.60,min(1.40,team_expected/season_rate))
+ rate=max(0,min(rate,team_expected))
+ return round(100*(1-math.exp(-rate)))
 def rates(rows,home,away,home_rows=None,away_rows=None,form=None,elo=None,home_advantage=(1.1,.9),learned=None):
  valid=[x for x in rows if x['playedGames']>=5]
  if len(valid)<6:return None
@@ -244,18 +263,16 @@ def rates(rows,home,away,home_rows=None,away_rows=None,form=None,elo=None,home_a
    k=v['playedGames']
    overall=tuple((v[key]+8*prior)/(k+8) for key,prior in zip(('goalsFor','goalsAgainst'),overall))
   recent=(form or {}).get(t,[])
-  if len(recent)>=5:
-   weights=[2 if i<5 else 1 for i in range(len(recent))]
-   overall=tuple((12*prior+sum(w*min(6,g[j]) for w,g in zip(weights,recent)))/(12+sum(weights)) for j,prior in enumerate(overall))
-  return overall
- h,a=team(home,home_rows),team(away,away_rows)
- if not h or not a:return None
+  return blend_recent(overall,recent),bool(v)
+ hr,ar=team(home,home_rows),team(away,away_rows)
+ if not hr or not ar:return None
+ h,home_split=hr;a,away_split=ar
  # Modest Elo adjustment; avoid double counting team strength.
  shift=0
  if elo and home in elo and away in elo:
   shift=max(-.15,min(.15,(elo[home]-elo[away])/1000))
- lh=h[0]*a[1]/baseline*(1 if home_rows else home_advantage[0])*math.exp(shift)
- la=a[0]*h[1]/baseline*(1 if away_rows else home_advantage[1])*math.exp(-shift)
+ lh=h[0]*a[1]/baseline*(1 if home_split else home_advantage[0])*math.exp(shift)
+ la=a[0]*h[1]/baseline*(1 if away_split else home_advantage[1])*math.exp(-shift)
  if learned:
   attack,defense,bias=learned
   if all(t in attack and t in defense for t in (home,away)):
@@ -502,6 +519,23 @@ def historical_report():
  with archive_lock: archives=dict(archive_cache);checked=archive_checked
  return archive_report(datetime.datetime.now(PARIS).date(),archives,confirmed_score_index(),checked)
 
+def telegram_groups(records,today,now):
+ pools={'1X2':[],'GOALS':[],'BUTEURS':[]}
+ for m in records:
+  if m['date']!=today or m['status'] not in ('TIMED','SCHEDULED') or m['hour']<=now:continue
+  for category,pick in (m.get('telegram_picks') or {}).items():
+   if category not in pools:continue
+   p,market=pick
+   pools[category].append((p,m['match'],market,m['league'],m['hour']))
+ groups={k:[] for k in pools};used=set()
+ # Prefer an eligible match in each market, then fill a second round without repeats.
+ for _ in range(2):
+  for category in sorted(pools,key=lambda k:sum(x[1] not in used for x in pools[k])):
+   items=[x for x in pools[category] if x[1] not in used]
+   if not items:continue
+   chosen=max(items);groups[category].append(chosen);used.add(chosen[1])
+ return groups
+
 class Handler(BaseHTTPRequestHandler):
  def do_HEAD(self):
   self.send_response(200);self.end_headers()
@@ -558,19 +592,11 @@ class Handler(BaseHTTPRequestHandler):
     msgid=send_text('🌙 <b>FOOTVISION AI | BILAN DU JOUR</b>\n'+now.strftime('%d/%m/%Y')+'\n\n'+tally+'\n\n'+'\n'.join(lines))
     print('Telegram recap published:',today,'message_id',msgid,flush=True)
     self.reply_json({'date':today,'mode':mode,'message_id':msgid,'calibration':{k:calibration_report(v) for k,v in calibration_samples.items()}});return
-   groups={'1X2':[],'GOALS':[],'BUTEURS':[]}
-   for m in data['matches']:
-    if m['date']!=today or m['status'] not in ('TIMED','SCHEDULED') or m['hour']<=datetime.datetime.now(ZoneInfo('Europe/Paris')).strftime('%H:%M'):continue
-    for category,pick in (m.get('telegram_picks') or {}).items():
-     p,market=pick
-     groups[category].append((p,m['match'],market,m['league'],m['hour']))
+   groups=telegram_groups(data['matches'],today,now.strftime('%H:%M'))
    from html import unescape
    if not any(groups.values()):
     self.send_error(422,'No eligible upcoming selections');return
-   top=[]
-   for category,items in groups.items():
-    groups[category]=sorted(items,reverse=True)[:3]
-    top.extend(groups[category])
+   top=[x for items in groups.values() for x in items]
    def fmt(item):
     p,name,market,league,hour=item
     market=OUTCOME_LABELS.get(market,market)
@@ -655,7 +681,7 @@ class Handler(BaseHTTPRequestHandler):
    with snapshot_lock: current=snapshot
    now=datetime.datetime.now(datetime.timezone.utc)
    ready=bool(current and current[5]==now.astimezone(PARIS).date() and (now-current[4]).total_seconds()<=1800)
-   self.reply_json(dict(version='V8',ready=ready,generated_at_utc=current[4].isoformat() if current else None,matches=len(current[2]) if current else 0,revision=os.getenv('RENDER_GIT_COMMIT',''),refresh_interval_seconds=300));return
+   self.reply_json(dict(version='V9',ready=ready,generated_at_utc=current[4].isoformat() if current else None,matches=len(current[2]) if current else 0,revision=os.getenv('RENDER_GIT_COMMIT',''),refresh_interval_seconds=300));return
   if self.path=='/api/performance':
    self.reply_json(dict(validation=list(model_reports.copy().values()),reference='Moyenne des buts de la ligue',prospective='Comparaison ancien moteur / ML non encore disponible'));return
   if self.path=='/health':
@@ -672,6 +698,10 @@ class Handler(BaseHTTPRequestHandler):
   cards,errors,records,coverage,captured,today,end=current
   if (datetime.datetime.now(datetime.timezone.utc)-captured).total_seconds()>1800:
    errors=['Statistiques anciennes : actualisation en cours']
+  if self.path.split('?')[0]=='/api/telegram/preview':
+   now=datetime.datetime.now(PARIS)
+   groups=telegram_groups(records,str(today),now.strftime('%H:%M')) if not errors else {}
+   self.reply_json(dict(date=str(today),groups=groups,ready=not bool(errors),published=False,errors=errors,source_warnings=coverage.get('source_warnings',[])));return
   if self.path.split('?')[0]=='/pronostics.txt':
    lines=['FOOTVISION AI — '+str(today)+' — estimations non calibrées']
    for m in records:
@@ -686,7 +716,7 @@ class Handler(BaseHTTPRequestHandler):
    self.send_response(200);self.send_header('Content-Type','text/plain; charset=utf-8');self.end_headers();self.wfile.write(('\n'.join(lines)).encode());return
   if self.path.split('?')[0]=='/api/predictions':
    self.send_response(503 if errors else 200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(json.dumps(dict(matches=records,errors=errors,ready=not bool(errors),generated_at_utc=captured.isoformat(),revision=os.getenv('RENDER_GIT_COMMIT',''),model_coverage=coverage)).encode());return
-  page='''<!doctype html><html lang="fr"><meta http-equiv="refresh" content="900"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FOOTVISION AI</title><style>body{background:#091526;color:#e9f2ff;font:16px system-ui;margin:0 auto;max-width:900px;padding:20px}h1{color:#56e6a0}article{background:#14263c;border:1px solid #28435c;border-radius:16px;padding:16px;margin:12px 0}h2{font-size:19px}section{display:flex;flex-wrap:wrap;gap:8px}span{background:#203950;padding:10px;border-radius:9px;font-size:12px}b{display:block;color:#56e6a0;font-size:19px}select{background:#203950;color:white;border:1px solid #456;padding:10px;border-radius:8px}h2 img{vertical-align:middle;margin-right:5px;object-fit:contain}small,p{color:#b4c7db}button{background:#56e6a0;color:#092219;border:0;padding:12px;border-radius:10px;font-weight:bold}body{background:radial-gradient(ellipse at 15% 0%,#17634d 0%,transparent 35%),radial-gradient(ellipse at 90% 10%,#164e43 0%,transparent 35%),repeating-linear-gradient(105deg,transparent 0 90px,#ffffff05 91px 92px),#050e12;background-attachment:fixed}article{background:linear-gradient(145deg,#132d29,#09171e);border:1px solid #28644f;box-shadow:0 8px 24px #0005}h2 img{width:48px;height:48px;background:#ffffffed;border-radius:12px;padding:5px}h1{font-size:clamp(28px,6vw,48px);letter-spacing:2px;text-shadow:0 0 25px #36ff9970}span{background:#102e28;border:1px solid #23513f} .hero{position:relative;overflow:hidden;padding:32px 20px;border:1px solid #398a69;border-radius:24px;background:radial-gradient(ellipse at 50% 110%,#298452,transparent 65%),linear-gradient(160deg,#102d28,#061013);margin-bottom:20px}.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(120deg,transparent 0 45px,#b6ffdd08 46px 48px)}.hero small{color:#8df9c1}.hero h1{margin:8px 0}.hero p{letter-spacing:3px;font-size:12px} .matchup{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;text-align:center;gap:8px;margin:20px 0}.club{display:flex;flex-direction:column;align-items:center;gap:10px;overflow-wrap:anywhere}.club img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:14px;padding:8px}.club strong{font-size:15px}.versus{color:#8df9c1;font-weight:900;font-size:18px}article{border-color:#388a65;background:linear-gradient(145deg,#173b30,#081b18)}section span{flex:1 0 18%;text-align:center}section span b{font-size:21px}body{background:#091426 url('https://raw.githubusercontent.com/abheekaree3-dev/footstats-ai/main/background.png') center top/100% auto fixed no-repeat;color:#eee}body:before{content:'';position:fixed;inset:0;z-index:-1;background:#07122277}.hero{background:#071222b0;border:1px solid #b58b45;border-radius:16px;padding:20px}.hero:after{display:none}.hero h1,.hero small,h1,b,.versus{color:#e5bf69;text-shadow:none}.hero p{letter-spacing:1px}article{background:rgba(12,25,45,.94);border:1px solid #30415a;border-left:3px solid #c9a45b;border-radius:14px}.club img{width:48px;height:48px;background:transparent;padding:0;border-radius:0}.club strong{font-size:13px}.matchup{margin:14px 0}section{display:block}section span{display:flex;align-items:center;justify-content:space-between;background:transparent;border:0;border-top:1px solid #ffffff20;border-radius:0;padding:10px 0;font-size:13px}section span b{font-size:25px;color:#e5bf69}button,select{background:#182941;color:#e5bf69;border:1px solid #685b3d;font-size:13px}small,p{color:#c6d3e2}section small{font-size:10px;letter-spacing:1.5px;color:#c9a45b}section span{padding:7px 0;border:0}.matchup{margin:10px 0}.club img{width:42px;height:42px}article{padding:13px}#categories{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#categories button.active{background:#e5bf69;color:#0d192c}article[hidden]{display:none}</style><style>body{padding:12px}.hero{padding:12px;margin-bottom:10px}.hero h1{font-size:26px}#categories{display:flex;overflow-x:auto;gap:6px}#categories button{white-space:nowrap;flex-shrink:0}#dates{display:flex;overflow-x:auto;gap:6px;margin:12px 0}#dates button.active{background:#e5bf69;color:#091426}#search{background:#182941;color:white;border:1px solid #685b3d;border-radius:8px;padding:10px;box-sizing:border-box;width:100%}.league-heading{background:#26364b;color:#e5bf69;padding:10px;margin:12px 0 0;font-size:14px}.league-heading[hidden]{display:none}article{display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,30%);gap:4px 12px;border-radius:0;margin:0;padding:10px;border-left:0;box-shadow:none}article>small{grid-column:1/-1;font-size:10px}.matchup{display:flex;flex-direction:column;align-items:stretch;margin:0;gap:8px;text-align:left}.club{flex-direction:row;gap:8px}.club img{width:26px;height:26px}.versus{display:none}article section{align-self:center;text-align:right}section span{display:block;padding:3px 0;text-align:right}section span b{font-size:22px}section small{letter-spacing:0;font-size:9px}.fav{padding:4px 8px;justify-self:start}article[hidden]{display:none}</style><style>body{padding:8px;background-image:linear-gradient(#071222b8,#071222df),url(https://raw.githubusercontent.com/abheekaree3-dev/footstats-ai/main/background.png)}.compact-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px}.compact-head h1{font-size:21px;margin:0;letter-spacing:1px}.compact-head small{font-size:11px}.compact-head button{padding:5px 12px;font-size:20px}#dates,#categories{margin:6px 0;scrollbar-width:none}#dates button,#categories button{padding:8px;font-size:11px;flex-shrink:0}#search{padding:7px;font-size:12px}#day{display:none}#league,#sort{padding:6px;font-size:11px}#category-note,.risk{font-size:10px;margin:5px 0}.league-heading{margin:5px 0 0;padding:7px}article{padding:7px}.club img{width:22px;height:22px}</style><header class="compact-head"><h1>FOOTVISION AI <small>V8</small></h1><button onclick="location.reload()" aria-label="Actualiser">↻</button></header><div id="account" style="background:#182941;padding:10px;border-radius:10px;margin:8px 0"><details id="account-form"><summary>Connexion / Créer un compte</summary><form id="auth-form"><input id="auth-email" type="email" autocomplete="email" placeholder="Adresse e-mail" required style="width:95%;padding:10px;margin:6px 0"><input id="auth-password" type="password" autocomplete="current-password" placeholder="Mot de passe" minlength="8" style="width:95%;padding:10px;margin:6px 0"><button type="submit">Se connecter</button> <button type="button" id="signup">Créer un compte</button> <button type="button" id="recover">Mot de passe oublié</button></form></details><div id="account-user" hidden><span id="account-email"></span> <button id="logout">Déconnexion</button></div><p id="auth-status" role="status"></p></div><script type="module">
+  page='''<!doctype html><html lang="fr"><meta http-equiv="refresh" content="900"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FOOTVISION AI</title><style>body{background:#091526;color:#e9f2ff;font:16px system-ui;margin:0 auto;max-width:900px;padding:20px}h1{color:#56e6a0}article{background:#14263c;border:1px solid #28435c;border-radius:16px;padding:16px;margin:12px 0}h2{font-size:19px}section{display:flex;flex-wrap:wrap;gap:8px}span{background:#203950;padding:10px;border-radius:9px;font-size:12px}b{display:block;color:#56e6a0;font-size:19px}select{background:#203950;color:white;border:1px solid #456;padding:10px;border-radius:8px}h2 img{vertical-align:middle;margin-right:5px;object-fit:contain}small,p{color:#b4c7db}button{background:#56e6a0;color:#092219;border:0;padding:12px;border-radius:10px;font-weight:bold}body{background:radial-gradient(ellipse at 15% 0%,#17634d 0%,transparent 35%),radial-gradient(ellipse at 90% 10%,#164e43 0%,transparent 35%),repeating-linear-gradient(105deg,transparent 0 90px,#ffffff05 91px 92px),#050e12;background-attachment:fixed}article{background:linear-gradient(145deg,#132d29,#09171e);border:1px solid #28644f;box-shadow:0 8px 24px #0005}h2 img{width:48px;height:48px;background:#ffffffed;border-radius:12px;padding:5px}h1{font-size:clamp(28px,6vw,48px);letter-spacing:2px;text-shadow:0 0 25px #36ff9970}span{background:#102e28;border:1px solid #23513f} .hero{position:relative;overflow:hidden;padding:32px 20px;border:1px solid #398a69;border-radius:24px;background:radial-gradient(ellipse at 50% 110%,#298452,transparent 65%),linear-gradient(160deg,#102d28,#061013);margin-bottom:20px}.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(120deg,transparent 0 45px,#b6ffdd08 46px 48px)}.hero small{color:#8df9c1}.hero h1{margin:8px 0}.hero p{letter-spacing:3px;font-size:12px} .matchup{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;text-align:center;gap:8px;margin:20px 0}.club{display:flex;flex-direction:column;align-items:center;gap:10px;overflow-wrap:anywhere}.club img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:14px;padding:8px}.club strong{font-size:15px}.versus{color:#8df9c1;font-weight:900;font-size:18px}article{border-color:#388a65;background:linear-gradient(145deg,#173b30,#081b18)}section span{flex:1 0 18%;text-align:center}section span b{font-size:21px}body{background:#091426 url('https://raw.githubusercontent.com/abheekaree3-dev/footstats-ai/main/background.png') center top/100% auto fixed no-repeat;color:#eee}body:before{content:'';position:fixed;inset:0;z-index:-1;background:#07122277}.hero{background:#071222b0;border:1px solid #b58b45;border-radius:16px;padding:20px}.hero:after{display:none}.hero h1,.hero small,h1,b,.versus{color:#e5bf69;text-shadow:none}.hero p{letter-spacing:1px}article{background:rgba(12,25,45,.94);border:1px solid #30415a;border-left:3px solid #c9a45b;border-radius:14px}.club img{width:48px;height:48px;background:transparent;padding:0;border-radius:0}.club strong{font-size:13px}.matchup{margin:14px 0}section{display:block}section span{display:flex;align-items:center;justify-content:space-between;background:transparent;border:0;border-top:1px solid #ffffff20;border-radius:0;padding:10px 0;font-size:13px}section span b{font-size:25px;color:#e5bf69}button,select{background:#182941;color:#e5bf69;border:1px solid #685b3d;font-size:13px}small,p{color:#c6d3e2}section small{font-size:10px;letter-spacing:1.5px;color:#c9a45b}section span{padding:7px 0;border:0}.matchup{margin:10px 0}.club img{width:42px;height:42px}article{padding:13px}#categories{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#categories button.active{background:#e5bf69;color:#0d192c}article[hidden]{display:none}</style><style>body{padding:12px}.hero{padding:12px;margin-bottom:10px}.hero h1{font-size:26px}#categories{display:flex;overflow-x:auto;gap:6px}#categories button{white-space:nowrap;flex-shrink:0}#dates{display:flex;overflow-x:auto;gap:6px;margin:12px 0}#dates button.active{background:#e5bf69;color:#091426}#search{background:#182941;color:white;border:1px solid #685b3d;border-radius:8px;padding:10px;box-sizing:border-box;width:100%}.league-heading{background:#26364b;color:#e5bf69;padding:10px;margin:12px 0 0;font-size:14px}.league-heading[hidden]{display:none}article{display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,30%);gap:4px 12px;border-radius:0;margin:0;padding:10px;border-left:0;box-shadow:none}article>small{grid-column:1/-1;font-size:10px}.matchup{display:flex;flex-direction:column;align-items:stretch;margin:0;gap:8px;text-align:left}.club{flex-direction:row;gap:8px}.club img{width:26px;height:26px}.versus{display:none}article section{align-self:center;text-align:right}section span{display:block;padding:3px 0;text-align:right}section span b{font-size:22px}section small{letter-spacing:0;font-size:9px}.fav{padding:4px 8px;justify-self:start}article[hidden]{display:none}</style><style>body{padding:8px;background-image:linear-gradient(#071222b8,#071222df),url(https://raw.githubusercontent.com/abheekaree3-dev/footstats-ai/main/background.png)}.compact-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px}.compact-head h1{font-size:21px;margin:0;letter-spacing:1px}.compact-head small{font-size:11px}.compact-head button{padding:5px 12px;font-size:20px}#dates,#categories{margin:6px 0;scrollbar-width:none}#dates button,#categories button{padding:8px;font-size:11px;flex-shrink:0}#search{padding:7px;font-size:12px}#day{display:none}#league,#sort{padding:6px;font-size:11px}#category-note,.risk{font-size:10px;margin:5px 0}.league-heading{margin:5px 0 0;padding:7px}article{padding:7px}.club img{width:22px;height:22px}</style><header class="compact-head"><h1>FOOTVISION AI <small>V9</small></h1><button onclick="location.reload()" aria-label="Actualiser">↻</button></header><div id="account" style="background:#182941;padding:10px;border-radius:10px;margin:8px 0"><details id="account-form"><summary>Connexion / Créer un compte</summary><form id="auth-form"><input id="auth-email" type="email" autocomplete="email" placeholder="Adresse e-mail" required style="width:95%;padding:10px;margin:6px 0"><input id="auth-password" type="password" autocomplete="current-password" placeholder="Mot de passe" minlength="8" style="width:95%;padding:10px;margin:6px 0"><button type="submit">Se connecter</button> <button type="button" id="signup">Créer un compte</button> <button type="button" id="recover">Mot de passe oublié</button></form></details><div id="account-user" hidden><span id="account-email"></span> <button id="logout">Déconnexion</button></div><p id="auth-status" role="status"></p></div><script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const client=createClient('https://dqgcjudxysufxncayjtq.supabase.co','sb_publishable_bF0kuSwJs1OSepn5762a-Q_vepP82zg');
 const el=id=>document.getElementById(id), email=()=>el('auth-email').value.trim(), password=()=>el('auth-password').value;
@@ -699,7 +729,7 @@ el('auth-form').onsubmit=e=>{e.preventDefault();if(password().length<8){msg('8 c
 el('signup').onclick=()=>{if(!el('auth-email').reportValidity()||password().length<8){msg('E-mail valide et 8 caractères minimum.');return;}run(()=>client.auth.signUp({email:email(),password:password()}),'Inscription demandée. Vérifie tes e-mails.');};
 el('recover').onclick=()=>{if(el('auth-email').reportValidity())run(()=>client.auth.resetPasswordForEmail(email()),'Si le compte existe, un e-mail de récupération sera envoyé.');};
 el('logout').onclick=()=>run(()=>client.auth.signOut(),'Déconnexion réussie.');
-</script><details style="padding:8px;background:#182941;border-radius:8px"><summary>Performance IA</summary><div id="ml-report">Chargement…</div><hr><h3>Historique des sélections Telegram</h3><div id="archive-report">Chargement…</div><details><summary>Voir les sélections et résultats</summary><div id="archive-entries"></div></details></details><script>fetch('/api/history').then(r=>r.json()).then(d=>{const el=document.getElementById('archive-report'),entries=document.getElementById('archive-entries');el.textContent='';if(!d.ready){el.textContent='Archives en cours de chargement.';return}for(const w of Object.values(d.windows)){const p=document.createElement('p');p.textContent=w.window+' jours : '+(w.success_rate===null?'Aucun résultat évalué':w.success_rate+' % · '+w.wins+'/'+w.settled+' réussis')+' · '+w.archive_days+' jours archivés · '+w.pending+' en attente · '+w.unverified_market+' non évaluables';el.appendChild(p)}const note=document.createElement('small');note.textContent=d.notes;el.appendChild(note);for(const x of d.entries){const p=document.createElement('p');p.textContent=x.date+' · '+x.name+' · '+x.market+' · '+(x.probability===null?'':x.probability+' % · ')+(x.final_score?x.final_score.join('-')+' · ':'')+({won:'Gagné',lost:'Perdu',pending:'Résultat non confirmé',unverified_market:'Non évaluable'}[x.status]);entries.appendChild(p)}}).catch(()=>document.getElementById('archive-report').textContent='Archives indisponibles');</script><script>fetch('/api/performance').then(r=>r.json()).then(d=>{const el=document.getElementById('ml-report');const v=d.validation;el.textContent=v.length?v.map(x=>x.total+' matchs · '+x.tested+' testés · '+(x.tested?(x.accepted?'ML retenu':'ML non retenu')+' · perte ML '+x.ml_loss+' / référence '+x.reference_loss:'Données insuffisantes')).join(' | '):'Pas encore de données de validation';el.appendChild(document.createElement('hr'));el.append(d.prospective)}).catch(()=>document.getElementById('ml-report').textContent='Données indisponibles');</script><div id="dates"></div><input id="search" placeholder="Rechercher une équipe ou un championnat"><nav id="categories"><button data-tab="fixtures">MATCHS</button><button data-tab="top">TOP PRONOS</button><button data-tab="1x2">1X2</button><button data-tab="goals">OVER / UNDER</button><button data-tab="btts">BTTS</button><button data-tab="score">SCORE EXACT</button><button data-tab="scorer">BUTEURS PROBABLES</button></nav><div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"><select id="day"><option value="">Toutes les dates</option></select><select id="league"><option value="">Tous les championnats</option></select><button id="sort">Trier par probabilité</button></div><p><label><input id="fr-eligible" type="checkbox"> Compétitions vérifiées ANJ (France)</label></p><p id="fr-note" hidden>Filtre limité aux compétitions et tours vérifiés. Disponibilité du pari chez un opérateur non vérifiée. <a href="https://ressources.anj.fr/sport/competitions_sportives_support_paris_autorises.pdf#page=16" target="_blank" rel="noopener noreferrer">Liste ANJ</a>.</p><p id="category-note"></p><p><small>Football data provided by the Football-Data.org API</small></p><p class="risk">Probabilités estimées · modèle non calibré.</p>'''+''.join('<p>'+escape(e)+'</p>' for e in errors+coverage.get('source_warnings',[]))+(''.join(cards) or '<p>Aucun match disponible.</p>')+'''<script>const cards=[...document.querySelectorAll('article')],day=document.querySelector('#day'),league=document.querySelector('#league'),tabs=[...document.querySelectorAll('[data-tab]')],note=document.querySelector('#category-note');let category='fixtures';for(const [el,key] of [[day,'date'],[league,'league']])for(const v of [...new Set(cards.map(a=>a.dataset[key]))].sort())el.add(new Option(v,v));day.value=cards.length?cards[0].dataset.date:"";const search=document.querySelector('#search'),dates=document.querySelector('#dates'),fr=document.querySelector('#fr-eligible'),frNote=document.querySelector('#fr-note');const now=new Date();for(let i=0;i<7;i++){const d=new Date(now);d.setDate(d.getDate()+i);const v=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);if(![...day.options].some(o=>o.value===v))day.add(new Option(v,v));if(i===0)day.value=v}const opts=[...day.options].sort((a,b)=>a.value.localeCompare(b.value));for(const opt of opts){const b=document.createElement('button');b.textContent=opt.value?opt.value.slice(8)+'/'+opt.value.slice(5,7):'Toutes';b.dataset.day=opt.value;b.onclick=()=>{day.value=opt.value;filter()};dates.append(b)}function filter(){let count=0;frNote.hidden=!fr.checked;cards.forEach(a=>{a.hidden=(fr.checked&&a.dataset.fr!=='1')||(category==='top'?(!['1x2','goals','btts'].includes(a.dataset.category)||Number(a.dataset.max)<80):a.dataset.category!==category||(category==='goals'&&a.textContent.includes('BTTS')))||!a.textContent.toLowerCase().includes(search.value.toLowerCase())||(day.value&&a.dataset.date!==day.value)||(league.value&&a.dataset.league!==league.value);if(!a.hidden)count++});document.querySelectorAll('.league-heading').forEach(h=>h.remove());let last='';for(const a of document.querySelectorAll('article:not([hidden])')){if(a.dataset.league!==last){const h=document.createElement('h2');h.className='league-heading';h.textContent=a.dataset.league;a.before(h);last=a.dataset.league}}dates.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.day===day.value));tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===category));note.textContent=category==='fixtures'?(count?count+' match(s) programmés':'Aucun match fourni par les sources pour cette date.'):category==='scorer'?(count?count+' sélection(s) · estimations conditionnelles à la participation':'Aucun buteur disponible : statistiques individuelles absentes.'):category==='btts'?count+' match(s) · BTTS Oui, sans seuil':category==='score'?'Trois scores les plus probables · estimations non calibrées.':category==='1x2'?(count?count+' match(s) · issue la plus probable, sans seuil':'Aucune estimation disponible.'):category==='goals'?(count?count+' match(s) · sans seuil':'Aucune estimation de buts disponible.'):count?count+' sélection(s) · seuil 80 %':cards.some(a=>(!day.value||a.dataset.date===day.value)&&(!league.value||a.dataset.league===league.value))?'Matchs disponibles dans les autres rubriques, aucun top pronostic à 80 %.':'Aucun match analysé pour cette date et ces filtres.';if(fr.checked&&!count)note.textContent='Aucun résultat dans le périmètre ANJ vérifié pour ces filtres.'}tabs.forEach(t=>t.onclick=()=>{category=t.dataset.tab;filter()});day.onchange=league.onchange=search.oninput=fr.onchange=filter;cards.sort((a,b)=>a.dataset.league.localeCompare(b.dataset.league)).forEach(a=>document.body.appendChild(a));filter();document.querySelector('#sort').onclick=()=>{cards.sort((a,b)=>a.dataset.league.localeCompare(b.dataset.league)||Number(b.dataset.max)-Number(a.dataset.max)).forEach(a=>document.body.appendChild(a));filter()};</script></html>'''
+</script><details style="padding:8px;background:#182941;border-radius:8px"><summary>Performance IA</summary><div id="ml-report">Chargement…</div><hr><h3>Historique des sélections Telegram</h3><div id="archive-report">Chargement…</div><details><summary>Voir les sélections et résultats</summary><div id="archive-entries"></div></details></details><script>fetch('/api/history').then(r=>r.json()).then(d=>{const el=document.getElementById('archive-report'),entries=document.getElementById('archive-entries');el.textContent='';if(!d.ready){el.textContent='Archives en cours de chargement.';return}for(const w of Object.values(d.windows)){const p=document.createElement('p');p.textContent=w.window+' jours : '+(w.success_rate===null?'Aucun résultat évalué':w.success_rate+' % · '+w.wins+'/'+w.settled+' réussis')+' · '+w.archive_days+' jours archivés · '+w.pending+' en attente · '+w.unverified_market+' non évaluables';el.appendChild(p)}const note=document.createElement('small');note.textContent=d.notes;el.appendChild(note);for(const x of d.entries){const p=document.createElement('p');p.textContent=x.date+' · '+x.name+' · '+x.market+' · '+(x.probability===null?'':x.probability+' % · ')+(x.final_score?x.final_score.join('-')+' · ':'')+({won:'Gagné',lost:'Perdu',pending:'Résultat non confirmé',unverified_market:'Non évaluable'}[x.status]);entries.appendChild(p)}}).catch(()=>document.getElementById('archive-report').textContent='Archives indisponibles');</script><script>fetch('/api/performance').then(r=>r.json()).then(d=>{const el=document.getElementById('ml-report');const v=d.validation;el.textContent=v.length?v.map(x=>x.total+' matchs · '+x.tested+' testés · '+(x.tested?(x.accepted?'ML retenu':'ML non retenu')+' · perte ML '+x.ml_loss+' / référence '+x.reference_loss:'Données insuffisantes')).join(' | '):'Pas encore de données de validation';el.appendChild(document.createElement('hr'));el.append(d.prospective)}).catch(()=>document.getElementById('ml-report').textContent='Données indisponibles');</script><div id="dates"></div><input id="search" placeholder="Rechercher une équipe ou un championnat"><nav id="categories"><button data-tab="fixtures">MATCHS</button><button data-tab="top">TOP PRONOS</button><button data-tab="1x2">1X2</button><button data-tab="goals">OVER / UNDER</button><button data-tab="btts">BTTS</button><button data-tab="score">SCORE EXACT</button><button data-tab="scorer">BUTEURS PROBABLES</button></nav><div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"><select id="day"><option value="">Toutes les dates</option></select><select id="league"><option value="">Tous les championnats</option></select><button id="sort">Trier par probabilité</button></div><p><label><input id="fr-eligible" type="checkbox"> Compétitions vérifiées ANJ (France)</label></p><p id="fr-note" hidden>Filtre limité aux compétitions et tours vérifiés. Disponibilité du pari chez un opérateur non vérifiée. <a href="https://ressources.anj.fr/sport/competitions_sportives_support_paris_autorises.pdf#page=16" target="_blank" rel="noopener noreferrer">Liste ANJ</a>.</p><p id="category-note"></p><p><small>Football data provided by the Football-Data.org API</small></p><p class="risk">Probabilités estimées · modèle non calibré.</p>'''+''.join('<p>'+escape(e)+'</p>' for e in errors+coverage.get('source_warnings',[]))+(''.join(cards) or '<p>Aucun match disponible.</p>')+'''<script>const cards=[...document.querySelectorAll('article')],day=document.querySelector('#day'),league=document.querySelector('#league'),tabs=[...document.querySelectorAll('[data-tab]')],note=document.querySelector('#category-note');let category='fixtures';for(const [el,key] of [[day,'date'],[league,'league']])for(const v of [...new Set(cards.map(a=>a.dataset[key]))].sort())el.add(new Option(v,v));day.value=cards.length?cards[0].dataset.date:"";const search=document.querySelector('#search'),dates=document.querySelector('#dates'),fr=document.querySelector('#fr-eligible'),frNote=document.querySelector('#fr-note');const now=new Date();for(let i=0;i<7;i++){const d=new Date(now);d.setDate(d.getDate()+i);const v=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);if(![...day.options].some(o=>o.value===v))day.add(new Option(v,v));if(i===0)day.value=v}const opts=[...day.options].sort((a,b)=>a.value.localeCompare(b.value));for(const opt of opts){const b=document.createElement('button');b.textContent=opt.value?opt.value.slice(8)+'/'+opt.value.slice(5,7):'Toutes';b.dataset.day=opt.value;b.onclick=()=>{day.value=opt.value;filter()};dates.append(b)}function filter(){let count=0;frNote.hidden=!fr.checked;cards.forEach(a=>{a.hidden=(fr.checked&&a.dataset.fr!=='1')||(category==='top'?(!['1x2','goals','btts'].includes(a.dataset.category)||Number(a.dataset.max)<80):a.dataset.category!==category||(category==='goals'&&a.textContent.includes('BTTS')))||!a.textContent.toLowerCase().includes(search.value.toLowerCase())||(day.value&&a.dataset.date!==day.value)||(league.value&&a.dataset.league!==league.value);if(!a.hidden)count++});if(category==='top'){const best=new Map();for(const a of cards.filter(a=>!a.hidden)){const k=a.dataset.date+'|'+a.dataset.league+'|'+a.querySelector('.matchup').textContent;const old=best.get(k);if(!old||Number(a.dataset.max)>Number(old.dataset.max)){if(old)old.hidden=true;best.set(k,a)}else a.hidden=true}count=best.size}document.querySelectorAll('.league-heading').forEach(h=>h.remove());let last='';for(const a of document.querySelectorAll('article:not([hidden])')){if(a.dataset.league!==last){const h=document.createElement('h2');h.className='league-heading';h.textContent=a.dataset.league;a.before(h);last=a.dataset.league}}dates.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.day===day.value));tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===category));note.textContent=category==='fixtures'?(count?count+' match(s) programmés':'Aucun match fourni par les sources pour cette date.'):category==='scorer'?(count?count+' sélection(s) · estimations conditionnelles à la participation':'Aucun buteur disponible : statistiques individuelles absentes.'):category==='btts'?count+' match(s) · BTTS Oui, sans seuil':category==='score'?'Trois scores les plus probables · estimations non calibrées.':category==='1x2'?(count?count+' match(s) · issue la plus probable, sans seuil':'Aucune estimation disponible.'):category==='goals'?(count?count+' match(s) · sans seuil':'Aucune estimation de buts disponible.'):count?count+' sélection(s) · seuil 80 %':cards.some(a=>(!day.value||a.dataset.date===day.value)&&(!league.value||a.dataset.league===league.value))?'Matchs disponibles dans les autres rubriques, aucun top pronostic à 80 %.':'Aucun match analysé pour cette date et ces filtres.';if(fr.checked&&!count)note.textContent='Aucun résultat dans le périmètre ANJ vérifié pour ces filtres.'}tabs.forEach(t=>t.onclick=()=>{category=t.dataset.tab;filter()});day.onchange=league.onchange=search.oninput=fr.onchange=filter;cards.sort((a,b)=>a.dataset.league.localeCompare(b.dataset.league)).forEach(a=>document.body.appendChild(a));filter();document.querySelector('#sort').onclick=()=>{cards.sort((a,b)=>a.dataset.league.localeCompare(b.dataset.league)||Number(b.dataset.max)-Number(a.dataset.max)).forEach(a=>document.body.appendChild(a));filter()};</script></html>'''
   self.send_response(200 if not errors else 503);self.send_header('Content-Type','text/html; charset=utf-8');self.end_headers();self.wfile.write(page.encode())
 snapshot_lock=threading.Lock()
 snapshot=None
@@ -727,9 +757,9 @@ def refresh_snapshot():
       matches=[m for m in matches if m['competition']['code'] not in codes]+extra
      tables={};scorers={}
      domestic_history,coverage=history_features(today)
-     coverage.update(domestic_predictions=0,with_recent_form=0,with_elo=0,standings_unavailable=[],scorers_unavailable=[],source_warnings=source_warnings)
+     coverage.update(domestic_predictions=0,with_recent_form=0,with_elo=0,with_form_both=0,standings_unavailable=[],scorers_unavailable=[],source_warnings=source_warnings,history_target_days=56,lineups_verified=False)
      for m in sorted(matches,key=lambda x:x['utcDate']):
-      c=m['competition'];h=m['homeTeam'];a=m['awayTeam'];cid=c['code'];pred=m.get('europe_pred')
+      c=m['competition'];h=m['homeTeam'];a=m['awayTeam'];cid=c['code'];pred=m.get('europe_pred');form={}
       if m['status'] in ('TIMED','SCHEDULED') and cid in DOMESTIC_CODES:
        if cid not in tables:
         try:tables[cid]={s['type']:s['table'] for s in api(f'competitions/{cid}/standings')['standings']}
@@ -739,7 +769,8 @@ def refresh_snapshot():
        pred=rates(table.get('TOTAL',[]),h['id'],a['id'],table.get('HOME'),table.get('AWAY'),form,elo,learned=learned)
        if pred and datetime.datetime.fromisoformat(m['utcDate'].replace('Z','+00:00'))>captured:
         coverage['domestic_predictions']+=1
-        coverage['with_recent_form']+=int(any(len(form.get(t,[]))>=5 for t in (h['id'],a['id'])))
+        coverage['with_recent_form']+=int(any(len(form.get(t,[]))>=3 for t in (h['id'],a['id'])))
+        coverage['with_form_both']+=int(all(len(form.get(t,[]))>=3 for t in (h['id'],a['id'])))
         coverage['with_elo']+=int(all(t in elo for t in (h['id'],a['id'])) and elo[h['id']]!=elo[a['id']])
       score=m.get('score',{}).get('fullTime') or {'home':None,'away':None};result='' if score['home'] is None else f" • {score['home']} - {score['away']}"
       title=escape(str(h['name'])+' — '+str(a['name']))
@@ -762,6 +793,9 @@ def refresh_snapshot():
       fr_allowed='1' if fr_rule['status']=='eligible_competition' else '0'
       if m['status'] in ('TIMED','SCHEDULED') and local>datetime.datetime.now(PARIS):
        status_note='Analyse disponible dans les rubriques' if pred else 'Statistiques insuffisantes : aucun pronostic calculé'
+       if pred and form:
+        hf,af=form_profile(form.get(h['id'])),form_profile(form.get(a['id']))
+        if hf['matches'] or af['matches']:status_note+=f' · Forme récente : {hf["matches"]} / {af["matches"]} matchs disponibles'
        cards.append(f'<article data-category="fixtures" data-fr="{fr_allowed}" data-date="{local.date()}" data-league="{league_name}" data-max="0"><small>{detail}</small><div class="matchup">{matchup}</div><small>{status_note}</small></article>')
       if pred and m['status'] in ('TIMED','SCHEDULED') and local>datetime.datetime.now(ZoneInfo('Europe/Paris')):
        groups={'1x2':['1','N','2'],'goals':['+1,5 buts','+2,5 buts','-2,5 buts']}
@@ -774,6 +808,8 @@ def refresh_snapshot():
        values['-2,5 buts']=100-values['+2,5 buts']
        values['BTTS']=min(values['BTTS'],values['+1,5 buts'])
        records[-1]['market_probabilities']={k:v for k,v in values.items() if isinstance(v,int)}
+       hf,af=form_profile(form.get(h['id'])),form_profile(form.get(a['id']))
+       records[-1]['analysis']={'model_goals':pred[12],'home_form':hf if hf['matches'] else None,'away_form':af if af['matches'] else None,'lineups_verified':False,'injuries_verified':False}
        eligible=sorted(((k,v) for k,v in values.items() if isinstance(v,int) and v>=80),key=lambda x:x[1],reverse=True)[:1]
        records[-1]['probabilities']=dict(eligible) or None
        for category,keys in groups.items():
@@ -798,21 +834,17 @@ def refresh_snapshot():
          if not isinstance(n,int) or n<5 or not isinstance(g,int) or g<1:continue
          # Shrink small samples and adjust for opponent defensive record.
          team_id=player.get('team',{}).get('id')
-         opponent=a if team_id==h['id'] else h
          rows=tables.get(cid,{}).get('TOTAL',[])
-         valid=[x for x in rows if x.get('playedGames',0)>=5]
-         base=sum(x['goalsAgainst'] for x in valid)/sum(x['playedGames'] for x in valid) if valid else 0
-         opp=next((x for x in valid if x['team']['id']==opponent['id']),None)
-         factor=1.0
-         if opp and base>0:
-          factor=max(.7,min(1.3,(opp['goalsAgainst']+8*base)/(opp['playedGames']+8)/base))
-         rate=(g+5*.25)/(n+5)*factor
-         probability=round(100*(1-math.exp(-rate)))
-         candidates.append((probability,player.get('player',{}).get('name',''),g,n))
+         row=next((x for x in rows if x['team']['id']==team_id and x['playedGames']>=5),None)
+         season_rate=row['goalsFor']/row['playedGames'] if row else 0
+         team_expected=pred[12]['home_mean' if team_id==h['id'] else 'away_mean']
+         probability=scorer_probability(g,n,team_expected,season_rate)
+         name=player.get('player',{}).get('name','')
+         if probability is not None and name:candidates.append((probability,name,g,n))
         if candidates:
          p,name,g,n=max(candidates)
          records[-1]['display_markets']['scorer']={'selection':name,'probability':p,'conditional_on_playing':True}
-         records[-1]['telegram_picks']['BUTEURS']=(p,name+' marque (si participation)')
+         if p>=35:records[-1]['telegram_picks']['BUTEURS']=(p,name+' marque (si participation)')
          cards.append(f'<article data-category="scorer" data-fr="{fr_allowed}" data-date="{local.date()}" data-league="{league_name}" data-max="{p}"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>ESTIMATION SI LE JOUEUR PARTICIPE</small><span>{escape(name)}<b>{p}%</b></span><small>{g} buts en {n} matchs · titularisation non confirmée</small></section></article>')
   
   
