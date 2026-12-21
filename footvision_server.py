@@ -78,7 +78,7 @@ def api(path):
    return fallback(urllib.error.HTTPError('',429,'Quota cooldown',None,None))
   req=urllib.request.Request('https://api.football-data.org/v4/'+path,headers={'X-Auth-Token':os.environ['FOOTBALL_DATA_TOKEN'].strip()})
   try:
-   with urllib.request.urlopen(req,timeout=12) as r:d=json.load(r)
+   with urllib.request.urlopen(req,timeout=5 if '/scorers?' in path else 12) as r:d=json.load(r)
   except urllib.error.HTTPError as e:
    if e.code!=429:raise
    retry=(e.headers or {}).get('Retry-After','60')
@@ -100,7 +100,10 @@ def predict(h,a):
  total=sum(v for i,j,v in scores)
  pct=lambda f:round(100*sum(v for i,j,v in scores if f(i,j))/total)
  best=max(scores,key=lambda x:x[2])
- return [pct(lambda i,j:i>j),pct(lambda i,j:i==j),pct(lambda i,j:i<j),pct(lambda i,j:i+j>1),pct(lambda i,j:i+j>2),pct(lambda i,j:i>0 and j>0),f'{best[0]}-{best[1]}',pct(lambda i,j:i>=j),pct(lambda i,j:i<=j),pct(lambda i,j:i!=j),pct(lambda i,j:i+j<=2),[(f'{i}-{j}',round(100*v/total,1)) for i,j,v in sorted(scores,key=lambda x:x[2],reverse=True)[:3]]]
+ outcomes=[100*sum(v for i,j,v in scores if f(i,j))/total for f in (lambda i,j:i>j,lambda i,j:i==j,lambda i,j:i<j)]
+ rounded=[math.floor(x) for x in outcomes]
+ for k in sorted(range(3),key=lambda k:outcomes[k]-rounded[k],reverse=True)[:100-sum(rounded)]:rounded[k]+=1
+ return [*rounded,pct(lambda i,j:i+j>1),pct(lambda i,j:i+j>2),pct(lambda i,j:i>0 and j>0),f'{best[0]}-{best[1]}',100-rounded[2],100-rounded[0],100-rounded[1],100-pct(lambda i,j:i+j>2),[(f'{i}-{j}',round(100*v/total,1)) for i,j,v in sorted(scores,key=lambda x:x[2],reverse=True)[:3]]]
 def recent_form(matches, cutoff):
  form={}
  for m in sorted(matches,key=lambda x:x.get('utcDate',''),reverse=True):
@@ -275,6 +278,9 @@ def espn_json(path, ttl):
    return value
   except (OSError,ValueError) as e:
    print('European source unavailable:',path,type(e).__name__,getattr(e,'code',''),flush=True)
+   if getattr(e,'code',None)==400 and '/scoreboard?' in path:
+    slug=path.split('/soccer/',1)[-1].split('/',1)[0]
+    if slug=='ned.knvb_beker':cache['espn-unsupported:'+slug]=time.monotonic()+3600
    previous=entry[1] if entry and time.time()-entry[0]<ttl*2 else {}
    cache[key]=(time.time(),previous,120)
    return previous
@@ -344,7 +350,7 @@ def european_matches(today,end):
  result=[]
  days=[today+datetime.timedelta(days=n) for n in range((end-today).days+1)]
  season=today.year if today.month>=7 else today.year-1
- scoreboard=[(slug,day) for slug,_,_ in EUROPE for day in days]
+ scoreboard=[(slug,day) for slug,_,_ in EUROPE if cache.get('espn-unsupported:'+slug,0)<time.monotonic() for day in days]
  def day_events(spec):
   slug,day=spec
   path=f'/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={day:%Y%m%d}'
@@ -352,7 +358,7 @@ def european_matches(today,end):
  with ThreadPoolExecutor(max_workers=6) as pool:
   schedules=dict(pool.map(day_events,scoreboard))
  for slug,code,name in EUROPE:
-  events={e['id']:e for day in days for e in schedules[slug,day] if isinstance(e,dict) and 'id' in e}
+  events={e['id']:e for day in days for e in schedules.get((slug,day),[]) if isinstance(e,dict) and 'id' in e}
   if not events:continue
   rows=[]
   table=espn_json(f'/apis/v2/sports/soccer/{slug}/standings?season={season}',1800)
@@ -422,6 +428,7 @@ class Handler(BaseHTTPRequestHandler):
    if key in published_days:
     self.send_error(409,'Publication already attempted');return
    if data.get('errors'):raise ValueError('source unavailable')
+   if data.get('model_coverage',{}).get('source_warnings'):raise ValueError('fixture sources incomplete')
    def send_text(message):
     payload=json.dumps({'chat_id':os.environ['TELEGRAM_CHAT_ID'].strip(),'text':message,'parse_mode':'HTML','disable_web_page_preview':True}).encode()
     request=urllib.request.Request('https://api.telegram.org/bot'+secret+'/sendMessage',data=payload,headers={'Content-Type':'application/json'})
@@ -449,7 +456,7 @@ class Handler(BaseHTTPRequestHandler):
      label='✅ Réussi' if won is True else '❌ Raté' if won is False else '⏳ En attente'
      ft=f' · {home}–{away}' if final else ''
      lines.append(f"{label} | {escape(str(p['name'])[:180])}{ft} · {escape(str(OUTCOME_LABELS.get(p['market'],p['market']))[:80])}")
-    tally=f"{wins}/{settled} réussis · {len(lines)-settled} en attente" if settled else f"Aucun résultat confirmé · {len(lines)} en attente"
+    tally=f"{wins}/{settled} réussis · {len(lines)-settled} non évalués" if settled else f"Aucun résultat confirmé · {len(lines)} non évalués"
     published_days.add(key)
     msgid=send_text('🌙 <b>FOOTVISION AI | BILAN DU JOUR</b>\n'+now.strftime('%d/%m/%Y')+'\n\n'+tally+'\n\n'+'\n'.join(lines))
     print('Telegram recap published:',today,'message_id',msgid,flush=True)
@@ -461,8 +468,8 @@ class Handler(BaseHTTPRequestHandler):
      p,market=pick
      groups[category].append((p,m['match'],market,m['league'],m['hour']))
    from html import unescape
-   if mode=='manual' and not all(groups.values()):
-    self.send_error(422,'All three categories must contain an upcoming match');return
+   if not any(groups.values()):
+    self.send_error(422,'No eligible upcoming selections');return
    top=[]
    for category,items in groups.items():
     groups[category]=sorted(items,reverse=True)[:3]
@@ -545,6 +552,11 @@ class Handler(BaseHTTPRequestHandler):
    print('Telegram publish failed:',type(e).__name__,flush=True);self.send_error(502)
   finally:publish_lock.release()
  def do_GET(self):
+  if self.path.split('?')[0]=='/api/status':
+   with snapshot_lock: current=snapshot
+   now=datetime.datetime.now(datetime.timezone.utc)
+   ready=bool(current and current[5]==now.astimezone(PARIS).date() and (now-current[4]).total_seconds()<=1800)
+   self.reply_json(dict(version='V8',ready=ready,generated_at_utc=current[4].isoformat() if current else None,matches=len(current[2]) if current else 0,revision=os.getenv('RENDER_GIT_COMMIT',''),refresh_interval_seconds=300));return
   if self.path=='/api/performance':
    self.reply_json(dict(validation=list(model_reports.copy().values()),reference='Moyenne des buts de la ligue',prospective='Comparaison ancien moteur / ML non encore disponible'));return
   if self.path=='/health':
@@ -553,8 +565,11 @@ class Handler(BaseHTTPRequestHandler):
    self.send_response(204);self.end_headers();return
   with snapshot_lock: current=snapshot
   if current is None or current[5]!=datetime.datetime.now(ZoneInfo('Europe/Paris')).date():
-   self.send_response(503);self.send_header('Retry-After','60');self.send_header('Content-Type','application/json' if self.path.split('?')[0]=='/api/predictions' else 'text/plain; charset=utf-8');self.end_headers()
-   self.wfile.write(json.dumps(dict(matches=[],errors=['Actualisation en cours'])).encode() if self.path.split('?')[0]=='/api/predictions' else 'Actualisation des statistiques en cours. Réessayez dans une minute.'.encode());return
+   path=self.path.split('?')[0]
+   self.send_response(503);self.send_header('Retry-After','30');self.send_header('Cache-Control','no-store');self.send_header('Content-Type','application/json' if path=='/api/predictions' else 'text/plain; charset=utf-8' if path=='/pronostics.txt' else 'text/html; charset=utf-8');self.end_headers()
+   message='Actualisation des statistiques en cours. Réessayez dans quelques secondes.'
+   body=json.dumps(dict(matches=[],errors=['Actualisation en cours'],ready=False)) if path=='/api/predictions' else message if path=='/pronostics.txt' else '<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="15"><title>FOOTVISION AI</title><body style="background:#091526;color:#e9f2ff;font:16px system-ui;padding:24px"><h1>FOOTVISION AI</h1><p>'+message+'</p><p>Chargement automatique…</p></body></html>'
+   self.wfile.write(body.encode());return
   cards,errors,records,coverage,captured,today,end=current
   if (datetime.datetime.now(datetime.timezone.utc)-captured).total_seconds()>1800:
    errors=['Statistiques anciennes : actualisation en cours']
@@ -562,14 +577,16 @@ class Handler(BaseHTTPRequestHandler):
    lines=['FOOTVISION AI — '+str(today)+' — estimations non calibrées']
    for m in records:
     if m['date']!=str(today) or m['status'] not in ('TIMED','SCHEDULED') or m['hour']<=datetime.datetime.now(PARIS).strftime('%H:%M'):continue
-    for category,pick in (m.get('telegram_picks') or {}).items():
-     p,market=pick
-     lines.append(f"{m['hour']} | {unescape(m['match'])} | {category} | {market} | {p}%")
-   if errors:lines.append('Données partielles : source indisponible')
+    for category,pick in (m.get('display_markets') or {}).items():
+     for option in (pick if isinstance(pick,list) else [pick]):
+      market=option['selection'];p=option['probability']
+      qualifier=' (si participation)' if option.get('conditional_on_playing') else ''
+      lines.append(f"{m['hour']} | {unescape(m['match'])} | {category} | {market}{qualifier} | {p}%")
+   if errors or coverage.get('source_warnings'):lines.append('Données partielles : source indisponible')
    if len(lines)==1:lines.append('Aucune sélection disponible')
    self.send_response(200);self.send_header('Content-Type','text/plain; charset=utf-8');self.end_headers();self.wfile.write(('\n'.join(lines)).encode());return
   if self.path.split('?')[0]=='/api/predictions':
-   self.send_response(503 if errors else 200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(json.dumps(dict(matches=records,errors=errors,generated_at_utc=captured.isoformat(),revision=os.getenv('RENDER_GIT_COMMIT',''),model_coverage=coverage)).encode());return
+   self.send_response(503 if errors else 200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(json.dumps(dict(matches=records,errors=errors,ready=not bool(errors),generated_at_utc=captured.isoformat(),revision=os.getenv('RENDER_GIT_COMMIT',''),model_coverage=coverage)).encode());return
   page='''<!doctype html><html lang="fr"><meta http-equiv="refresh" content="900"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FOOTVISION AI</title><style>body{background:#091526;color:#e9f2ff;font:16px system-ui;margin:0 auto;max-width:900px;padding:20px}h1{color:#56e6a0}article{background:#14263c;border:1px solid #28435c;border-radius:16px;padding:16px;margin:12px 0}h2{font-size:19px}section{display:flex;flex-wrap:wrap;gap:8px}span{background:#203950;padding:10px;border-radius:9px;font-size:12px}b{display:block;color:#56e6a0;font-size:19px}select{background:#203950;color:white;border:1px solid #456;padding:10px;border-radius:8px}h2 img{vertical-align:middle;margin-right:5px;object-fit:contain}small,p{color:#b4c7db}button{background:#56e6a0;color:#092219;border:0;padding:12px;border-radius:10px;font-weight:bold}body{background:radial-gradient(ellipse at 15% 0%,#17634d 0%,transparent 35%),radial-gradient(ellipse at 90% 10%,#164e43 0%,transparent 35%),repeating-linear-gradient(105deg,transparent 0 90px,#ffffff05 91px 92px),#050e12;background-attachment:fixed}article{background:linear-gradient(145deg,#132d29,#09171e);border:1px solid #28644f;box-shadow:0 8px 24px #0005}h2 img{width:48px;height:48px;background:#ffffffed;border-radius:12px;padding:5px}h1{font-size:clamp(28px,6vw,48px);letter-spacing:2px;text-shadow:0 0 25px #36ff9970}span{background:#102e28;border:1px solid #23513f} .hero{position:relative;overflow:hidden;padding:32px 20px;border:1px solid #398a69;border-radius:24px;background:radial-gradient(ellipse at 50% 110%,#298452,transparent 65%),linear-gradient(160deg,#102d28,#061013);margin-bottom:20px}.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(120deg,transparent 0 45px,#b6ffdd08 46px 48px)}.hero small{color:#8df9c1}.hero h1{margin:8px 0}.hero p{letter-spacing:3px;font-size:12px} .matchup{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;text-align:center;gap:8px;margin:20px 0}.club{display:flex;flex-direction:column;align-items:center;gap:10px;overflow-wrap:anywhere}.club img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:14px;padding:8px}.club strong{font-size:15px}.versus{color:#8df9c1;font-weight:900;font-size:18px}article{border-color:#388a65;background:linear-gradient(145deg,#173b30,#081b18)}section span{flex:1 0 18%;text-align:center}section span b{font-size:21px}body{background:#091426 url('https://raw.githubusercontent.com/abheekaree3-dev/footstats-ai/main/background.png') center top/100% auto fixed no-repeat;color:#eee}body:before{content:'';position:fixed;inset:0;z-index:-1;background:#07122277}.hero{background:#071222b0;border:1px solid #b58b45;border-radius:16px;padding:20px}.hero:after{display:none}.hero h1,.hero small,h1,b,.versus{color:#e5bf69;text-shadow:none}.hero p{letter-spacing:1px}article{background:rgba(12,25,45,.94);border:1px solid #30415a;border-left:3px solid #c9a45b;border-radius:14px}.club img{width:48px;height:48px;background:transparent;padding:0;border-radius:0}.club strong{font-size:13px}.matchup{margin:14px 0}section{display:block}section span{display:flex;align-items:center;justify-content:space-between;background:transparent;border:0;border-top:1px solid #ffffff20;border-radius:0;padding:10px 0;font-size:13px}section span b{font-size:25px;color:#e5bf69}button,select{background:#182941;color:#e5bf69;border:1px solid #685b3d;font-size:13px}small,p{color:#c6d3e2}section small{font-size:10px;letter-spacing:1.5px;color:#c9a45b}section span{padding:7px 0;border:0}.matchup{margin:10px 0}.club img{width:42px;height:42px}article{padding:13px}#categories{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#categories button.active{background:#e5bf69;color:#0d192c}article[hidden]{display:none}</style><style>body{padding:12px}.hero{padding:12px;margin-bottom:10px}.hero h1{font-size:26px}#categories{display:flex;overflow-x:auto;gap:6px}#categories button{white-space:nowrap;flex-shrink:0}#dates{display:flex;overflow-x:auto;gap:6px;margin:12px 0}#dates button.active{background:#e5bf69;color:#091426}#search{background:#182941;color:white;border:1px solid #685b3d;border-radius:8px;padding:10px;box-sizing:border-box;width:100%}.league-heading{background:#26364b;color:#e5bf69;padding:10px;margin:12px 0 0;font-size:14px}.league-heading[hidden]{display:none}article{display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,30%);gap:4px 12px;border-radius:0;margin:0;padding:10px;border-left:0;box-shadow:none}article>small{grid-column:1/-1;font-size:10px}.matchup{display:flex;flex-direction:column;align-items:stretch;margin:0;gap:8px;text-align:left}.club{flex-direction:row;gap:8px}.club img{width:26px;height:26px}.versus{display:none}article section{align-self:center;text-align:right}section span{display:block;padding:3px 0;text-align:right}section span b{font-size:22px}section small{letter-spacing:0;font-size:9px}.fav{padding:4px 8px;justify-self:start}article[hidden]{display:none}</style><style>body{padding:8px;background-image:linear-gradient(#071222b8,#071222df),url(https://raw.githubusercontent.com/abheekaree3-dev/footstats-ai/main/background.png)}.compact-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px}.compact-head h1{font-size:21px;margin:0;letter-spacing:1px}.compact-head small{font-size:11px}.compact-head button{padding:5px 12px;font-size:20px}#dates,#categories{margin:6px 0;scrollbar-width:none}#dates button,#categories button{padding:8px;font-size:11px;flex-shrink:0}#search{padding:7px;font-size:12px}#day{display:none}#league,#sort{padding:6px;font-size:11px}#category-note,.risk{font-size:10px;margin:5px 0}.league-heading{margin:5px 0 0;padding:7px}article{padding:7px}.club img{width:22px;height:22px}</style><header class="compact-head"><h1>FOOTVISION AI <small>V7</small></h1><button onclick="location.reload()" aria-label="Actualiser">↻</button></header><div id="account" style="background:#182941;padding:10px;border-radius:10px;margin:8px 0"><details id="account-form"><summary>Connexion / Créer un compte</summary><form id="auth-form"><input id="auth-email" type="email" autocomplete="email" placeholder="Adresse e-mail" required style="width:95%;padding:10px;margin:6px 0"><input id="auth-password" type="password" autocomplete="current-password" placeholder="Mot de passe" minlength="8" style="width:95%;padding:10px;margin:6px 0"><button type="submit">Se connecter</button> <button type="button" id="signup">Créer un compte</button> <button type="button" id="recover">Mot de passe oublié</button></form></details><div id="account-user" hidden><span id="account-email"></span> <button id="logout">Déconnexion</button></div><p id="auth-status" role="status"></p></div><script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const client=createClient('https://dqgcjudxysufxncayjtq.supabase.co','sb_publishable_bF0kuSwJs1OSepn5762a-Q_vepP82zg');
@@ -583,7 +600,7 @@ el('auth-form').onsubmit=e=>{e.preventDefault();if(password().length<8){msg('8 c
 el('signup').onclick=()=>{if(!el('auth-email').reportValidity()||password().length<8){msg('E-mail valide et 8 caractères minimum.');return;}run(()=>client.auth.signUp({email:email(),password:password()}),'Inscription demandée. Vérifie tes e-mails.');};
 el('recover').onclick=()=>{if(el('auth-email').reportValidity())run(()=>client.auth.resetPasswordForEmail(email()),'Si le compte existe, un e-mail de récupération sera envoyé.');};
 el('logout').onclick=()=>run(()=>client.auth.signOut(),'Déconnexion réussie.');
-</script><details style="padding:8px;background:#182941;border-radius:8px"><summary>Performance IA</summary><div id="ml-report">Chargement…</div></details><script>fetch('/api/performance').then(r=>r.json()).then(d=>{const el=document.getElementById('ml-report');const v=d.validation;el.textContent=v.length?v.map(x=>x.total+' matchs · '+x.tested+' testés · '+(x.tested?(x.accepted?'ML retenu':'ML non retenu')+' · perte ML '+x.ml_loss+' / référence '+x.reference_loss:'Données insuffisantes')).join(' | '):'Pas encore de données de validation';el.appendChild(document.createElement('hr'));el.append(d.prospective)}).catch(()=>document.getElementById('ml-report').textContent='Données indisponibles');</script><div id="dates"></div><input id="search" placeholder="Rechercher une équipe ou un championnat"><nav id="categories"><button data-tab="fixtures">MATCHS</button><button data-tab="top">TOP PRONOS</button><button data-tab="1x2">1X2</button><button data-tab="goals">OVER / UNDER</button><button data-tab="btts">BTTS</button><button data-tab="score">SCORE EXACT</button><button data-tab="scorer">BUTEURS PROBABLES</button></nav><div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"><select id="day"><option value="">Toutes les dates</option></select><select id="league"><option value="">Tous les championnats</option></select><button id="sort">Trier par probabilité</button></div><p><label><input id="fr-eligible" type="checkbox"> Compétitions vérifiées ANJ (France)</label></p><p id="fr-note" hidden>Filtre limité aux compétitions et tours vérifiés. Disponibilité du pari chez un opérateur non vérifiée. <a href="https://ressources.anj.fr/sport/competitions_sportives_support_paris_autorises.pdf#page=16" target="_blank" rel="noopener noreferrer">Liste ANJ</a>.</p><p id="category-note"></p><p><small>Football data provided by the Football-Data.org API</small></p><p class="risk">Probabilités estimées · modèle non calibré.</p>'''+''.join('<p>'+e+'</p>' for e in errors)+(''.join(cards) or '<p>Aucun match disponible.</p>')+'''<script>const cards=[...document.querySelectorAll('article')],day=document.querySelector('#day'),league=document.querySelector('#league'),tabs=[...document.querySelectorAll('[data-tab]')],note=document.querySelector('#category-note');let category='fixtures';for(const [el,key] of [[day,'date'],[league,'league']])for(const v of [...new Set(cards.map(a=>a.dataset[key]))].sort())el.add(new Option(v,v));day.value=cards.length?cards[0].dataset.date:"";const search=document.querySelector('#search'),dates=document.querySelector('#dates'),fr=document.querySelector('#fr-eligible'),frNote=document.querySelector('#fr-note');const now=new Date();for(let i=0;i<7;i++){const d=new Date(now);d.setDate(d.getDate()+i);const v=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);if(![...day.options].some(o=>o.value===v))day.add(new Option(v,v));if(i===0)day.value=v}const opts=[...day.options].sort((a,b)=>a.value.localeCompare(b.value));for(const opt of opts){const b=document.createElement('button');b.textContent=opt.value?opt.value.slice(8)+'/'+opt.value.slice(5,7):'Toutes';b.dataset.day=opt.value;b.onclick=()=>{day.value=opt.value;filter()};dates.append(b)}function filter(){let count=0;frNote.hidden=!fr.checked;cards.forEach(a=>{a.hidden=(fr.checked&&a.dataset.fr!=='1')||(category==='top'?(!['1x2','goals','btts'].includes(a.dataset.category)||Number(a.dataset.max)<80):a.dataset.category!==category||(category==='goals'&&a.textContent.includes('BTTS')))||!a.textContent.toLowerCase().includes(search.value.toLowerCase())||(day.value&&a.dataset.date!==day.value)||(league.value&&a.dataset.league!==league.value);if(!a.hidden)count++});document.querySelectorAll('.league-heading').forEach(h=>h.remove());let last='';for(const a of document.querySelectorAll('article:not([hidden])')){if(a.dataset.league!==last){const h=document.createElement('h2');h.className='league-heading';h.textContent=a.dataset.league;a.before(h);last=a.dataset.league}}dates.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.day===day.value));tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===category));note.textContent=category==='fixtures'?(count?count+' match(s) programmés':'Aucun match fourni par les sources pour cette date.'):category==='scorer'?(count?count+' sélection(s) · estimations conditionnelles à la participation':'Aucun buteur disponible : statistiques individuelles absentes.'):category==='btts'?count+' match(s) · BTTS Oui, sans seuil':category==='score'?'Trois scores les plus probables · estimations non calibrées.':category==='1x2'?(count?count+' match(s) · issue la plus probable, sans seuil':'Aucune estimation disponible.'):category==='goals'?(count?count+' match(s) · sans seuil':'Aucune estimation de buts disponible.'):count?count+' sélection(s) · seuil 80 %':cards.some(a=>(!day.value||a.dataset.date===day.value)&&(!league.value||a.dataset.league===league.value))?'Matchs disponibles dans les autres rubriques, aucun top pronostic à 80 %.':'Aucun match analysé pour cette date et ces filtres.';if(fr.checked&&!count)note.textContent='Aucun résultat dans le périmètre ANJ vérifié pour ces filtres.'}tabs.forEach(t=>t.onclick=()=>{category=t.dataset.tab;filter()});day.onchange=league.onchange=search.oninput=fr.onchange=filter;cards.sort((a,b)=>a.dataset.league.localeCompare(b.dataset.league)).forEach(a=>document.body.appendChild(a));filter();document.querySelector('#sort').onclick=()=>{cards.sort((a,b)=>a.dataset.league.localeCompare(b.dataset.league)||Number(b.dataset.max)-Number(a.dataset.max)).forEach(a=>document.body.appendChild(a));filter()};</script></html>'''
+</script><details style="padding:8px;background:#182941;border-radius:8px"><summary>Performance IA</summary><div id="ml-report">Chargement…</div></details><script>fetch('/api/performance').then(r=>r.json()).then(d=>{const el=document.getElementById('ml-report');const v=d.validation;el.textContent=v.length?v.map(x=>x.total+' matchs · '+x.tested+' testés · '+(x.tested?(x.accepted?'ML retenu':'ML non retenu')+' · perte ML '+x.ml_loss+' / référence '+x.reference_loss:'Données insuffisantes')).join(' | '):'Pas encore de données de validation';el.appendChild(document.createElement('hr'));el.append(d.prospective)}).catch(()=>document.getElementById('ml-report').textContent='Données indisponibles');</script><div id="dates"></div><input id="search" placeholder="Rechercher une équipe ou un championnat"><nav id="categories"><button data-tab="fixtures">MATCHS</button><button data-tab="top">TOP PRONOS</button><button data-tab="1x2">1X2</button><button data-tab="goals">OVER / UNDER</button><button data-tab="btts">BTTS</button><button data-tab="score">SCORE EXACT</button><button data-tab="scorer">BUTEURS PROBABLES</button></nav><div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"><select id="day"><option value="">Toutes les dates</option></select><select id="league"><option value="">Tous les championnats</option></select><button id="sort">Trier par probabilité</button></div><p><label><input id="fr-eligible" type="checkbox"> Compétitions vérifiées ANJ (France)</label></p><p id="fr-note" hidden>Filtre limité aux compétitions et tours vérifiés. Disponibilité du pari chez un opérateur non vérifiée. <a href="https://ressources.anj.fr/sport/competitions_sportives_support_paris_autorises.pdf#page=16" target="_blank" rel="noopener noreferrer">Liste ANJ</a>.</p><p id="category-note"></p><p><small>Football data provided by the Football-Data.org API</small></p><p class="risk">Probabilités estimées · modèle non calibré.</p>'''+''.join('<p>'+escape(e)+'</p>' for e in errors+coverage.get('source_warnings',[]))+(''.join(cards) or '<p>Aucun match disponible.</p>')+'''<script>const cards=[...document.querySelectorAll('article')],day=document.querySelector('#day'),league=document.querySelector('#league'),tabs=[...document.querySelectorAll('[data-tab]')],note=document.querySelector('#category-note');let category='fixtures';for(const [el,key] of [[day,'date'],[league,'league']])for(const v of [...new Set(cards.map(a=>a.dataset[key]))].sort())el.add(new Option(v,v));day.value=cards.length?cards[0].dataset.date:"";const search=document.querySelector('#search'),dates=document.querySelector('#dates'),fr=document.querySelector('#fr-eligible'),frNote=document.querySelector('#fr-note');const now=new Date();for(let i=0;i<7;i++){const d=new Date(now);d.setDate(d.getDate()+i);const v=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);if(![...day.options].some(o=>o.value===v))day.add(new Option(v,v));if(i===0)day.value=v}const opts=[...day.options].sort((a,b)=>a.value.localeCompare(b.value));for(const opt of opts){const b=document.createElement('button');b.textContent=opt.value?opt.value.slice(8)+'/'+opt.value.slice(5,7):'Toutes';b.dataset.day=opt.value;b.onclick=()=>{day.value=opt.value;filter()};dates.append(b)}function filter(){let count=0;frNote.hidden=!fr.checked;cards.forEach(a=>{a.hidden=(fr.checked&&a.dataset.fr!=='1')||(category==='top'?(!['1x2','goals','btts'].includes(a.dataset.category)||Number(a.dataset.max)<80):a.dataset.category!==category||(category==='goals'&&a.textContent.includes('BTTS')))||!a.textContent.toLowerCase().includes(search.value.toLowerCase())||(day.value&&a.dataset.date!==day.value)||(league.value&&a.dataset.league!==league.value);if(!a.hidden)count++});document.querySelectorAll('.league-heading').forEach(h=>h.remove());let last='';for(const a of document.querySelectorAll('article:not([hidden])')){if(a.dataset.league!==last){const h=document.createElement('h2');h.className='league-heading';h.textContent=a.dataset.league;a.before(h);last=a.dataset.league}}dates.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.day===day.value));tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===category));note.textContent=category==='fixtures'?(count?count+' match(s) programmés':'Aucun match fourni par les sources pour cette date.'):category==='scorer'?(count?count+' sélection(s) · estimations conditionnelles à la participation':'Aucun buteur disponible : statistiques individuelles absentes.'):category==='btts'?count+' match(s) · BTTS Oui, sans seuil':category==='score'?'Trois scores les plus probables · estimations non calibrées.':category==='1x2'?(count?count+' match(s) · issue la plus probable, sans seuil':'Aucune estimation disponible.'):category==='goals'?(count?count+' match(s) · sans seuil':'Aucune estimation de buts disponible.'):count?count+' sélection(s) · seuil 80 %':cards.some(a=>(!day.value||a.dataset.date===day.value)&&(!league.value||a.dataset.league===league.value))?'Matchs disponibles dans les autres rubriques, aucun top pronostic à 80 %.':'Aucun match analysé pour cette date et ces filtres.';if(fr.checked&&!count)note.textContent='Aucun résultat dans le périmètre ANJ vérifié pour ces filtres.'}tabs.forEach(t=>t.onclick=()=>{category=t.dataset.tab;filter()});day.onchange=league.onchange=search.oninput=fr.onchange=filter;cards.sort((a,b)=>a.dataset.league.localeCompare(b.dataset.league)).forEach(a=>document.body.appendChild(a));filter();document.querySelector('#sort').onclick=()=>{cards.sort((a,b)=>a.dataset.league.localeCompare(b.dataset.league)||Number(b.dataset.max)-Number(a.dataset.max)).forEach(a=>document.body.appendChild(a));filter()};</script></html>'''
   self.send_response(200 if not errors else 503);self.send_header('Content-Type','text/html; charset=utf-8');self.end_headers();self.wfile.write(page.encode())
 snapshot_lock=threading.Lock()
 snapshot=None
@@ -596,14 +613,22 @@ def refresh_snapshot():
     captured=datetime.datetime.now(datetime.timezone.utc)
     today=datetime.datetime.now(ZoneInfo('Europe/Paris')).date();end=today+datetime.timedelta(days=7)
     try:
-     matches=api(f'matches?dateFrom={today}&dateTo={end}')['matches']
-     extra=european_matches(today,today+datetime.timedelta(days=7))
+     matches=[];source_warnings=[];primary_ok=False;extra_ok=False
+     try:
+      matches=api(f'matches?dateFrom={today}&dateTo={end}')['matches'];primary_ok=True
+     except Exception as e:source_warnings.append('Football-Data indisponible : '+str(getattr(e,'code',type(e).__name__)))
+     try:
+      extra=european_matches(today,end);extra_ok=True
+     except Exception as e:
+      extra=[];source_warnings.append('ESPN indisponible : '+str(getattr(e,'code',type(e).__name__)))
+     if not primary_ok and not extra:raise RuntimeError('No verified fixture source')
+     if not extra_ok and not matches:raise RuntimeError('No verified fixture source')
      if extra:
       codes={m['competition']['code'] for m in extra}
       matches=[m for m in matches if m['competition']['code'] not in codes]+extra
      tables={};scorers={}
      domestic_history,coverage=history_features(today)
-     coverage.update(domestic_predictions=0,with_recent_form=0,with_elo=0,standings_unavailable=[],scorers_unavailable=[])
+     coverage.update(domestic_predictions=0,with_recent_form=0,with_elo=0,standings_unavailable=[],scorers_unavailable=[],source_warnings=source_warnings)
      for m in sorted(matches,key=lambda x:x['utcDate']):
       c=m['competition'];h=m['homeTeam'];a=m['awayTeam'];cid=c['code'];pred=m.get('europe_pred')
       if m['status'] in ('TIMED','SCHEDULED') and cid in DOMESTIC_CODES:
@@ -625,7 +650,7 @@ def refresh_snapshot():
       labels=['1','N','2','+1,5 buts','+2,5 buts','BTTS','Score modal','1X','X2','12','-2,5 buts']
       selected=sorted([(k,v) for k,v in zip(labels,pred or []) if isinstance(v,int) and v>=80],key=lambda x:x[1],reverse=True)[:1]
       body=''.join(f'<span>{k}<b>{v}{"%" if isinstance(v,int) else ""}</b></span>' for k,v in selected) if pred else '<small>Pas de prévision disponible</small>'
-      records.append(dict(home=h['name'],away=a['name'],home_crest=h.get('crest'),away_crest=a.get('crest'),match=title,league=c['name'],date=str(local.date()),hour=local.strftime('%H:%M'),status=m['status'],match_id=m['id'],final_score=score,probabilities=dict(selected) if selected else None))
+      records.append(dict(home=h['name'],away=a['name'],home_crest=h.get('crest'),away_crest=a.get('crest'),match=title,league=c['name'],date=str(local.date()),hour=local.strftime('%H:%M'),status=m['status'],match_id=m['id'],final_score=score,probabilities=None))
       records[-1].update(kickoff_utc=local.astimezone(datetime.timezone.utc).isoformat(),display_markets={},telegram_picks={})
       def club(t):
        crest=str(t.get('crest') or '')
@@ -636,7 +661,7 @@ def refresh_snapshot():
       fr_rule=fr_eligibility(cid,c.get('round_slug'))
       records[-1]['fr_eligibility']=fr_rule
       fr_allowed='1' if fr_rule['status']=='eligible_competition' else '0'
-      if m['status'] in ('TIMED','SCHEDULED'):
+      if m['status'] in ('TIMED','SCHEDULED') and local>datetime.datetime.now(PARIS):
        status_note='Analyse disponible dans les rubriques' if pred else 'Statistiques insuffisantes : aucun pronostic calculé'
        cards.append(f'<article data-category="fixtures" data-fr="{fr_allowed}" data-date="{local.date()}" data-league="{league_name}" data-max="0"><small>{detail}</small><div class="matchup">{matchup}</div><small>{status_note}</small></article>')
       if pred and m['status'] in ('TIMED','SCHEDULED') and local>datetime.datetime.now(ZoneInfo('Europe/Paris')):
@@ -648,10 +673,14 @@ def refresh_snapshot():
         values[market]=calibrated_market(values[market],market,model)
        values['+2,5 buts']=min(values['+1,5 buts'],values['+2,5 buts'])
        values['-2,5 buts']=100-values['+2,5 buts']
+       values['BTTS']=min(values['BTTS'],values['+1,5 buts'])
+       records[-1]['market_probabilities']={k:v for k,v in values.items() if isinstance(v,int)}
+       eligible=sorted(((k,v) for k,v in values.items() if isinstance(v,int) and v>=80),key=lambda x:x[1],reverse=True)[:1]
+       records[-1]['probabilities']=dict(eligible) or None
        for category,keys in groups.items():
         k,v=max(((k,values[k]) for k in keys),key=lambda x:x[1])
         records[-1]['display_markets'][category]={'selection':k,'probability':v}
-        if v>=80:records[-1]['telegram_picks']['1X2' if category=='1x2' else 'GOALS']=(v,k)
+        if v>=(70 if category=='1x2' else 80):records[-1]['telegram_picks']['1X2' if category=='1x2' else 'GOALS']=(v,k)
         cards.append(f'<article data-category="{category}" data-fr="{fr_allowed}" data-date="{local.date()}" data-league="{league_name}" data-max="{v}"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>{"ISSUE LA PLUS PROBABLE" if category=="1x2" else "MEILLEURE SÉLECTION"}</small><span>{k}<b>{v}%</b></span></section></article>')
        cards.append(f'<article data-category="btts" data-fr="{fr_allowed}" data-date="{local.date()}" data-league="{league_name}" data-max="{values["BTTS"]}"><small>{detail}</small><div class="matchup">{matchup}</div><section><small>LES DEUX ÉQUIPES MARQUENT</small><span>BTTS Oui<b>{values["BTTS"]}%</b></span></section></article>')
        records[-1]['display_markets']['btts']={'selection':'Oui','probability':values['BTTS']}
