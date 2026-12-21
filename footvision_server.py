@@ -157,7 +157,7 @@ def history_features(today):
  # Refill one small bounded window per 90 seconds instead of a 90-day request.
  global history_next,history_width,history_status
  t=time.monotonic()
- earliest=today-datetime.timedelta(days=28)
+ earliest=today-datetime.timedelta(days=30)
  with history_lock:
   for key in list(history_windows):
    if key[1]<=earliest:del history_windows[key]
@@ -175,7 +175,7 @@ def history_features(today):
           and isinstance(m.get('utcDate'),str) and str(lo)<=m['utcDate'][:10]<str(hi)
           and type((m.get('score',{}).get('fullTime') or {}).get('home')) is int
           and type((m.get('score',{}).get('fullTime') or {}).get('away')) is int
-          and m.get('id') is not None and m.get('competition',{}).get('code') in DOMESTIC_CODES]
+          and m.get('id') is not None]
     history_windows[(lo,hi)]=rows
     history_status='available'
     print('Domestic history window:',lo,hi,'status=200','finished=',len(rows),flush=True)
@@ -190,7 +190,8 @@ def history_features(today):
             for i in range((hi-lo).days) if earliest<=lo+datetime.timedelta(days=i)<today})
   status=history_status
  by_code={}
- for m in match_map.values():by_code.setdefault(m['competition']['code'],[]).append(m)
+ for m in match_map.values():
+  if m.get('competition',{}).get('code') in DOMESTIC_CODES:by_code.setdefault(m['competition']['code'],[]).append(m)
  return ({k:(recent_form(v,str(today)),elo_ratings(v,str(today)),fit_goal_model(v,str(today))) for k,v in by_code.items()},
          dict(status=status,days_covered=days,finished_matches=len(match_map)))
 
@@ -386,6 +387,9 @@ def european_matches(today,end):
     aa=next(t for t in cs if t['homeAway']=='away')
     history.append(dict(status='FINISHED',utcDate=event['date'],homeTeam=dict(id=str(hh['team']['id'])),awayTeam=dict(id=str(aa['team']['id'])),score=dict(fullTime=dict(home=int(hh['score']),away=int(aa['score'])))))
     seen.add(event['id'])
+    if slug in ('eng.3','eng.4','sco.1','bel.1','tur.1'):
+     day=datetime.datetime.fromisoformat(event['date'].replace('Z','+00:00')).astimezone(PARIS).date()
+     with archive_lock:espn_final_scores[(str(day),'espn-'+str(event['id']))]=(int(hh['score']),int(aa['score']))
    except (KeyError,ValueError,TypeError,IndexError,StopIteration):continue
   form=recent_form(history,str(today))
   with ThreadPoolExecutor(max_workers=4) as pool:
@@ -407,6 +411,97 @@ def european_matches(today,end):
     result.append(dict(id='espn-'+e['id'],utcDate=e['date'],competition=dict(code=code,name=name,round_slug=(e.get('season') or {}).get('slug')),homeTeam=team(h),awayTeam=team(a),status=status,score=dict(fullTime=score),europe_pred=pred))
    except (ValueError,TypeError,KeyError,IndexError,StopIteration):continue
  return result
+# Read-only evaluation of archived selections. No new scores or picks are fabricated.
+archive_lock=threading.Lock()
+archive_cache={}
+archive_checked=False
+espn_final_scores={}
+ARCHIVE_BASE='https://raw.githubusercontent.com/abheekaree3-dev/Footpredict-Ai/footvision-telegram-state/telegram-state/'
+ARCHIVE_MARKETS={'1','N','2','+1,5 buts','+2,5 buts','BTTS','1X','X2','12','-2,5 buts'}
+def load_pick_archive(day):
+ key=str(day)
+ now=time.monotonic()
+ with archive_lock: previous=archive_cache.get(key)
+ if previous and now-previous[0]< (21600 if previous[1] in ('ok','absent') else 900):return
+ status='unavailable'; picks=[]
+ try:
+  with urllib.request.urlopen(ARCHIVE_BASE+key+'-picks.json',timeout=5) as r:
+   item=json.loads(r.read(256000))
+  if item.get('date')!=key or not isinstance(item.get('picks'),list):raise ValueError('invalid archive')
+  seen=set()
+  for p in item['picks']:
+   if not isinstance(p,dict) or not isinstance(p.get('market'),str) or not isinstance(p.get('name'),str) or p.get('id') is None:continue
+   market=OUTCOME_CODES.get(p['market'].strip().casefold(),p['market'].strip())
+   k=(str(p['id']),market)
+   if k in seen:continue
+   seen.add(k)
+   picks.append(dict(date=key,id=str(p['id']),name=p['name'],market=market,probability=archived_probability(p)))
+  status='ok'
+ except urllib.error.HTTPError as e:
+  if e.code==404:status='absent'
+ except (OSError,ValueError,TypeError):pass
+ with archive_lock:
+  if status=='unavailable' and previous and previous[1]=='ok':return
+  archive_cache[key]=(now,status,picks)
+
+def refresh_archives():
+ global archive_checked
+ from concurrent.futures import ThreadPoolExecutor
+ while True:
+  try:
+   today=datetime.datetime.now(PARIS).date()
+   days=[today-datetime.timedelta(days=n) for n in range(1,31)]
+   with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(load_pick_archive,days))
+   with archive_lock:
+    archive_checked=True
+    for key in list(archive_cache):
+     if key<str(days[-1]):del archive_cache[key]
+    for key in list(espn_final_scores):
+     if key[0]<str(days[-1]):del espn_final_scores[key]
+  except Exception as e:print('Archive refresh failed:',type(e).__name__,flush=True)
+  time.sleep(900)
+
+def confirmed_score_index():
+ scores={}
+ with history_lock:
+  rows=[m for batch in history_windows.values() for m in batch]
+ for m in rows:
+  try:
+   score=m['score']
+   if m['status']!='FINISHED' or score.get('duration') not in (None,'REGULAR'):continue
+   h,a=score['fullTime']['home'],score['fullTime']['away']
+   if type(h) is not int or type(a) is not int or min(h,a)<0:continue
+   day=datetime.datetime.fromisoformat(m['utcDate'].replace('Z','+00:00')).astimezone(PARIS).date()
+   scores[(str(day),str(m['id']))]=(h,a)
+  except (KeyError,ValueError,TypeError):continue
+ with archive_lock:scores.update(espn_final_scores)
+ return scores
+
+def archive_report(today,archives,scores,checked=True):
+ entries=[]
+ for day,(stamp,state,picks) in sorted(archives.items(),reverse=True):
+  if not str(today-datetime.timedelta(days=30))<=day<str(today) or state!='ok':continue
+  for p in picks:
+   score=scores.get((day,p['id']))
+   market=p['market']
+   supported=market in ARCHIVE_MARKETS
+   won=settle_pick(market,*score) if score and supported else None
+   state='won' if won is True else 'lost' if won is False else 'pending' if supported else 'unverified_market'
+   entries.append(dict(p,status=state,final_score=list(score) if score else None))
+ def summary(window):
+  start=str(today-datetime.timedelta(days=window)); batch=[p for p in entries if p['date']>=start]
+  daystates=[archives.get(str(today-datetime.timedelta(days=n)),(0,'unchecked',[]))[1] for n in range(1,window+1)]
+  wins=sum(p['status']=='won' for p in batch); losses=sum(p['status']=='lost' for p in batch)
+  pending=sum(p['status']=='pending' for p in batch); unknown=sum(p['status']=='unverified_market' for p in batch)
+  settled=wins+losses
+  probabilities=[(p['probability']/100,p['status']=='won') for p in batch if p['status'] in ('won','lost') and p['probability'] is not None]
+  return dict(window=window,archive_days=daystates.count('ok'),days_without_archive=daystates.count('absent'),days_unavailable=daystates.count('unavailable')+daystates.count('unchecked'),selections=len(batch),settled=settled,wins=wins,losses=losses,pending=pending,unverified_market=unknown,success_rate=round(100*wins/settled,1) if settled else None,brier=round(sum((p-w)**2 for p,w in probabilities)/len(probabilities),4) if probabilities else None,brier_sample=len(probabilities))
+ return dict(ready=checked,as_of=str(today),source='Archives Telegram et scores confirmés des sources football',windows={'7':summary(7),'30':summary(30)},entries=entries,notes='Les dates du jour et futures ne sont pas incluses. Buteurs sans événements individuels non évalués. Résultats manquants exclus du taux.')
+
+def historical_report():
+ with archive_lock: archives=dict(archive_cache);checked=archive_checked
+ return archive_report(datetime.datetime.now(PARIS).date(),archives,confirmed_score_index(),checked)
+
 class Handler(BaseHTTPRequestHandler):
  def do_HEAD(self):
   self.send_response(200);self.end_headers()
@@ -554,6 +649,8 @@ class Handler(BaseHTTPRequestHandler):
    print('Telegram publish failed:',type(e).__name__,flush=True);self.send_error(502)
   finally:publish_lock.release()
  def do_GET(self):
+  if self.path.split('?')[0]=='/api/history':
+   self.reply_json(historical_report());return
   if self.path.split('?')[0]=='/api/status':
    with snapshot_lock: current=snapshot
    now=datetime.datetime.now(datetime.timezone.utc)
@@ -602,7 +699,7 @@ el('auth-form').onsubmit=e=>{e.preventDefault();if(password().length<8){msg('8 c
 el('signup').onclick=()=>{if(!el('auth-email').reportValidity()||password().length<8){msg('E-mail valide et 8 caractères minimum.');return;}run(()=>client.auth.signUp({email:email(),password:password()}),'Inscription demandée. Vérifie tes e-mails.');};
 el('recover').onclick=()=>{if(el('auth-email').reportValidity())run(()=>client.auth.resetPasswordForEmail(email()),'Si le compte existe, un e-mail de récupération sera envoyé.');};
 el('logout').onclick=()=>run(()=>client.auth.signOut(),'Déconnexion réussie.');
-</script><details style="padding:8px;background:#182941;border-radius:8px"><summary>Performance IA</summary><div id="ml-report">Chargement…</div></details><script>fetch('/api/performance').then(r=>r.json()).then(d=>{const el=document.getElementById('ml-report');const v=d.validation;el.textContent=v.length?v.map(x=>x.total+' matchs · '+x.tested+' testés · '+(x.tested?(x.accepted?'ML retenu':'ML non retenu')+' · perte ML '+x.ml_loss+' / référence '+x.reference_loss:'Données insuffisantes')).join(' | '):'Pas encore de données de validation';el.appendChild(document.createElement('hr'));el.append(d.prospective)}).catch(()=>document.getElementById('ml-report').textContent='Données indisponibles');</script><div id="dates"></div><input id="search" placeholder="Rechercher une équipe ou un championnat"><nav id="categories"><button data-tab="fixtures">MATCHS</button><button data-tab="top">TOP PRONOS</button><button data-tab="1x2">1X2</button><button data-tab="goals">OVER / UNDER</button><button data-tab="btts">BTTS</button><button data-tab="score">SCORE EXACT</button><button data-tab="scorer">BUTEURS PROBABLES</button></nav><div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"><select id="day"><option value="">Toutes les dates</option></select><select id="league"><option value="">Tous les championnats</option></select><button id="sort">Trier par probabilité</button></div><p><label><input id="fr-eligible" type="checkbox"> Compétitions vérifiées ANJ (France)</label></p><p id="fr-note" hidden>Filtre limité aux compétitions et tours vérifiés. Disponibilité du pari chez un opérateur non vérifiée. <a href="https://ressources.anj.fr/sport/competitions_sportives_support_paris_autorises.pdf#page=16" target="_blank" rel="noopener noreferrer">Liste ANJ</a>.</p><p id="category-note"></p><p><small>Football data provided by the Football-Data.org API</small></p><p class="risk">Probabilités estimées · modèle non calibré.</p>'''+''.join('<p>'+escape(e)+'</p>' for e in errors+coverage.get('source_warnings',[]))+(''.join(cards) or '<p>Aucun match disponible.</p>')+'''<script>const cards=[...document.querySelectorAll('article')],day=document.querySelector('#day'),league=document.querySelector('#league'),tabs=[...document.querySelectorAll('[data-tab]')],note=document.querySelector('#category-note');let category='fixtures';for(const [el,key] of [[day,'date'],[league,'league']])for(const v of [...new Set(cards.map(a=>a.dataset[key]))].sort())el.add(new Option(v,v));day.value=cards.length?cards[0].dataset.date:"";const search=document.querySelector('#search'),dates=document.querySelector('#dates'),fr=document.querySelector('#fr-eligible'),frNote=document.querySelector('#fr-note');const now=new Date();for(let i=0;i<7;i++){const d=new Date(now);d.setDate(d.getDate()+i);const v=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);if(![...day.options].some(o=>o.value===v))day.add(new Option(v,v));if(i===0)day.value=v}const opts=[...day.options].sort((a,b)=>a.value.localeCompare(b.value));for(const opt of opts){const b=document.createElement('button');b.textContent=opt.value?opt.value.slice(8)+'/'+opt.value.slice(5,7):'Toutes';b.dataset.day=opt.value;b.onclick=()=>{day.value=opt.value;filter()};dates.append(b)}function filter(){let count=0;frNote.hidden=!fr.checked;cards.forEach(a=>{a.hidden=(fr.checked&&a.dataset.fr!=='1')||(category==='top'?(!['1x2','goals','btts'].includes(a.dataset.category)||Number(a.dataset.max)<80):a.dataset.category!==category||(category==='goals'&&a.textContent.includes('BTTS')))||!a.textContent.toLowerCase().includes(search.value.toLowerCase())||(day.value&&a.dataset.date!==day.value)||(league.value&&a.dataset.league!==league.value);if(!a.hidden)count++});document.querySelectorAll('.league-heading').forEach(h=>h.remove());let last='';for(const a of document.querySelectorAll('article:not([hidden])')){if(a.dataset.league!==last){const h=document.createElement('h2');h.className='league-heading';h.textContent=a.dataset.league;a.before(h);last=a.dataset.league}}dates.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.day===day.value));tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===category));note.textContent=category==='fixtures'?(count?count+' match(s) programmés':'Aucun match fourni par les sources pour cette date.'):category==='scorer'?(count?count+' sélection(s) · estimations conditionnelles à la participation':'Aucun buteur disponible : statistiques individuelles absentes.'):category==='btts'?count+' match(s) · BTTS Oui, sans seuil':category==='score'?'Trois scores les plus probables · estimations non calibrées.':category==='1x2'?(count?count+' match(s) · issue la plus probable, sans seuil':'Aucune estimation disponible.'):category==='goals'?(count?count+' match(s) · sans seuil':'Aucune estimation de buts disponible.'):count?count+' sélection(s) · seuil 80 %':cards.some(a=>(!day.value||a.dataset.date===day.value)&&(!league.value||a.dataset.league===league.value))?'Matchs disponibles dans les autres rubriques, aucun top pronostic à 80 %.':'Aucun match analysé pour cette date et ces filtres.';if(fr.checked&&!count)note.textContent='Aucun résultat dans le périmètre ANJ vérifié pour ces filtres.'}tabs.forEach(t=>t.onclick=()=>{category=t.dataset.tab;filter()});day.onchange=league.onchange=search.oninput=fr.onchange=filter;cards.sort((a,b)=>a.dataset.league.localeCompare(b.dataset.league)).forEach(a=>document.body.appendChild(a));filter();document.querySelector('#sort').onclick=()=>{cards.sort((a,b)=>a.dataset.league.localeCompare(b.dataset.league)||Number(b.dataset.max)-Number(a.dataset.max)).forEach(a=>document.body.appendChild(a));filter()};</script></html>'''
+</script><details style="padding:8px;background:#182941;border-radius:8px"><summary>Performance IA</summary><div id="ml-report">Chargement…</div><hr><h3>Historique des sélections Telegram</h3><div id="archive-report">Chargement…</div><details><summary>Voir les sélections et résultats</summary><div id="archive-entries"></div></details></details><script>fetch('/api/history').then(r=>r.json()).then(d=>{const el=document.getElementById('archive-report'),entries=document.getElementById('archive-entries');el.textContent='';if(!d.ready){el.textContent='Archives en cours de chargement.';return}for(const w of Object.values(d.windows)){const p=document.createElement('p');p.textContent=w.window+' jours : '+(w.success_rate===null?'Aucun résultat évalué':w.success_rate+' % · '+w.wins+'/'+w.settled+' réussis')+' · '+w.archive_days+' jours archivés · '+w.pending+' en attente · '+w.unverified_market+' non évaluables';el.appendChild(p)}const note=document.createElement('small');note.textContent=d.notes;el.appendChild(note);for(const x of d.entries){const p=document.createElement('p');p.textContent=x.date+' · '+x.name+' · '+x.market+' · '+(x.probability===null?'':x.probability+' % · ')+(x.final_score?x.final_score.join('-')+' · ':'')+({won:'Gagné',lost:'Perdu',pending:'Résultat non confirmé',unverified_market:'Non évaluable'}[x.status]);entries.appendChild(p)}}).catch(()=>document.getElementById('archive-report').textContent='Archives indisponibles');</script><script>fetch('/api/performance').then(r=>r.json()).then(d=>{const el=document.getElementById('ml-report');const v=d.validation;el.textContent=v.length?v.map(x=>x.total+' matchs · '+x.tested+' testés · '+(x.tested?(x.accepted?'ML retenu':'ML non retenu')+' · perte ML '+x.ml_loss+' / référence '+x.reference_loss:'Données insuffisantes')).join(' | '):'Pas encore de données de validation';el.appendChild(document.createElement('hr'));el.append(d.prospective)}).catch(()=>document.getElementById('ml-report').textContent='Données indisponibles');</script><div id="dates"></div><input id="search" placeholder="Rechercher une équipe ou un championnat"><nav id="categories"><button data-tab="fixtures">MATCHS</button><button data-tab="top">TOP PRONOS</button><button data-tab="1x2">1X2</button><button data-tab="goals">OVER / UNDER</button><button data-tab="btts">BTTS</button><button data-tab="score">SCORE EXACT</button><button data-tab="scorer">BUTEURS PROBABLES</button></nav><div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"><select id="day"><option value="">Toutes les dates</option></select><select id="league"><option value="">Tous les championnats</option></select><button id="sort">Trier par probabilité</button></div><p><label><input id="fr-eligible" type="checkbox"> Compétitions vérifiées ANJ (France)</label></p><p id="fr-note" hidden>Filtre limité aux compétitions et tours vérifiés. Disponibilité du pari chez un opérateur non vérifiée. <a href="https://ressources.anj.fr/sport/competitions_sportives_support_paris_autorises.pdf#page=16" target="_blank" rel="noopener noreferrer">Liste ANJ</a>.</p><p id="category-note"></p><p><small>Football data provided by the Football-Data.org API</small></p><p class="risk">Probabilités estimées · modèle non calibré.</p>'''+''.join('<p>'+escape(e)+'</p>' for e in errors+coverage.get('source_warnings',[]))+(''.join(cards) or '<p>Aucun match disponible.</p>')+'''<script>const cards=[...document.querySelectorAll('article')],day=document.querySelector('#day'),league=document.querySelector('#league'),tabs=[...document.querySelectorAll('[data-tab]')],note=document.querySelector('#category-note');let category='fixtures';for(const [el,key] of [[day,'date'],[league,'league']])for(const v of [...new Set(cards.map(a=>a.dataset[key]))].sort())el.add(new Option(v,v));day.value=cards.length?cards[0].dataset.date:"";const search=document.querySelector('#search'),dates=document.querySelector('#dates'),fr=document.querySelector('#fr-eligible'),frNote=document.querySelector('#fr-note');const now=new Date();for(let i=0;i<7;i++){const d=new Date(now);d.setDate(d.getDate()+i);const v=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);if(![...day.options].some(o=>o.value===v))day.add(new Option(v,v));if(i===0)day.value=v}const opts=[...day.options].sort((a,b)=>a.value.localeCompare(b.value));for(const opt of opts){const b=document.createElement('button');b.textContent=opt.value?opt.value.slice(8)+'/'+opt.value.slice(5,7):'Toutes';b.dataset.day=opt.value;b.onclick=()=>{day.value=opt.value;filter()};dates.append(b)}function filter(){let count=0;frNote.hidden=!fr.checked;cards.forEach(a=>{a.hidden=(fr.checked&&a.dataset.fr!=='1')||(category==='top'?(!['1x2','goals','btts'].includes(a.dataset.category)||Number(a.dataset.max)<80):a.dataset.category!==category||(category==='goals'&&a.textContent.includes('BTTS')))||!a.textContent.toLowerCase().includes(search.value.toLowerCase())||(day.value&&a.dataset.date!==day.value)||(league.value&&a.dataset.league!==league.value);if(!a.hidden)count++});document.querySelectorAll('.league-heading').forEach(h=>h.remove());let last='';for(const a of document.querySelectorAll('article:not([hidden])')){if(a.dataset.league!==last){const h=document.createElement('h2');h.className='league-heading';h.textContent=a.dataset.league;a.before(h);last=a.dataset.league}}dates.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.day===day.value));tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===category));note.textContent=category==='fixtures'?(count?count+' match(s) programmés':'Aucun match fourni par les sources pour cette date.'):category==='scorer'?(count?count+' sélection(s) · estimations conditionnelles à la participation':'Aucun buteur disponible : statistiques individuelles absentes.'):category==='btts'?count+' match(s) · BTTS Oui, sans seuil':category==='score'?'Trois scores les plus probables · estimations non calibrées.':category==='1x2'?(count?count+' match(s) · issue la plus probable, sans seuil':'Aucune estimation disponible.'):category==='goals'?(count?count+' match(s) · sans seuil':'Aucune estimation de buts disponible.'):count?count+' sélection(s) · seuil 80 %':cards.some(a=>(!day.value||a.dataset.date===day.value)&&(!league.value||a.dataset.league===league.value))?'Matchs disponibles dans les autres rubriques, aucun top pronostic à 80 %.':'Aucun match analysé pour cette date et ces filtres.';if(fr.checked&&!count)note.textContent='Aucun résultat dans le périmètre ANJ vérifié pour ces filtres.'}tabs.forEach(t=>t.onclick=()=>{category=t.dataset.tab;filter()});day.onchange=league.onchange=search.oninput=fr.onchange=filter;cards.sort((a,b)=>a.dataset.league.localeCompare(b.dataset.league)).forEach(a=>document.body.appendChild(a));filter();document.querySelector('#sort').onclick=()=>{cards.sort((a,b)=>a.dataset.league.localeCompare(b.dataset.league)||Number(b.dataset.max)-Number(a.dataset.max)).forEach(a=>document.body.appendChild(a));filter()};</script></html>'''
   self.send_response(200 if not errors else 503);self.send_header('Content-Type','text/html; charset=utf-8');self.end_headers();self.wfile.write(page.encode())
 snapshot_lock=threading.Lock()
 snapshot=None
@@ -736,4 +833,5 @@ if __name__=='__main__':
  assert abs(predict(1,1)[4]+predict(1,1)[10]-100)<=1
  server=ThreadingHTTPServer(('0.0.0.0',int(os.getenv('PORT','10000'))),Handler)
  threading.Thread(target=refresh_snapshot,daemon=True).start()
+ threading.Thread(target=refresh_archives,daemon=True).start()
  server.serve_forever()
