@@ -4,14 +4,14 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-22T19:13:52.534936+00:00",
-  "expires_at_utc": "2026-12-22T23:13:52.534936+00:00",
+  "captured_at_utc": "2026-12-22T21:54:38.590642+00:00",
+  "expires_at_utc": "2026-12-23T01:54:38.590642+00:00",
   "revision": "5dcce255d4aa2bfe973955f434c98e2e8cb1a88a",
   "model_coverage": {
     "status": "available",
     "days_covered": 7,
     "finished_matches": 67,
-    "domestic_predictions": 27,
+    "domestic_predictions": 26,
     "with_recent_form": 0,
     "with_elo": 0,
     "with_form_both": 0,
@@ -22,85 +22,6 @@
     "lineups_verified": false
   },
   "matches": [
-    {
-      "match_id": "espn-401880833",
-      "home": "Mansfield Town",
-      "away": "Leyton Orient",
-      "league": "League One",
-      "kickoff_utc": "2026-12-22T19:45:00+00:00",
-      "date": "2026-12-22",
-      "hour": "20:45",
-      "markets": {
-        "1x2": {
-          "selection": "2",
-          "probability": 43
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 70
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 48
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 13.9
-          },
-          {
-            "selection": "0-1",
-            "probability": 11.6
-          },
-          {
-            "selection": "0-0",
-            "probability": 10.4
-          }
-        ]
-      }
-    },
-    {
-      "match_id": 567385,
-      "home": "Sporting Clube de Portugal",
-      "away": "GD Estoril Praia",
-      "league": "Primeira Liga",
-      "kickoff_utc": "2026-12-22T20:45:00+00:00",
-      "date": "2026-12-22",
-      "hour": "21:45",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 76
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 83
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 47
-        },
-        "score": [
-          {
-            "selection": "2-0",
-            "probability": 12.8
-          },
-          {
-            "selection": "3-0",
-            "probability": 10.6
-          },
-          {
-            "selection": "1-0",
-            "probability": 9.8
-          }
-        ],
-        "scorer": {
-          "selection": "Luis Suárez",
-          "probability": 45,
-          "conditional_on_playing": true
-        }
-      }
-    },
     {
       "match_id": 560702,
       "home": "Aston Villa FC",
@@ -1106,7 +1027,7 @@
           },
           {
             "selection": "0-1",
-            "probability": 9.6
+            "probability": 9.5
           }
         ]
       }
@@ -1209,15 +1130,15 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 13.5
+            "probability": 13.6
           },
           {
             "selection": "1-0",
-            "probability": 8.8
+            "probability": 8.9
           },
           {
             "selection": "0-1",
-            "probability": 8.5
+            "probability": 8.6
           }
         ]
       }
@@ -1233,7 +1154,7 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 49
+          "probability": 48
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -1249,12 +1170,12 @@
             "probability": 12.6
           },
           {
-            "selection": "2-1",
-            "probability": 9.5
+            "selection": "1-0",
+            "probability": 9.6
           },
           {
-            "selection": "1-0",
-            "probability": 9.4
+            "selection": "2-1",
+            "probability": 9.5
           }
         ]
       }
@@ -1357,7 +1278,7 @@
         "score": [
           {
             "selection": "2-0",
-            "probability": 12.4
+            "probability": 12.3
           },
           {
             "selection": "1-0",
@@ -1385,7 +1306,7 @@
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 70
+          "probability": 71
         },
         "btts": {
           "selection": "Oui",
@@ -1398,7 +1319,7 @@
           },
           {
             "selection": "1-0",
-            "probability": 10.4
+            "probability": 10.3
           },
           {
             "selection": "0-0",
@@ -1426,7 +1347,7 @@
         },
         "btts": {
           "selection": "Oui",
-          "probability": 60
+          "probability": 61
         },
         "score": [
           {
@@ -2338,7 +2259,7 @@
           },
           {
             "selection": "1-0",
-            "probability": 10.1
+            "probability": 10.2
           },
           {
             "selection": "2-0",
@@ -2521,33 +2442,33 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 47
+          "probability": 48
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 75
+          "probability": 79
         },
         "btts": {
           "selection": "Oui",
-          "probability": 54
+          "probability": 58
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 13.0
-          },
-          {
-            "selection": "0-1",
-            "probability": 9.9
+            "probability": 12.1
           },
           {
             "selection": "1-2",
-            "probability": 9.3
+            "probability": 9.6
+          },
+          {
+            "selection": "0-1",
+            "probability": 8.6
           }
         ],
         "scorer": {
           "selection": "Pau Victor Delgado",
-          "probability": 36,
+          "probability": 38,
           "conditional_on_playing": true
         }
       }
@@ -2576,7 +2497,7 @@
         "score": [
           {
             "selection": "0-0",
-            "probability": 17.4
+            "probability": 17.5
           },
           {
             "selection": "1-1",
@@ -2631,7 +2552,7 @@
         ],
         "scorer": {
           "selection": "Borja Sainz",
-          "probability": 39,
+          "probability": 38,
           "conditional_on_playing": true
         }
       }
@@ -2762,7 +2683,7 @@
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 73
+          "probability": 72
         },
         "btts": {
           "selection": "Oui",
@@ -2775,11 +2696,11 @@
           },
           {
             "selection": "1-0",
-            "probability": 10.1
+            "probability": 10.2
           },
           {
             "selection": "0-0",
-            "probability": 9.1
+            "probability": 9.2
           }
         ]
       }
@@ -2816,7 +2737,7 @@
           },
           {
             "selection": "0-1",
-            "probability": 7.7
+            "probability": 7.6
           }
         ]
       }
@@ -2845,15 +2766,15 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 13.8
+            "probability": 13.9
           },
           {
             "selection": "1-0",
-            "probability": 10.8
+            "probability": 10.9
           },
           {
             "selection": "0-0",
-            "probability": 9.8
+            "probability": 9.9
           }
         ]
       }
@@ -2980,7 +2901,7 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 47
+          "probability": 48
         },
         "goals": {
           "selection": "+1,5 buts",
