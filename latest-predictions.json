@@ -4,14 +4,14 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-22T16:03:52.587208+00:00",
-  "expires_at_utc": "2026-12-22T20:03:52.587208+00:00",
+  "captured_at_utc": "2026-12-22T19:13:52.534936+00:00",
+  "expires_at_utc": "2026-12-22T23:13:52.534936+00:00",
   "revision": "5dcce255d4aa2bfe973955f434c98e2e8cb1a88a",
   "model_coverage": {
     "status": "available",
     "days_covered": 7,
     "finished_matches": 67,
-    "domestic_predictions": 28,
+    "domestic_predictions": 27,
     "with_recent_form": 0,
     "with_elo": 0,
     "with_form_both": 0,
@@ -22,48 +22,6 @@
     "lineups_verified": false
   },
   "matches": [
-    {
-      "match_id": 567384,
-      "home": "Sporting Clube de Braga",
-      "away": "Académico de Viseu FC",
-      "league": "Primeira Liga",
-      "kickoff_utc": "2026-12-22T18:45:00+00:00",
-      "date": "2026-12-22",
-      "hour": "19:45",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 45
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 74
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 52
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 13.3
-          },
-          {
-            "selection": "1-0",
-            "probability": 10.3
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.1
-          }
-        ],
-        "scorer": {
-          "selection": "Pau Victor Delgado",
-          "probability": 34,
-          "conditional_on_playing": true
-        }
-      }
-    },
     {
       "match_id": "espn-401880833",
       "home": "Mansfield Town",
@@ -129,7 +87,7 @@
           },
           {
             "selection": "3-0",
-            "probability": 10.5
+            "probability": 10.6
           },
           {
             "selection": "1-0",
@@ -2380,7 +2338,7 @@
           },
           {
             "selection": "1-0",
-            "probability": 10.2
+            "probability": 10.1
           },
           {
             "selection": "2-0",
@@ -2567,29 +2525,29 @@
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 77
+          "probability": 75
         },
         "btts": {
           "selection": "Oui",
-          "probability": 56
+          "probability": 54
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 12.6
-          },
-          {
-            "selection": "1-2",
-            "probability": 9.4
+            "probability": 13.0
           },
           {
             "selection": "0-1",
-            "probability": 9.2
+            "probability": 9.9
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.3
           }
         ],
         "scorer": {
           "selection": "Pau Victor Delgado",
-          "probability": 37,
+          "probability": 36,
           "conditional_on_playing": true
         }
       }
@@ -2618,7 +2576,7 @@
         "score": [
           {
             "selection": "0-0",
-            "probability": 17.5
+            "probability": 17.4
           },
           {
             "selection": "1-1",
@@ -2673,7 +2631,7 @@
         ],
         "scorer": {
           "selection": "Borja Sainz",
-          "probability": 38,
+          "probability": 39,
           "conditional_on_playing": true
         }
       }
