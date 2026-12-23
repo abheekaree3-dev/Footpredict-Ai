@@ -4,8 +4,8 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-23T19:14:01.728897+00:00",
-  "expires_at_utc": "2026-12-23T23:14:01.728897+00:00",
+  "captured_at_utc": "2026-12-23T21:55:30.991620+00:00",
+  "expires_at_utc": "2026-12-24T01:55:30.991620+00:00",
   "revision": "5dcce255d4aa2bfe973955f434c98e2e8cb1a88a",
   "model_coverage": {
     "status": "available",
@@ -16,9 +16,7 @@
     "with_elo": 0,
     "with_form_both": 0,
     "standings_unavailable": [],
-    "scorers_unavailable": [
-      "PPL"
-    ],
+    "scorers_unavailable": [],
     "source_warnings": [],
     "history_target_days": 56,
     "lineups_verified": false
@@ -2267,7 +2265,12 @@
             "selection": "2-0",
             "probability": 10.1
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Gonçalo Paciência",
+          "probability": 36,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2462,7 +2465,12 @@
             "selection": "0-1",
             "probability": 8.6
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Pau Victor Delgado",
+          "probability": 38,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2499,7 +2507,12 @@
             "selection": "1-0",
             "probability": 14.4
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Walace",
+          "probability": 30,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2536,7 +2549,12 @@
             "selection": "2-1",
             "probability": 8.8
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Borja Sainz",
+          "probability": 38,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2615,7 +2633,12 @@
             "selection": "1-2",
             "probability": 9.2
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Georgios Koutsias",
+          "probability": 36,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -4128,7 +4151,12 @@
             "selection": "3-1",
             "probability": 7.1
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Vangelis Pavlidis",
+          "probability": 52,
+          "conditional_on_playing": true
+        }
       }
     },
     {
