@@ -4,8 +4,8 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-23T16:04:01.762236+00:00",
-  "expires_at_utc": "2026-12-23T20:04:01.762236+00:00",
+  "captured_at_utc": "2026-12-23T19:14:01.728897+00:00",
+  "expires_at_utc": "2026-12-23T23:14:01.728897+00:00",
   "revision": "5dcce255d4aa2bfe973955f434c98e2e8cb1a88a",
   "model_coverage": {
     "status": "available",
@@ -17,7 +17,7 @@
     "with_form_both": 0,
     "standings_unavailable": [],
     "scorers_unavailable": [
-      "ELC"
+      "PPL"
     ],
     "source_warnings": [],
     "history_target_days": 56,
@@ -100,7 +100,12 @@
             "selection": "2-2",
             "probability": 6.8
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Ruben Rodrigues",
+          "probability": 63,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -137,7 +142,12 @@
             "selection": "2-1",
             "probability": 8.2
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "William Lankshear",
+          "probability": 65,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -379,7 +389,12 @@
             "selection": "0-0",
             "probability": 11.1
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Terry Devlin",
+          "probability": 46,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -416,7 +431,12 @@
             "selection": "2-1",
             "probability": 7.8
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Andri Guðjohnsen",
+          "probability": 63,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -453,7 +473,12 @@
             "selection": "2-2",
             "probability": 6.8
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Konstantinos Mavropanos",
+          "probability": 50,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -490,7 +515,12 @@
             "selection": "1-0",
             "probability": 9.0
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Fer López",
+          "probability": 59,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -527,7 +557,12 @@
             "selection": "1-1",
             "probability": 11.1
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Richard Kone",
+          "probability": 57,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -564,7 +599,12 @@
             "selection": "0-0",
             "probability": 11.3
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Jack McGlynn",
+          "probability": 40,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -601,7 +641,12 @@
             "selection": "2-2",
             "probability": 6.8
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Jack Moylan",
+          "probability": 76,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -638,7 +683,12 @@
             "selection": "0-2",
             "probability": 10.3
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Jimmy Morgan",
+          "probability": 50,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -675,7 +725,12 @@
             "selection": "0-0",
             "probability": 9.4
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Samuel Szmodics",
+          "probability": 49,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -712,7 +767,12 @@
             "selection": "1-2",
             "probability": 9.3
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Cyle Larin",
+          "probability": 52,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2207,12 +2267,7 @@
             "selection": "2-0",
             "probability": 10.1
           }
-        ],
-        "scorer": {
-          "selection": "Gonçalo Paciência",
-          "probability": 36,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -2407,12 +2462,7 @@
             "selection": "0-1",
             "probability": 8.6
           }
-        ],
-        "scorer": {
-          "selection": "Pau Victor Delgado",
-          "probability": 38,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -2449,12 +2499,7 @@
             "selection": "1-0",
             "probability": 14.4
           }
-        ],
-        "scorer": {
-          "selection": "Walace",
-          "probability": 30,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -2491,12 +2536,7 @@
             "selection": "2-1",
             "probability": 8.8
           }
-        ],
-        "scorer": {
-          "selection": "Borja Sainz",
-          "probability": 38,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -2533,7 +2573,12 @@
             "selection": "0-0",
             "probability": 9.1
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Andri Guðjohnsen",
+          "probability": 53,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2570,12 +2615,7 @@
             "selection": "1-2",
             "probability": 9.2
           }
-        ],
-        "scorer": {
-          "selection": "Georgios Koutsias",
-          "probability": 36,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -2696,7 +2736,12 @@
             "selection": "1-1",
             "probability": 10.7
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Jimmy Morgan",
+          "probability": 58,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2733,7 +2778,12 @@
             "selection": "1-2",
             "probability": 9.3
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Samuel Szmodics",
+          "probability": 47,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2770,7 +2820,12 @@
             "selection": "2-1",
             "probability": 9.1
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Ji-sung Eom",
+          "probability": 46,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2807,7 +2862,12 @@
             "selection": "1-2",
             "probability": 9.7
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Fer López",
+          "probability": 60,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2844,7 +2904,12 @@
             "selection": "2-0",
             "probability": 9.6
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Mathias Kvistgaarden",
+          "probability": 53,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2881,7 +2946,12 @@
             "selection": "1-0",
             "probability": 7.7
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Recco Hackett-Fairchild",
+          "probability": 62,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2918,7 +2988,12 @@
             "selection": "2-0",
             "probability": 8.6
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "William Lankshear",
+          "probability": 83,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2955,7 +3030,12 @@
             "selection": "0-2",
             "probability": 9.7
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Jack McGlynn",
+          "probability": 46,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2992,7 +3072,12 @@
             "selection": "0-0",
             "probability": 10.1
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Terry Devlin",
+          "probability": 38,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -3880,7 +3965,12 @@
             "selection": "2-0",
             "probability": 7.0
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "August Priske",
+          "probability": 67,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -3996,7 +4086,12 @@
             "selection": "1-2",
             "probability": 7.7
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Cyle Larin",
+          "probability": 57,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -4033,12 +4128,7 @@
             "selection": "3-1",
             "probability": 7.1
           }
-        ],
-        "scorer": {
-          "selection": "Vangelis Pavlidis",
-          "probability": 52,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
