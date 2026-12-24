@@ -4,14 +4,14 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-23T21:55:30.991620+00:00",
-  "expires_at_utc": "2026-12-24T01:55:30.991620+00:00",
+  "captured_at_utc": "2026-12-24T01:27:00.860273+00:00",
+  "expires_at_utc": "2026-12-24T05:27:00.860273+00:00",
   "revision": "5dcce255d4aa2bfe973955f434c98e2e8cb1a88a",
   "model_coverage": {
     "status": "available",
     "days_covered": 7,
     "finished_matches": 69,
-    "domestic_predictions": 43,
+    "domestic_predictions": 51,
     "with_recent_form": 0,
     "with_elo": 0,
     "with_form_both": 0,
@@ -4160,6 +4160,216 @@
       }
     },
     {
+      "match_id": 560712,
+      "home": "Fulham FC",
+      "away": "Arsenal FC",
+      "league": "Premier League",
+      "kickoff_utc": "2026-12-30T19:30:00+00:00",
+      "date": "2026-12-30",
+      "hour": "20:30",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 50
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 70
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 47
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.3
+          },
+          {
+            "selection": "0-1",
+            "probability": 12.7
+          },
+          {
+            "selection": "0-2",
+            "probability": 10.2
+          }
+        ],
+        "scorer": {
+          "selection": "Bukayo Saka",
+          "probability": 26,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 560713,
+      "home": "Coventry City FC",
+      "away": "Brentford FC",
+      "league": "Premier League",
+      "kickoff_utc": "2026-12-30T19:30:00+00:00",
+      "date": "2026-12-30",
+      "hour": "20:30",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 58
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 82
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 58
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 10.6
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.9
+          },
+          {
+            "selection": "0-2",
+            "probability": 9.2
+          }
+        ],
+        "scorer": {
+          "selection": "Keane Lewis-Potter",
+          "probability": 28,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 560715,
+      "home": "Newcastle United FC",
+      "away": "Nottingham Forest FC",
+      "league": "Premier League",
+      "kickoff_utc": "2026-12-30T19:30:00+00:00",
+      "date": "2026-12-30",
+      "hour": "20:30",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 50
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 74
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 52
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.9
+          },
+          {
+            "selection": "1-0",
+            "probability": 10.9
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.5
+          }
+        ],
+        "scorer": {
+          "selection": "Harvey Barnes",
+          "probability": 36,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 560717,
+      "home": "Manchester United FC",
+      "away": "Sunderland AFC",
+      "league": "Premier League",
+      "kickoff_utc": "2026-12-30T19:30:00+00:00",
+      "date": "2026-12-30",
+      "hour": "20:30",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 43
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 79
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 59
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.4
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.1
+          },
+          {
+            "selection": "1-0",
+            "probability": 8.0
+          }
+        ],
+        "scorer": {
+          "selection": "Bruno Fernandes",
+          "probability": 38,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 560721,
+      "home": "Crystal Palace FC",
+      "away": "AFC Bournemouth",
+      "league": "Premier League",
+      "kickoff_utc": "2026-12-30T19:30:00+00:00",
+      "date": "2026-12-30",
+      "hour": "20:30",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 45
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 85
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 66
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 10.7
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.0
+          },
+          {
+            "selection": "2-1",
+            "probability": 7.4
+          }
+        ],
+        "scorer": {
+          "selection": "Jean-Philippe Mateta",
+          "probability": 41,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
       "match_id": "espn-401878291",
       "home": "St Johnstone",
       "away": "Heart of Midlothian",
@@ -4379,6 +4589,132 @@
             "probability": 10.5
           }
         ]
+      }
+    },
+    {
+      "match_id": 560714,
+      "home": "Aston Villa FC",
+      "away": "Liverpool FC",
+      "league": "Premier League",
+      "kickoff_utc": "2026-12-30T20:15:00+00:00",
+      "date": "2026-12-30",
+      "hour": "21:15",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 41
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 78
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 57
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.9
+          },
+          {
+            "selection": "2-1",
+            "probability": 8.9
+          },
+          {
+            "selection": "1-0",
+            "probability": 8.2
+          }
+        ],
+        "scorer": {
+          "selection": "Nicolas Jackson",
+          "probability": 34,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 560718,
+      "home": "Ipswich Town FC",
+      "away": "Chelsea FC",
+      "league": "Premier League",
+      "kickoff_utc": "2026-12-30T20:15:00+00:00",
+      "date": "2026-12-30",
+      "hour": "21:15",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 49
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 89
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 71
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 8.9
+          },
+          {
+            "selection": "1-2",
+            "probability": 8.7
+          },
+          {
+            "selection": "2-2",
+            "probability": 7.0
+          }
+        ],
+        "scorer": {
+          "selection": "João Pedro",
+          "probability": 44,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 567400,
+      "home": "GD Estoril Praia",
+      "away": "FC Alverca",
+      "league": "Primeira Liga",
+      "kickoff_utc": "2026-12-30T20:15:00+00:00",
+      "date": "2026-12-30",
+      "hour": "21:15",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 48
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 73
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 51
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.2
+          },
+          {
+            "selection": "0-1",
+            "probability": 11.1
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.3
+          }
+        ],
+        "scorer": {
+          "selection": "Dawda Camara",
+          "probability": 39,
+          "conditional_on_playing": true
+        }
       }
     }
   ]
