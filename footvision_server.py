@@ -369,8 +369,8 @@ def cup_prediction(home,away,leagues,form):
  shift=max(-.55,min(.55,.18*(a[0]-h[0])))
  return predict(max(.15,min(5,base*h[1]*a[2]*1.1*math.exp(shift))),max(.15,min(5,base*a[1]*h[2]*.9*math.exp(-shift))))
 FR_RULES_SOURCE='https://ressources.anj.fr/sport/competitions_sportives_support_paris_autorises.pdf#page=16'
-FR_RULES_CHECKED='2026-12-16'
-FR_VERIFIED_COMPETITIONS={'PL','ELC','FL1','PD','BL1','SA','PPL','ESLC'}
+FR_RULES_CHECKED='2026-12-24'
+FR_VERIFIED_COMPETITIONS={'PL','ELC','FL1','PD','BL1','SA','PPL','ESLC','ESBEL','ESSCO'}
 FR_FROM_ROUND_OF_16={'round-of-16','quarterfinals','quarter-finals','semifinals','semi-finals','final','finals'}
 FR_EARLY_CUP_ROUNDS={'qualifying','preliminary-round','first-round','second-round'}
 FR_ELIGIBLE_ROUNDS={
