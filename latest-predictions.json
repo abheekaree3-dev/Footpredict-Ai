@@ -4,8 +4,8 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-25T07:30:31.237651+00:00",
-  "expires_at_utc": "2026-12-25T11:30:31.237651+00:00",
+  "captured_at_utc": "2026-12-25T10:02:25.754361+00:00",
+  "expires_at_utc": "2026-12-25T14:02:25.754361+00:00",
   "revision": "bc367c6ca688be7a7a3fa5fc25bc06a1a495a4cf",
   "model_coverage": {
     "status": "available",
