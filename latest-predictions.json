@@ -4,8 +4,8 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-25T04:12:06.783496+00:00",
-  "expires_at_utc": "2026-12-25T08:12:06.783496+00:00",
+  "captured_at_utc": "2026-12-25T07:30:31.237651+00:00",
+  "expires_at_utc": "2026-12-25T11:30:31.237651+00:00",
   "revision": "bc367c6ca688be7a7a3fa5fc25bc06a1a495a4cf",
   "model_coverage": {
     "status": "available",
@@ -16,9 +16,7 @@
     "with_elo": 0,
     "with_form_both": 0,
     "standings_unavailable": [],
-    "scorers_unavailable": [
-      "PL"
-    ],
+    "scorers_unavailable": [],
     "source_warnings": [],
     "history_target_days": 56,
     "lineups_verified": false
@@ -58,7 +56,12 @@
             "selection": "0-1",
             "probability": 9.0
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Dominic Calvert-Lewin",
+          "probability": 36,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -146,6 +149,43 @@
       }
     },
     {
+      "match_id": "espn-401878906",
+      "home": "Club Brugge",
+      "away": "Royal Charleroi SC",
+      "league": "Belgique",
+      "kickoff_utc": "2026-12-26T12:30:00+00:00",
+      "date": "2026-12-26",
+      "hour": "13:30",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 58
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 88
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 66
+        },
+        "score": [
+          {
+            "selection": "2-1",
+            "probability": 9.5
+          },
+          {
+            "selection": "1-1",
+            "probability": 9.1
+          },
+          {
+            "selection": "2-0",
+            "probability": 7.3
+          }
+        ]
+      }
+    },
+    {
       "match_id": 560705,
       "home": "Everton FC",
       "away": "Sunderland AFC",
@@ -179,7 +219,12 @@
             "selection": "0-0",
             "probability": 10.1
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Thierno Barry",
+          "probability": 39,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -216,7 +261,12 @@
             "selection": "0-2",
             "probability": 11.8
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Pascal Groß",
+          "probability": 25,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -253,7 +303,12 @@
             "selection": "0-0",
             "probability": 10.9
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "James Maddison",
+          "probability": 29,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -290,7 +345,12 @@
             "selection": "0-2",
             "probability": 8.8
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Keane Lewis-Potter",
+          "probability": 29,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -714,6 +774,191 @@
       }
     },
     {
+      "match_id": "espn-401878297",
+      "home": "St Johnstone",
+      "away": "Aberdeen",
+      "league": "Premiership écossaise",
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "date": "2026-12-26",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 52
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 86
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 65
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 10.0
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.4
+          },
+          {
+            "selection": "2-0",
+            "probability": 6.9
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401878300",
+      "home": "Falkirk",
+      "away": "Dundee United",
+      "league": "Premiership écossaise",
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "date": "2026-12-26",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 50
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 73
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 50
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.0
+          },
+          {
+            "selection": "1-0",
+            "probability": 11.3
+          },
+          {
+            "selection": "2-0",
+            "probability": 9.6
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401878301",
+      "home": "Dundee",
+      "away": "St Mirren",
+      "league": "Premiership écossaise",
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "date": "2026-12-26",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 38
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 81
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 61
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.1
+          },
+          {
+            "selection": "2-1",
+            "probability": 8.5
+          },
+          {
+            "selection": "1-2",
+            "probability": 8.3
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401878302",
+      "home": "Celtic",
+      "away": "Motherwell",
+      "league": "Premiership écossaise",
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "date": "2026-12-26",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 71
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 82
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 50
+        },
+        "score": [
+          {
+            "selection": "2-0",
+            "probability": 12.0
+          },
+          {
+            "selection": "1-0",
+            "probability": 9.8
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.5
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401878903",
+      "home": "KV Kortrijk",
+      "away": "Cercle Brugge KSV",
+      "league": "Belgique",
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "date": "2026-12-26",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 49
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 81
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 60
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 11.7
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.6
+          },
+          {
+            "selection": "0-1",
+            "probability": 7.9
+          }
+        ]
+      }
+    },
+    {
       "match_id": "espn-401880038",
       "home": "Stevenage",
       "away": "Reading",
@@ -723,8 +968,8 @@
       "hour": "16:00",
       "markets": {
         "1x2": {
-          "selection": "1",
-          "probability": 35
+          "selection": "2",
+          "probability": 45
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -732,20 +977,20 @@
         },
         "btts": {
           "selection": "Oui",
-          "probability": 49
+          "probability": 48
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 14.2
+            "probability": 13.8
+          },
+          {
+            "selection": "0-1",
+            "probability": 11.8
           },
           {
             "selection": "0-0",
             "probability": 10.3
-          },
-          {
-            "selection": "0-1",
-            "probability": 10.0
           }
         ]
       }
@@ -761,28 +1006,28 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 42
+          "probability": 48
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 80
+          "probability": 78
         },
         "btts": {
           "selection": "Oui",
-          "probability": 60
+          "probability": 56
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 12.4
+            "probability": 12.5
           },
           {
             "selection": "1-2",
-            "probability": 9.0
+            "probability": 9.5
           },
           {
-            "selection": "2-1",
-            "probability": 7.7
+            "selection": "0-1",
+            "probability": 9.2
           }
         ]
       }
@@ -798,28 +1043,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 59
+          "probability": 55
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 79
+          "probability": 77
         },
         "btts": {
           "selection": "Oui",
-          "probability": 54
+          "probability": 52
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 11.1
+            "probability": 12.1
+          },
+          {
+            "selection": "1-0",
+            "probability": 10.5
           },
           {
             "selection": "2-0",
-            "probability": 10.4
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.9
+            "probability": 10.0
           }
         ]
       }
@@ -839,24 +1084,24 @@
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 71
+          "probability": 69
         },
         "btts": {
           "selection": "Oui",
-          "probability": 49
+          "probability": 48
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 13.7
+            "probability": 13.9
           },
           {
             "selection": "1-0",
-            "probability": 11.4
+            "probability": 12.0
           },
           {
             "selection": "0-0",
-            "probability": 9.8
+            "probability": 10.6
           }
         ]
       }
@@ -872,28 +1117,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 41
+          "probability": 36
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 78
+          "probability": 74
         },
         "btts": {
           "selection": "Oui",
-          "probability": 58
+          "probability": 53
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 12.7
-          },
-          {
-            "selection": "2-1",
-            "probability": 8.9
+            "probability": 13.7
           },
           {
             "selection": "1-0",
-            "probability": 8.0
+            "probability": 9.0
+          },
+          {
+            "selection": "0-1",
+            "probability": 8.7
           }
         ]
       }
@@ -909,28 +1154,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 56
+          "probability": 46
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 78
+          "probability": 76
         },
         "btts": {
           "selection": "Oui",
-          "probability": 54
+          "probability": 55
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 11.7
+            "probability": 12.9
           },
           {
             "selection": "1-0",
-            "probability": 10.0
+            "probability": 9.5
           },
           {
-            "selection": "2-0",
-            "probability": 9.9
+            "selection": "2-1",
+            "probability": 9.3
           }
         ]
       }
@@ -946,28 +1191,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 71
+          "probability": 65
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 88
+          "probability": 86
         },
         "btts": {
           "selection": "Oui",
-          "probability": 60
+          "probability": 59
         },
         "score": [
           {
             "selection": "2-1",
-            "probability": 9.2
+            "probability": 9.7
           },
           {
             "selection": "2-0",
-            "probability": 9.0
+            "probability": 9.2
           },
           {
-            "selection": "3-1",
-            "probability": 8.0
+            "selection": "1-1",
+            "probability": 9.0
           }
         ]
       }
@@ -983,28 +1228,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 57
+          "probability": 49
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 73
+          "probability": 69
         },
         "btts": {
           "selection": "Oui",
-          "probability": 48
+          "probability": 46
         },
         "score": [
           {
-            "selection": "1-0",
-            "probability": 12.4
-          },
-          {
             "selection": "1-1",
-            "probability": 12.1
+            "probability": 13.4
           },
           {
-            "selection": "2-0",
-            "probability": 11.4
+            "selection": "1-0",
+            "probability": 12.8
+          },
+          {
+            "selection": "0-0",
+            "probability": 10.5
           }
         ]
       }
@@ -1020,28 +1265,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 69
+          "probability": 68
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 81
+          "probability": 79
         },
         "btts": {
           "selection": "Oui",
-          "probability": 50
+          "probability": 48
         },
         "score": [
           {
             "selection": "2-0",
-            "probability": 11.9
+            "probability": 12.4
           },
           {
             "selection": "1-0",
-            "probability": 10.1
+            "probability": 11.0
           },
           {
-            "selection": "2-1",
-            "probability": 9.6
+            "selection": "1-1",
+            "probability": 9.8
           }
         ]
       }
@@ -1057,28 +1302,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 43
+          "probability": 38
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 73
+          "probability": 69
         },
         "btts": {
           "selection": "Oui",
-          "probability": 52
+          "probability": 49
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 13.6
+            "probability": 14.2
           },
           {
             "selection": "1-0",
-            "probability": 10.3
+            "probability": 10.6
           },
           {
             "selection": "0-0",
-            "probability": 9.1
+            "probability": 10.4
           }
         ]
       }
@@ -1094,28 +1339,28 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 41
+          "probability": 39
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 81
+          "probability": 82
         },
         "btts": {
           "selection": "Oui",
-          "probability": 61
+          "probability": 62
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 12.2
+            "probability": 11.9
           },
           {
             "selection": "1-2",
-            "probability": 8.9
+            "probability": 8.6
           },
           {
             "selection": "2-1",
-            "probability": 7.9
+            "probability": 8.2
           }
         ]
       }
@@ -1131,11 +1376,344 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 36
+          "probability": 39
         },
         "goals": {
           "selection": "-2,5 buts",
-          "probability": 66
+          "probability": 67
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 41
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 14.4
+          },
+          {
+            "selection": "0-0",
+            "probability": 14.4
+          },
+          {
+            "selection": "0-1",
+            "probability": 13.8
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880689",
+      "home": "Tranmere Rovers",
+      "away": "Accrington Stanley",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "date": "2026-12-26",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 47
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 78
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 57
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.5
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.5
+          },
+          {
+            "selection": "1-0",
+            "probability": 8.8
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880690",
+      "home": "Shrewsbury Town",
+      "away": "Swindon Town",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "date": "2026-12-26",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 49
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 76
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 54
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.7
+          },
+          {
+            "selection": "1-0",
+            "probability": 10.0
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.5
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880691",
+      "home": "Salford City",
+      "away": "Grimsby Town",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "date": "2026-12-26",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 42
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 75
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 54
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.3
+          },
+          {
+            "selection": "1-0",
+            "probability": 9.4
+          },
+          {
+            "selection": "2-1",
+            "probability": 8.9
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880692",
+      "home": "Rotherham United",
+      "away": "Rochdale",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "date": "2026-12-26",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 41
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 84
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 65
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 11.2
+          },
+          {
+            "selection": "2-1",
+            "probability": 8.7
+          },
+          {
+            "selection": "1-2",
+            "probability": 7.9
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880693",
+      "home": "Oldham Athletic",
+      "away": "York City",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "date": "2026-12-26",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 44
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 79
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 58
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.5
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.2
+          },
+          {
+            "selection": "0-1",
+            "probability": 8.3
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880694",
+      "home": "Fleetwood Town",
+      "away": "Crewe Alexandra",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "date": "2026-12-26",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 53
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 74
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 50
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.7
+          },
+          {
+            "selection": "1-0",
+            "probability": 11.5
+          },
+          {
+            "selection": "2-0",
+            "probability": 10.2
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880695",
+      "home": "Exeter City",
+      "away": "Newport County",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "date": "2026-12-26",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 42
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 65
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 44
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 14.3
+          },
+          {
+            "selection": "1-0",
+            "probability": 13.0
+          },
+          {
+            "selection": "0-0",
+            "probability": 12.5
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880696",
+      "home": "Crawley Town",
+      "away": "Gillingham",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "date": "2026-12-26",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 41
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 76
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 56
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.2
+          },
+          {
+            "selection": "1-2",
+            "probability": 8.8
+          },
+          {
+            "selection": "0-1",
+            "probability": 8.8
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880697",
+      "home": "Chesterfield",
+      "away": "Northampton Town",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "date": "2026-12-26",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 57
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 68
         },
         "btts": {
           "selection": "Oui",
@@ -1143,16 +1721,164 @@
         },
         "score": [
           {
-            "selection": "1-1",
-            "probability": 14.6
+            "selection": "1-0",
+            "probability": 14.9
           },
           {
-            "selection": "0-0",
-            "probability": 14.0
+            "selection": "2-0",
+            "probability": 12.6
+          },
+          {
+            "selection": "1-1",
+            "probability": 12.2
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880698",
+      "home": "Cheltenham Town",
+      "away": "Port Vale",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "date": "2026-12-26",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 38
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 87
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 68
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 10.2
+          },
+          {
+            "selection": "1-2",
+            "probability": 8.2
+          },
+          {
+            "selection": "2-1",
+            "probability": 8.1
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880699",
+      "home": "Bristol Rovers",
+      "away": "Walsall",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "date": "2026-12-26",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 48
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 69
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 46
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.5
           },
           {
             "selection": "0-1",
-            "probability": 12.7
+            "probability": 12.9
+          },
+          {
+            "selection": "0-0",
+            "probability": 10.7
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880700",
+      "home": "Barnet",
+      "away": "Colchester United",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "date": "2026-12-26",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 62
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 75
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 47
+        },
+        "score": [
+          {
+            "selection": "1-0",
+            "probability": 12.5
+          },
+          {
+            "selection": "2-0",
+            "probability": 12.3
+          },
+          {
+            "selection": "1-1",
+            "probability": 11.3
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401878902",
+      "home": "OH Leuven",
+      "away": "KVC Westerlo",
+      "league": "Belgique",
+      "kickoff_utc": "2026-12-26T17:15:00+00:00",
+      "date": "2026-12-26",
+      "hour": "18:15",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 47
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 85
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 65
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 10.8
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.2
+          },
+          {
+            "selection": "1-2",
+            "probability": 7.2
           }
         ]
       }
@@ -1191,6 +1917,122 @@
             "selection": "0-0",
             "probability": 11.5
           }
+        ],
+        "scorer": {
+          "selection": "Oliver McBurnie",
+          "probability": 32,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": "espn-401878298",
+      "home": "Kilmarnock",
+      "away": "Rangers",
+      "league": "Premiership écossaise",
+      "kickoff_utc": "2026-12-26T17:45:00+00:00",
+      "date": "2026-12-26",
+      "hour": "18:45",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 60
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 81
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 56
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 10.7
+          },
+          {
+            "selection": "1-2",
+            "probability": 10.0
+          },
+          {
+            "selection": "0-2",
+            "probability": 9.9
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401878898",
+      "home": "Standard Liege",
+      "away": "Union St.-Gilloise",
+      "league": "Belgique",
+      "kickoff_utc": "2026-12-26T19:45:00+00:00",
+      "date": "2026-12-26",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 62
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 86
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 61
+        },
+        "score": [
+          {
+            "selection": "1-2",
+            "probability": 9.7
+          },
+          {
+            "selection": "1-1",
+            "probability": 9.3
+          },
+          {
+            "selection": "0-2",
+            "probability": 8.7
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401878899",
+      "home": "RAAL La Louvière",
+      "away": "Waasland-Beveren",
+      "league": "Belgique",
+      "kickoff_utc": "2026-12-26T19:45:00+00:00",
+      "date": "2026-12-26",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 39
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 81
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 61
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.1
+          },
+          {
+            "selection": "2-1",
+            "probability": 8.6
+          },
+          {
+            "selection": "1-2",
+            "probability": 8.2
+          }
         ]
       }
     },
@@ -1228,6 +2070,85 @@
             "selection": "1-2",
             "probability": 8.3
           }
+        ],
+        "scorer": {
+          "selection": "Erling Haaland",
+          "probability": 45,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": "espn-401878299",
+      "home": "Heart of Midlothian",
+      "away": "Hibernian",
+      "league": "Premiership écossaise",
+      "kickoff_utc": "2026-12-27T12:00:00+00:00",
+      "date": "2026-12-27",
+      "hour": "13:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 74
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 92
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 66
+        },
+        "score": [
+          {
+            "selection": "3-1",
+            "probability": 8.1
+          },
+          {
+            "selection": "2-1",
+            "probability": 8.1
+          },
+          {
+            "selection": "3-0",
+            "probability": 7.0
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401878901",
+      "home": "Anderlecht",
+      "away": "Sint-Truidense",
+      "league": "Belgique",
+      "kickoff_utc": "2026-12-27T12:30:00+00:00",
+      "date": "2026-12-27",
+      "hour": "13:30",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 55
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 83
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 60
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 10.8
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.8
+          },
+          {
+            "selection": "2-0",
+            "probability": 8.4
+          }
         ]
       }
     },
@@ -1264,6 +2185,48 @@
           {
             "selection": "2-2",
             "probability": 6.9
+          }
+        ],
+        "scorer": {
+          "selection": "João Pedro",
+          "probability": 44,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": "espn-401878905",
+      "home": "Racing Genk",
+      "away": "Lommel SK",
+      "league": "Belgique",
+      "kickoff_utc": "2026-12-27T15:00:00+00:00",
+      "date": "2026-12-27",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 48
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 82
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 61
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 11.5
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.5
+          },
+          {
+            "selection": "1-0",
+            "probability": 7.4
           }
         ]
       }
@@ -1344,6 +2307,85 @@
             "selection": "2-1",
             "probability": 8.3
           }
+        ],
+        "scorer": {
+          "selection": "Liam Delap",
+          "probability": 36,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": "espn-401878904",
+      "home": "KAA Gent",
+      "away": "Antwerp",
+      "league": "Belgique",
+      "kickoff_utc": "2026-12-27T17:30:00+00:00",
+      "date": "2026-12-27",
+      "hour": "18:30",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 55
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 82
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 60
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 10.9
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.8
+          },
+          {
+            "selection": "2-0",
+            "probability": 8.5
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401878900",
+      "home": "KV Mechelen",
+      "away": "Zulte-Waregem",
+      "league": "Belgique",
+      "kickoff_utc": "2026-12-27T18:15:00+00:00",
+      "date": "2026-12-27",
+      "hour": "19:15",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 50
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 86
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 66
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 10.2
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.3
+          },
+          {
+            "selection": "2-1",
+            "probability": 6.7
+          }
         ]
       }
     },
@@ -1381,7 +2423,12 @@
             "selection": "0-2",
             "probability": 8.6
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Bukayo Saka",
+          "probability": 35,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -1628,7 +2675,12 @@
             "selection": "1-0",
             "probability": 12.4
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Dominic Calvert-Lewin",
+          "probability": 30,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -1665,7 +2717,12 @@
             "selection": "0-0",
             "probability": 12.0
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Pascal Groß",
+          "probability": 21,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2047,6 +3104,857 @@
       }
     },
     {
+      "match_id": "espn-401880027",
+      "home": "Wycombe Wanderers",
+      "away": "Stevenage",
+      "league": "League One",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 35
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 66
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 46
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 14.5
+          },
+          {
+            "selection": "0-0",
+            "probability": 12.1
+          },
+          {
+            "selection": "0-1",
+            "probability": 11.2
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880028",
+      "home": "Wigan Athletic",
+      "away": "Notts County",
+      "league": "League One",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 43
+        },
+        "goals": {
+          "selection": "-2,5 buts",
+          "probability": 67
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 41
+        },
+        "score": [
+          {
+            "selection": "0-1",
+            "probability": 14.5
+          },
+          {
+            "selection": "1-1",
+            "probability": 14.2
+          },
+          {
+            "selection": "0-0",
+            "probability": 14.1
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880029",
+      "home": "Stockport County",
+      "away": "Huddersfield Town",
+      "league": "League One",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 39
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 75
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 55
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.4
+          },
+          {
+            "selection": "1-0",
+            "probability": 8.8
+          },
+          {
+            "selection": "2-1",
+            "probability": 8.6
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880030",
+      "home": "Sheffield Wednesday",
+      "away": "Mansfield Town",
+      "league": "League One",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 41
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 73
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 52
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.6
+          },
+          {
+            "selection": "1-0",
+            "probability": 9.9
+          },
+          {
+            "selection": "0-0",
+            "probability": 8.8
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880031",
+      "home": "Plymouth Argyle",
+      "away": "Milton Keynes Dons",
+      "league": "League One",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 44
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 80
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 60
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.2
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.2
+          },
+          {
+            "selection": "0-1",
+            "probability": 7.7
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880032",
+      "home": "Leyton Orient",
+      "away": "Leicester City",
+      "league": "League One",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 41
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 71
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 50
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.9
+          },
+          {
+            "selection": "1-0",
+            "probability": 10.8
+          },
+          {
+            "selection": "0-0",
+            "probability": 9.9
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880033",
+      "home": "Cambridge United",
+      "away": "Doncaster Rovers",
+      "league": "League One",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 40
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 77
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 56
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.1
+          },
+          {
+            "selection": "2-1",
+            "probability": 8.8
+          },
+          {
+            "selection": "1-0",
+            "probability": 8.5
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880034",
+      "home": "Bromley",
+      "away": "Oxford United",
+      "league": "League One",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 67
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 79
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 49
+        },
+        "score": [
+          {
+            "selection": "0-2",
+            "probability": 12.1
+          },
+          {
+            "selection": "0-1",
+            "probability": 10.8
+          },
+          {
+            "selection": "1-1",
+            "probability": 9.9
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880035",
+      "home": "Blackpool",
+      "away": "Bradford City",
+      "league": "League One",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 52
+        },
+        "goals": {
+          "selection": "-2,5 buts",
+          "probability": 66
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 38
+        },
+        "score": [
+          {
+            "selection": "0-1",
+            "probability": 16.5
+          },
+          {
+            "selection": "0-0",
+            "probability": 13.8
+          },
+          {
+            "selection": "1-1",
+            "probability": 13.1
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880036",
+      "home": "Barnsley",
+      "away": "Burton Albion",
+      "league": "League One",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 46
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 84
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 64
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 11.0
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.2
+          },
+          {
+            "selection": "2-1",
+            "probability": 7.2
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880037",
+      "home": "AFC Wimbledon",
+      "away": "Luton Town",
+      "league": "League One",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 51
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 76
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 53
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.5
+          },
+          {
+            "selection": "0-1",
+            "probability": 10.3
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.6
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880677",
+      "home": "York City",
+      "away": "Fleetwood Town",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 42
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 75
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 55
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.2
+          },
+          {
+            "selection": "1-0",
+            "probability": 9.2
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.0
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880678",
+      "home": "Walsall",
+      "away": "Chesterfield",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 45
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 75
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 53
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.2
+          },
+          {
+            "selection": "1-0",
+            "probability": 9.9
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.2
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880679",
+      "home": "Swindon Town",
+      "away": "Exeter City",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 40
+        },
+        "goals": {
+          "selection": "-2,5 buts",
+          "probability": 75
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 34
+        },
+        "score": [
+          {
+            "selection": "0-0",
+            "probability": 18.5
+          },
+          {
+            "selection": "0-1",
+            "probability": 16.7
+          },
+          {
+            "selection": "1-1",
+            "probability": 14.0
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880680",
+      "home": "Rochdale",
+      "away": "Salford City",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 39
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 78
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 57
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.9
+          },
+          {
+            "selection": "1-2",
+            "probability": 8.6
+          },
+          {
+            "selection": "0-1",
+            "probability": 8.0
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880681",
+      "home": "Port Vale",
+      "away": "Bristol Rovers",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 64
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 79
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 51
+        },
+        "score": [
+          {
+            "selection": "2-0",
+            "probability": 11.5
+          },
+          {
+            "selection": "1-0",
+            "probability": 10.6
+          },
+          {
+            "selection": "1-1",
+            "probability": 10.5
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880682",
+      "home": "Northampton Town",
+      "away": "Cheltenham Town",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 36
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 71
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 51
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 14.0
+          },
+          {
+            "selection": "0-1",
+            "probability": 9.7
+          },
+          {
+            "selection": "0-0",
+            "probability": 9.6
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880683",
+      "home": "Newport County",
+      "away": "Shrewsbury Town",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 61
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 87
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 63
+        },
+        "score": [
+          {
+            "selection": "2-1",
+            "probability": 9.6
+          },
+          {
+            "selection": "1-1",
+            "probability": 9.2
+          },
+          {
+            "selection": "2-0",
+            "probability": 8.0
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880684",
+      "home": "Grimsby Town",
+      "away": "Oldham Athletic",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 58
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 74
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 48
+        },
+        "score": [
+          {
+            "selection": "1-0",
+            "probability": 12.1
+          },
+          {
+            "selection": "1-1",
+            "probability": 11.8
+          },
+          {
+            "selection": "2-0",
+            "probability": 11.4
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880685",
+      "home": "Gillingham",
+      "away": "Barnet",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 40
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 77
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 56
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.1
+          },
+          {
+            "selection": "1-2",
+            "probability": 8.8
+          },
+          {
+            "selection": "0-1",
+            "probability": 8.5
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880686",
+      "home": "Crewe Alexandra",
+      "away": "Tranmere Rovers",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 40
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 81
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 61
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.1
+          },
+          {
+            "selection": "1-2",
+            "probability": 8.8
+          },
+          {
+            "selection": "2-1",
+            "probability": 8.0
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880687",
+      "home": "Colchester United",
+      "away": "Crawley Town",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 47
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 71
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 49
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.5
+          },
+          {
+            "selection": "1-0",
+            "probability": 11.9
+          },
+          {
+            "selection": "0-0",
+            "probability": 9.9
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880688",
+      "home": "Accrington Stanley",
+      "away": "Rotherham United",
+      "league": "League Two",
+      "kickoff_utc": "2026-12-29T19:45:00+00:00",
+      "date": "2026-12-29",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 63
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 84
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 59
+        },
+        "score": [
+          {
+            "selection": "2-1",
+            "probability": 9.9
+          },
+          {
+            "selection": "1-1",
+            "probability": 9.7
+          },
+          {
+            "selection": "2-0",
+            "probability": 9.3
+          }
+        ]
+      }
+    },
+    {
       "match_id": 562045,
       "home": "Birmingham City FC",
       "away": "Cardiff City FC",
@@ -2089,6 +3997,43 @@
       }
     },
     {
+      "match_id": "espn-401880026",
+      "home": "Reading",
+      "away": "Peterborough United",
+      "league": "League One",
+      "kickoff_utc": "2026-12-29T20:00:00+00:00",
+      "date": "2026-12-29",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 68
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 84
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 55
+        },
+        "score": [
+          {
+            "selection": "2-0",
+            "probability": 10.5
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.7
+          },
+          {
+            "selection": "1-1",
+            "probability": 9.0
+          }
+        ]
+      }
+    },
+    {
       "match_id": 560720,
       "home": "Everton FC",
       "away": "Manchester City FC",
@@ -2122,7 +4067,12 @@
             "selection": "0-1",
             "probability": 7.9
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Erling Haaland",
+          "probability": 47,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2243,7 +4193,12 @@
             "selection": "0-2",
             "probability": 10.2
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Bukayo Saka",
+          "probability": 26,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2280,7 +4235,12 @@
             "selection": "0-2",
             "probability": 9.2
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Keane Lewis-Potter",
+          "probability": 28,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2317,7 +4277,12 @@
             "selection": "2-1",
             "probability": 9.5
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Harvey Barnes",
+          "probability": 36,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2354,7 +4319,12 @@
             "selection": "1-0",
             "probability": 8.0
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Bruno Fernandes",
+          "probability": 38,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2390,6 +4360,233 @@
           {
             "selection": "2-1",
             "probability": 7.4
+          }
+        ],
+        "scorer": {
+          "selection": "Jean-Philippe Mateta",
+          "probability": 41,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": "espn-401878291",
+      "home": "St Johnstone",
+      "away": "Heart of Midlothian",
+      "league": "Premiership écossaise",
+      "kickoff_utc": "2026-12-30T19:45:00+00:00",
+      "date": "2026-12-30",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 61
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 96
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 80
+        },
+        "score": [
+          {
+            "selection": "1-2",
+            "probability": 6.6
+          },
+          {
+            "selection": "1-3",
+            "probability": 6.6
+          },
+          {
+            "selection": "2-2",
+            "probability": 6.0
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401878292",
+      "home": "Rangers",
+      "away": "Dundee",
+      "league": "Premiership écossaise",
+      "kickoff_utc": "2026-12-30T19:45:00+00:00",
+      "date": "2026-12-30",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 78
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 84
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 46
+        },
+        "score": [
+          {
+            "selection": "2-0",
+            "probability": 12.8
+          },
+          {
+            "selection": "3-0",
+            "probability": 11.2
+          },
+          {
+            "selection": "1-0",
+            "probability": 9.3
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401878293",
+      "home": "Kilmarnock",
+      "away": "Falkirk",
+      "league": "Premiership écossaise",
+      "kickoff_utc": "2026-12-30T19:45:00+00:00",
+      "date": "2026-12-30",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 36
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 72
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 52
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.9
+          },
+          {
+            "selection": "1-0",
+            "probability": 9.3
+          },
+          {
+            "selection": "0-0",
+            "probability": 9.3
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401878294",
+      "home": "Hibernian",
+      "away": "St Mirren",
+      "league": "Premiership écossaise",
+      "kickoff_utc": "2026-12-30T19:45:00+00:00",
+      "date": "2026-12-30",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 48
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 83
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 63
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 11.1
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.4
+          },
+          {
+            "selection": "2-0",
+            "probability": 7.0
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401878295",
+      "home": "Dundee United",
+      "away": "Celtic",
+      "league": "Premiership écossaise",
+      "kickoff_utc": "2026-12-30T19:45:00+00:00",
+      "date": "2026-12-30",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 65
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 86
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 59
+        },
+        "score": [
+          {
+            "selection": "1-2",
+            "probability": 9.7
+          },
+          {
+            "selection": "0-2",
+            "probability": 9.2
+          },
+          {
+            "selection": "1-1",
+            "probability": 9.2
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401878296",
+      "home": "Aberdeen",
+      "away": "Motherwell",
+      "league": "Premiership écossaise",
+      "kickoff_utc": "2026-12-30T19:45:00+00:00",
+      "date": "2026-12-30",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 38
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 69
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 49
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 14.2
+          },
+          {
+            "selection": "0-1",
+            "probability": 10.6
+          },
+          {
+            "selection": "0-0",
+            "probability": 10.5
           }
         ]
       }
@@ -2428,7 +4625,12 @@
             "selection": "1-0",
             "probability": 8.2
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Nicolas Jackson",
+          "probability": 34,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2465,7 +4667,12 @@
             "selection": "2-2",
             "probability": 7.0
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "João Pedro",
+          "probability": 44,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2508,6 +4715,709 @@
           "probability": 39,
           "conditional_on_playing": true
         }
+      }
+    },
+    {
+      "match_id": "espn-401880014",
+      "home": "Wycombe Wanderers",
+      "away": "Leicester City",
+      "league": "League One",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 39
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 81
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 61
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.2
+          },
+          {
+            "selection": "1-2",
+            "probability": 8.6
+          },
+          {
+            "selection": "2-1",
+            "probability": 8.2
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880015",
+      "home": "Wigan Athletic",
+      "away": "Bradford City",
+      "league": "League One",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 42
+        },
+        "goals": {
+          "selection": "-2,5 buts",
+          "probability": 68
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 40
+        },
+        "score": [
+          {
+            "selection": "0-1",
+            "probability": 14.8
+          },
+          {
+            "selection": "0-0",
+            "probability": 14.7
+          },
+          {
+            "selection": "1-1",
+            "probability": 14.2
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880017",
+      "home": "Sheffield Wednesday",
+      "away": "Huddersfield Town",
+      "league": "League One",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 53
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 79
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 56
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 11.8
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.8
+          },
+          {
+            "selection": "0-1",
+            "probability": 9.1
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880018",
+      "home": "Reading",
+      "away": "Milton Keynes Dons",
+      "league": "League One",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 48
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 86
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 66
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 10.2
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.2
+          },
+          {
+            "selection": "1-2",
+            "probability": 6.9
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880020",
+      "home": "Leyton Orient",
+      "away": "Oxford United",
+      "league": "League One",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 41
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 68
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 47
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 14.1
+          },
+          {
+            "selection": "0-1",
+            "probability": 11.7
+          },
+          {
+            "selection": "0-0",
+            "probability": 11.0
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880022",
+      "home": "Bromley",
+      "away": "Stevenage",
+      "league": "League One",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 50
+        },
+        "goals": {
+          "selection": "-2,5 buts",
+          "probability": 65
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 40
+        },
+        "score": [
+          {
+            "selection": "0-1",
+            "probability": 15.4
+          },
+          {
+            "selection": "1-1",
+            "probability": 13.4
+          },
+          {
+            "selection": "0-0",
+            "probability": 13.1
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880023",
+      "home": "Blackpool",
+      "away": "Doncaster Rovers",
+      "league": "League One",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 45
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 69
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 48
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.8
+          },
+          {
+            "selection": "0-1",
+            "probability": 11.9
+          },
+          {
+            "selection": "0-0",
+            "probability": 10.4
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880024",
+      "home": "Barnsley",
+      "away": "Notts County",
+      "league": "League One",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 58
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 71
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 45
+        },
+        "score": [
+          {
+            "selection": "0-1",
+            "probability": 13.6
+          },
+          {
+            "selection": "0-2",
+            "probability": 12.1
+          },
+          {
+            "selection": "1-1",
+            "probability": 12.1
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880025",
+      "home": "AFC Wimbledon",
+      "away": "Peterborough United",
+      "league": "League One",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 38
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 64
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 44
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 14.5
+          },
+          {
+            "selection": "0-0",
+            "probability": 13.0
+          },
+          {
+            "selection": "1-0",
+            "probability": 12.5
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880665",
+      "home": "York City",
+      "away": "Salford City",
+      "league": "League Two",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 46
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 82
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 61
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 11.6
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.4
+          },
+          {
+            "selection": "1-0",
+            "probability": 7.2
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880666",
+      "home": "Walsall",
+      "away": "Cheltenham Town",
+      "league": "League Two",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 57
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 82
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 59
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 10.8
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.9
+          },
+          {
+            "selection": "2-0",
+            "probability": 8.8
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880667",
+      "home": "Swindon Town",
+      "away": "Crawley Town",
+      "league": "League Two",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 38
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 67
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 47
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 14.3
+          },
+          {
+            "selection": "1-0",
+            "probability": 11.5
+          },
+          {
+            "selection": "0-0",
+            "probability": 11.5
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880668",
+      "home": "Rochdale",
+      "away": "Chesterfield",
+      "league": "League Two",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 41
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 81
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 61
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.1
+          },
+          {
+            "selection": "1-2",
+            "probability": 8.9
+          },
+          {
+            "selection": "2-1",
+            "probability": 7.8
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880669",
+      "home": "Port Vale",
+      "away": "Fleetwood Town",
+      "league": "League Two",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 41
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 71
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 51
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.8
+          },
+          {
+            "selection": "1-0",
+            "probability": 10.6
+          },
+          {
+            "selection": "0-0",
+            "probability": 9.6
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880671",
+      "home": "Newport County",
+      "away": "Barnet",
+      "league": "League Two",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 39
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 79
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 59
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.6
+          },
+          {
+            "selection": "1-2",
+            "probability": 8.7
+          },
+          {
+            "selection": "2-1",
+            "probability": 8.0
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880672",
+      "home": "Grimsby Town",
+      "away": "Tranmere Rovers",
+      "league": "League Two",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 42
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 78
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 57
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.8
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.0
+          },
+          {
+            "selection": "1-0",
+            "probability": 8.5
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880674",
+      "home": "Crewe Alexandra",
+      "away": "Oldham Athletic",
+      "league": "League Two",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 51
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 76
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 54
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.5
+          },
+          {
+            "selection": "1-0",
+            "probability": 10.1
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.6
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880675",
+      "home": "Colchester United",
+      "away": "Rotherham United",
+      "league": "League Two",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 45
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 74
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 53
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.2
+          },
+          {
+            "selection": "1-0",
+            "probability": 10.1
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.2
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880676",
+      "home": "Accrington Stanley",
+      "away": "Shrewsbury Town",
+      "league": "League Two",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 66
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 87
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 62
+        },
+        "score": [
+          {
+            "selection": "2-1",
+            "probability": 9.5
+          },
+          {
+            "selection": "2-0",
+            "probability": 8.6
+          },
+          {
+            "selection": "1-1",
+            "probability": 8.5
+          }
+        ]
       }
     }
   ]
