@@ -4,14 +4,14 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-26T09:53:51.998439+00:00",
-  "expires_at_utc": "2026-12-26T13:53:51.998439+00:00",
+  "captured_at_utc": "2026-12-26T13:09:02.710875+00:00",
+  "expires_at_utc": "2026-12-26T17:09:02.710875+00:00",
   "revision": "bc367c6ca688be7a7a3fa5fc25bc06a1a495a4cf",
   "model_coverage": {
     "status": "available",
     "days_covered": 7,
     "finished_matches": 64,
-    "domestic_predictions": 64,
+    "domestic_predictions": 61,
     "with_recent_form": 0,
     "with_elo": 0,
     "with_form_both": 0,
@@ -22,169 +22,6 @@
     "lineups_verified": false
   },
   "matches": [
-    {
-      "match_id": 560702,
-      "home": "Aston Villa FC",
-      "away": "Leeds United FC",
-      "league": "Premier League",
-      "kickoff_utc": "2026-12-26T12:30:00+00:00",
-      "date": "2026-12-26",
-      "hour": "13:30",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 36
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 73
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 53
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 13.8
-          },
-          {
-            "selection": "1-0",
-            "probability": 9.1
-          },
-          {
-            "selection": "0-1",
-            "probability": 9.0
-          }
-        ],
-        "scorer": {
-          "selection": "Dominic Calvert-Lewin",
-          "probability": 36,
-          "conditional_on_playing": true
-        }
-      }
-    },
-    {
-      "match_id": 562025,
-      "home": "Bolton Wanderers FC",
-      "away": "Burnley FC",
-      "league": "Championship",
-      "kickoff_utc": "2026-12-26T12:30:00+00:00",
-      "date": "2026-12-26",
-      "hour": "13:30",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 51
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 88
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 69
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 9.2
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.0
-          },
-          {
-            "selection": "2-2",
-            "probability": 6.8
-          }
-        ],
-        "scorer": {
-          "selection": "Ruben Rodrigues",
-          "probability": 63,
-          "conditional_on_playing": true
-        }
-      }
-    },
-    {
-      "match_id": 562026,
-      "home": "Sheffield United FC",
-      "away": "Middlesbrough FC",
-      "league": "Championship",
-      "kickoff_utc": "2026-12-26T12:30:00+00:00",
-      "date": "2026-12-26",
-      "hour": "13:30",
-      "markets": {
-        "1x2": {
-          "selection": "2",
-          "probability": 37
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 77
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 56
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 13.1
-          },
-          {
-            "selection": "1-2",
-            "probability": 8.4
-          },
-          {
-            "selection": "2-1",
-            "probability": 8.2
-          }
-        ],
-        "scorer": {
-          "selection": "William Lankshear",
-          "probability": 65,
-          "conditional_on_playing": true
-        }
-      }
-    },
-    {
-      "match_id": "espn-401878906",
-      "home": "Club Brugge",
-      "away": "Royal Charleroi SC",
-      "league": "Belgique",
-      "kickoff_utc": "2026-12-26T12:30:00+00:00",
-      "date": "2026-12-26",
-      "hour": "13:30",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 58
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 88
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 66
-        },
-        "score": [
-          {
-            "selection": "2-1",
-            "probability": 9.5
-          },
-          {
-            "selection": "1-1",
-            "probability": 9.1
-          },
-          {
-            "selection": "2-0",
-            "probability": 7.3
-          }
-        ]
-      }
-    },
     {
       "match_id": 560705,
       "home": "Everton FC",
@@ -306,7 +143,7 @@
         ],
         "scorer": {
           "selection": "James Maddison",
-          "probability": 29,
+          "probability": 30,
           "conditional_on_playing": true
         }
       }
@@ -335,7 +172,7 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 10.4
+            "probability": 10.3
           },
           {
             "selection": "1-2",
@@ -1915,7 +1752,7 @@
           },
           {
             "selection": "0-0",
-            "probability": 11.5
+            "probability": 11.4
           }
         ],
         "scorer": {
@@ -2297,7 +2134,7 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 12.7
+            "probability": 12.6
           },
           {
             "selection": "1-2",
@@ -2652,7 +2489,7 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 35
+          "probability": 37
         },
         "goals": {
           "selection": "-2,5 buts",
@@ -2665,20 +2502,20 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 14.6
+            "probability": 14.5
           },
           {
             "selection": "0-0",
-            "probability": 13.9
+            "probability": 13.8
           },
           {
             "selection": "1-0",
-            "probability": 12.4
+            "probability": 12.9
           }
         ],
         "scorer": {
-          "selection": "Dominic Calvert-Lewin",
-          "probability": 30,
+          "selection": "Oliver McBurnie",
+          "probability": 29,
           "conditional_on_playing": true
         }
       }
@@ -4602,33 +4439,33 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 41
+          "probability": 42
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 78
+          "probability": 77
         },
         "btts": {
           "selection": "Oui",
-          "probability": 57
+          "probability": 56
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 12.9
+            "probability": 13.0
           },
           {
             "selection": "2-1",
-            "probability": 8.9
+            "probability": 9.0
           },
           {
             "selection": "1-0",
-            "probability": 8.2
+            "probability": 8.6
           }
         ],
         "scorer": {
           "selection": "Nicolas Jackson",
-          "probability": 34,
+          "probability": 36,
           "conditional_on_playing": true
         }
       }
@@ -5935,11 +5772,11 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 55
+          "probability": 53
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 68
+          "probability": 67
         },
         "btts": {
           "selection": "Oui",
@@ -5948,20 +5785,20 @@
         "score": [
           {
             "selection": "1-0",
-            "probability": 14.6
+            "probability": 14.4
           },
           {
             "selection": "1-1",
-            "probability": 12.6
+            "probability": 13.0
           },
           {
             "selection": "2-0",
-            "probability": 12.0
+            "probability": 11.4
           }
         ],
         "scorer": {
           "selection": "Dominic Calvert-Lewin",
-          "probability": 42,
+          "probability": 41,
           "conditional_on_playing": true
         }
       }
