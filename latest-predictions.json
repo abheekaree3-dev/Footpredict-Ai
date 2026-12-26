@@ -4,14 +4,14 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-25T21:52:38.280612+00:00",
-  "expires_at_utc": "2026-12-26T01:52:38.280612+00:00",
+  "captured_at_utc": "2026-12-26T01:23:56.206553+00:00",
+  "expires_at_utc": "2026-12-26T05:23:56.206553+00:00",
   "revision": "bc367c6ca688be7a7a3fa5fc25bc06a1a495a4cf",
   "model_coverage": {
     "status": "available",
     "days_covered": 7,
-    "finished_matches": 69,
-    "domestic_predictions": 51,
+    "finished_matches": 64,
+    "domestic_predictions": 64,
     "with_recent_form": 0,
     "with_elo": 0,
     "with_form_both": 0,
@@ -932,28 +932,28 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 49
+          "probability": 48
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 81
+          "probability": 79
         },
         "btts": {
           "selection": "Oui",
-          "probability": 60
+          "probability": 57
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 11.7
+            "probability": 12.3
           },
           {
             "selection": "1-2",
-            "probability": 9.6
+            "probability": 9.5
           },
           {
             "selection": "0-1",
-            "probability": 7.9
+            "probability": 8.8
           }
         ]
       }
@@ -1857,7 +1857,7 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 47
+          "probability": 45
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -1865,20 +1865,20 @@
         },
         "btts": {
           "selection": "Oui",
-          "probability": 65
+          "probability": 66
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 10.8
+            "probability": 10.5
           },
           {
             "selection": "2-1",
-            "probability": 9.2
+            "probability": 9.0
           },
           {
             "selection": "1-2",
-            "probability": 7.2
+            "probability": 7.3
           }
         ]
       }
@@ -4718,6 +4718,468 @@
       }
     },
     {
+      "match_id": 562059,
+      "home": "Millwall FC",
+      "away": "Wolverhampton Wanderers FC",
+      "league": "Championship",
+      "kickoff_utc": "2027-01-01T12:30:00+00:00",
+      "date": "2027-01-01",
+      "hour": "13:30",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 46
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 79
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 59
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.3
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.3
+          },
+          {
+            "selection": "0-1",
+            "probability": 8.1
+          }
+        ],
+        "scorer": {
+          "selection": "Fer López",
+          "probability": 59,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 562049,
+      "home": "Middlesbrough FC",
+      "away": "Preston North End FC",
+      "league": "Championship",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 68
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 82
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 51
+        },
+        "score": [
+          {
+            "selection": "2-0",
+            "probability": 11.7
+          },
+          {
+            "selection": "1-0",
+            "probability": 9.8
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.7
+          }
+        ],
+        "scorer": {
+          "selection": "William Lankshear",
+          "probability": 82,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 562050,
+      "home": "Southampton FC",
+      "away": "Cardiff City FC",
+      "league": "Championship",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 57
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 89
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 68
+        },
+        "score": [
+          {
+            "selection": "2-1",
+            "probability": 9.2
+          },
+          {
+            "selection": "1-1",
+            "probability": 8.6
+          },
+          {
+            "selection": "3-1",
+            "probability": 7.1
+          }
+        ],
+        "scorer": {
+          "selection": "Cyle Larin",
+          "probability": 67,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 562051,
+      "home": "Watford FC",
+      "away": "Queens Park Rangers FC",
+      "league": "Championship",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 45
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 73
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 52
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.4
+          },
+          {
+            "selection": "0-1",
+            "probability": 10.6
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.1
+          }
+        ],
+        "scorer": {
+          "selection": "Richard Kone",
+          "probability": 48,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 562053,
+      "home": "Derby County FC",
+      "away": "Blackburn Rovers FC",
+      "league": "Championship",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 41
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 75
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 55
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.3
+          },
+          {
+            "selection": "0-1",
+            "probability": 9.1
+          },
+          {
+            "selection": "1-2",
+            "probability": 8.8
+          }
+        ],
+        "scorer": {
+          "selection": "Andri Guðjohnsen",
+          "probability": 65,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 562054,
+      "home": "Birmingham City FC",
+      "away": "Portsmouth FC",
+      "league": "Championship",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 49
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 70
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 47
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.4
+          },
+          {
+            "selection": "1-0",
+            "probability": 12.7
+          },
+          {
+            "selection": "0-0",
+            "probability": 10.3
+          }
+        ],
+        "scorer": {
+          "selection": "August Priske",
+          "probability": 53,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 562055,
+      "home": "West Bromwich Albion FC",
+      "away": "Stoke City FC",
+      "league": "Championship",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 47
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 70
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 48
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.6
+          },
+          {
+            "selection": "1-0",
+            "probability": 12.2
+          },
+          {
+            "selection": "0-0",
+            "probability": 10.3
+          }
+        ],
+        "scorer": {
+          "selection": "Jimmy Morgan",
+          "probability": 47,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 562056,
+      "home": "Norwich City FC",
+      "away": "Lincoln City FC",
+      "league": "Championship",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 65
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 85
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 59
+        },
+        "score": [
+          {
+            "selection": "2-1",
+            "probability": 9.7
+          },
+          {
+            "selection": "2-0",
+            "probability": 9.4
+          },
+          {
+            "selection": "1-1",
+            "probability": 9.1
+          }
+        ],
+        "scorer": {
+          "selection": "Mathias Kvistgaarden",
+          "probability": 58,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 562057,
+      "home": "Swansea City AFC",
+      "away": "Charlton Athletic FC",
+      "league": "Championship",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 54
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 74
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 50
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.4
+          },
+          {
+            "selection": "1-0",
+            "probability": 11.5
+          },
+          {
+            "selection": "2-0",
+            "probability": 10.5
+          }
+        ],
+        "scorer": {
+          "selection": "Ji-sung Eom",
+          "probability": 50,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 562058,
+      "home": "Wrexham AFC",
+      "away": "Bolton Wanderers FC",
+      "league": "Championship",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 49
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 77
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 56
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.5
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.5
+          },
+          {
+            "selection": "1-0",
+            "probability": 9.3
+          }
+        ],
+        "scorer": {
+          "selection": "Kieffer Moore",
+          "probability": 51,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 562060,
+      "home": "Bristol City FC",
+      "away": "West Ham United FC",
+      "league": "Championship",
+      "kickoff_utc": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 59
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 82
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 58
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 10.5
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.9
+          },
+          {
+            "selection": "0-2",
+            "probability": 9.4
+          }
+        ],
+        "scorer": {
+          "selection": "Konstantinos Mavropanos",
+          "probability": 49,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
       "match_id": "espn-401880014",
       "home": "Wycombe Wanderers",
       "away": "Leicester City",
@@ -5416,6 +5878,423 @@
           {
             "selection": "1-1",
             "probability": 8.5
+          }
+        ]
+      }
+    },
+    {
+      "match_id": 562052,
+      "home": "Burnley FC",
+      "away": "Sheffield United FC",
+      "league": "Championship",
+      "kickoff_utc": "2027-01-01T17:30:00+00:00",
+      "date": "2027-01-01",
+      "hour": "18:30",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 45
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 81
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 61
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 11.8
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.3
+          },
+          {
+            "selection": "0-1",
+            "probability": 7.4
+          }
+        ],
+        "scorer": {
+          "selection": "Patrick Bamford",
+          "probability": 49,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 560724,
+      "home": "Leeds United FC",
+      "away": "Everton FC",
+      "league": "Premier League",
+      "kickoff_utc": "2027-01-01T20:00:00+00:00",
+      "date": "2027-01-01",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 55
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 68
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 43
+        },
+        "score": [
+          {
+            "selection": "1-0",
+            "probability": 14.6
+          },
+          {
+            "selection": "1-1",
+            "probability": 12.6
+          },
+          {
+            "selection": "2-0",
+            "probability": 12.0
+          }
+        ],
+        "scorer": {
+          "selection": "Dominic Calvert-Lewin",
+          "probability": 42,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": "espn-401878290",
+      "home": "Dundee",
+      "away": "Dundee United",
+      "league": "Premiership écossaise",
+      "kickoff_utc": "2027-01-02T12:30:00+00:00",
+      "date": "2027-01-02",
+      "hour": "13:30",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 39
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 78
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 58
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.8
+          },
+          {
+            "selection": "1-2",
+            "probability": 8.7
+          },
+          {
+            "selection": "2-1",
+            "probability": 8.0
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401878287",
+      "home": "Motherwell",
+      "away": "St Johnstone",
+      "league": "Premiership écossaise",
+      "kickoff_utc": "2027-01-02T15:00:00+00:00",
+      "date": "2027-01-02",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 47
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 84
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 64
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 11.1
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.3
+          },
+          {
+            "selection": "1-2",
+            "probability": 7.1
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401878288",
+      "home": "Heart of Midlothian",
+      "away": "Kilmarnock",
+      "league": "Premiership écossaise",
+      "kickoff_utc": "2027-01-02T15:00:00+00:00",
+      "date": "2027-01-02",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 74
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 93
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 67
+        },
+        "score": [
+          {
+            "selection": "3-1",
+            "probability": 8.1
+          },
+          {
+            "selection": "2-1",
+            "probability": 7.9
+          },
+          {
+            "selection": "3-0",
+            "probability": 6.7
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401878289",
+      "home": "Falkirk",
+      "away": "Hibernian",
+      "league": "Premiership écossaise",
+      "kickoff_utc": "2027-01-02T15:00:00+00:00",
+      "date": "2027-01-02",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 51
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 72
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 49
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.0
+          },
+          {
+            "selection": "1-0",
+            "probability": 11.8
+          },
+          {
+            "selection": "2-0",
+            "probability": 10.0
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880016",
+      "home": "Stockport County",
+      "away": "Burton Albion",
+      "league": "League One",
+      "kickoff_utc": "2027-01-02T15:00:00+00:00",
+      "date": "2027-01-02",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 62
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 82
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 56
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 10.3
+          },
+          {
+            "selection": "2-0",
+            "probability": 10.0
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.9
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880019",
+      "home": "Plymouth Argyle",
+      "away": "Luton Town",
+      "league": "League One",
+      "kickoff_utc": "2027-01-02T15:00:00+00:00",
+      "date": "2027-01-02",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 44
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 83
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 64
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 11.3
+          },
+          {
+            "selection": "1-2",
+            "probability": 9.1
+          },
+          {
+            "selection": "2-1",
+            "probability": 7.5
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880021",
+      "home": "Cambridge United",
+      "away": "Mansfield Town",
+      "league": "League One",
+      "kickoff_utc": "2027-01-02T15:00:00+00:00",
+      "date": "2027-01-02",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 44
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 77
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 56
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.9
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.1
+          },
+          {
+            "selection": "1-0",
+            "probability": 8.9
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880670",
+      "home": "Northampton Town",
+      "away": "Bristol Rovers",
+      "league": "League Two",
+      "kickoff_utc": "2027-01-02T15:00:00+00:00",
+      "date": "2027-01-02",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 42
+        },
+        "goals": {
+          "selection": "-2,5 buts",
+          "probability": 70
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 38
+        },
+        "score": [
+          {
+            "selection": "0-0",
+            "probability": 16.0
+          },
+          {
+            "selection": "1-0",
+            "probability": 15.6
+          },
+          {
+            "selection": "1-1",
+            "probability": 14.1
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401880673",
+      "home": "Gillingham",
+      "away": "Exeter City",
+      "league": "League Two",
+      "kickoff_utc": "2027-01-02T15:00:00+00:00",
+      "date": "2027-01-02",
+      "hour": "16:00",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 39
+        },
+        "goals": {
+          "selection": "-2,5 buts",
+          "probability": 66
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 42
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 14.5
+          },
+          {
+            "selection": "0-0",
+            "probability": 13.8
+          },
+          {
+            "selection": "1-0",
+            "probability": 13.2
           }
         ]
       }
