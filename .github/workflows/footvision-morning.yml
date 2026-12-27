@@ -102,6 +102,50 @@ jobs:
                       print('Preview retry:',type(error).__name__)
                       if attempt<3:time.sleep(10)
               raise RuntimeError('No fresh Telegram preview; no publication claim.')
+          def check_recap_ready(today, receipt):
+              import time
+              def match_id(value):
+                  if type(value) not in (int,str) or not str(value).strip():
+                      raise ValueError('Invalid archived fixture ID')
+                  return str(value).strip()
+              try:
+                  if receipt.get('date')!=today or not isinstance(receipt.get('picks'),list) or not 1<=len(receipt['picks'])<=10:
+                      raise ValueError('Invalid dated archive')
+                  required={match_id(p['id']) for p in receipt['picks']}
+              except (AttributeError,TypeError,KeyError,ValueError):
+                  print('Invalid recap archive; no claim.')
+                  return False
+              def remaining():
+                  current=datetime.datetime.now(PARIS)
+                  if current.date().isoformat()!=today or mode_at(current)!='recap':return 0
+                  midnight=datetime.datetime.combine(current.date()+datetime.timedelta(days=1),datetime.time(),tzinfo=PARIS)
+                  return (midnight-current).total_seconds()-35
+              deadline=time.monotonic()+max(0,min(90,remaining()))
+              def budget():return min(deadline-time.monotonic(),remaining())
+              for attempt in range(6):
+                  seconds=budget()
+                  if seconds<=0:break
+                  try:
+                      data=json.loads(get(SERVER+'/api/predictions',timeout=min(10,seconds)))
+                      if data.get('ready') is not True or data.get('errors') or data.get('model_coverage',{}).get('source_warnings'):
+                          raise ValueError('Snapshot unavailable')
+                      stamp=datetime.datetime.fromisoformat(data['generated_at_utc'])
+                      now=datetime.datetime.now(datetime.timezone.utc)
+                      if stamp.tzinfo is None or stamp.astimezone(PARIS).date().isoformat()!=today or not 0 <= (now-stamp).total_seconds() <= 1800:
+                          raise ValueError('Stale or wrong-date snapshot')
+                      rows=data.get('matches')
+                      if not isinstance(rows,list):raise ValueError('Missing fixtures')
+                      found={match_id(m['match_id']) for m in rows if isinstance(m,dict) and m.get('date')==today and m.get('match_id') is not None}
+                      if not required<=found:raise ValueError('Archived fixture missing')
+                      if budget()<=0:break
+                      print('Recap snapshot verified:',len(required),'archived fixtures')
+                      return True
+                  except (OSError,ValueError,TypeError,AttributeError,KeyError) as error:
+                      print('Recap readiness retry:',type(error).__name__)
+                  seconds=budget()
+                  if attempt<5 and seconds>0:time.sleep(min(10,seconds))
+              print('No fresh complete dated snapshot within recap window; no claim.')
+              return False
           def main():
               event=os.environ['GITHUB_EVENT_NAME']
               if event=='workflow_dispatch' and os.environ.get('SEND_TEST')=='true':
@@ -140,6 +184,7 @@ jobs:
               if not os.environ.get('TELEGRAM_BOT_TOKEN'):raise RuntimeError('Telegram secret not configured')
               if get(SERVER+'/health',timeout=100)!=b'ok; telegram=workflow-only':
                   raise RuntimeError('Render cutover not live; no send attempted')
+              if mode=='recap' and not check_recap_ready(today,receipt):return
               current=datetime.datetime.now(PARIS)
               if current.date().isoformat()!=today or mode_at(current)!=mode:
                   print('Publication window ended during checks; no claim.')
