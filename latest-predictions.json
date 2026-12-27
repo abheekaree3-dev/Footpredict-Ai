@@ -4,8 +4,8 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-27T09:55:45.161017+00:00",
-  "expires_at_utc": "2026-12-27T13:55:45.161017+00:00",
+  "captured_at_utc": "2026-12-27T13:11:43.675230+00:00",
+  "expires_at_utc": "2026-12-27T17:11:43.675230+00:00",
   "revision": "bc367c6ca688be7a7a3fa5fc25bc06a1a495a4cf",
   "model_coverage": {
     "status": "available",
@@ -19,6 +19,7 @@
       "FL1"
     ],
     "scorers_unavailable": [
+      "PPL",
       "PD"
     ],
     "source_warnings": [],
@@ -26,80 +27,6 @@
     "lineups_verified": false
   },
   "matches": [
-    {
-      "match_id": "espn-401878299",
-      "home": "Heart of Midlothian",
-      "away": "Hibernian",
-      "league": "Premiership écossaise",
-      "kickoff_utc": "2026-12-27T12:00:00+00:00",
-      "date": "2026-12-27",
-      "hour": "13:00",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 72
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 92
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 66
-        },
-        "score": [
-          {
-            "selection": "2-1",
-            "probability": 8.3
-          },
-          {
-            "selection": "3-1",
-            "probability": 8.1
-          },
-          {
-            "selection": "2-0",
-            "probability": 7.0
-          }
-        ]
-      }
-    },
-    {
-      "match_id": "espn-401878901",
-      "home": "Anderlecht",
-      "away": "Sint-Truidense",
-      "league": "Belgique",
-      "kickoff_utc": "2026-12-27T12:30:00+00:00",
-      "date": "2026-12-27",
-      "hour": "13:30",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 55
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 83
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 61
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 10.7
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.8
-          },
-          {
-            "selection": "2-0",
-            "probability": 8.3
-          }
-        ]
-      }
-    },
     {
       "match_id": 560706,
       "home": "Coventry City FC",
@@ -137,7 +64,7 @@
         ],
         "scorer": {
           "selection": "João Pedro",
-          "probability": 44,
+          "probability": 41,
           "conditional_on_playing": true
         }
       }
@@ -213,12 +140,7 @@
             "selection": "2-0",
             "probability": 10.1
           }
-        ],
-        "scorer": {
-          "selection": "Gonçalo Paciência",
-          "probability": 36,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -413,12 +335,7 @@
             "selection": "0-1",
             "probability": 8.6
           }
-        ],
-        "scorer": {
-          "selection": "Pau Victor Delgado",
-          "probability": 38,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -455,12 +372,7 @@
             "selection": "1-0",
             "probability": 14.4
           }
-        ],
-        "scorer": {
-          "selection": "Walace",
-          "probability": 30,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -497,12 +409,7 @@
             "selection": "2-1",
             "probability": 8.8
           }
-        ],
-        "scorer": {
-          "selection": "Borja Sainz",
-          "probability": 38,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -581,12 +488,7 @@
             "selection": "1-2",
             "probability": 9.2
           }
-        ],
-        "scorer": {
-          "selection": "Georgios Koutsias",
-          "probability": 36,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -2099,12 +2001,7 @@
             "selection": "3-1",
             "probability": 7.1
           }
-        ],
-        "scorer": {
-          "selection": "Vangelis Pavlidis",
-          "probability": 52,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -2618,7 +2515,7 @@
         ],
         "scorer": {
           "selection": "João Pedro",
-          "probability": 43,
+          "probability": 41,
           "conditional_on_playing": true
         }
       }
@@ -2657,12 +2554,7 @@
             "selection": "1-2",
             "probability": 9.3
           }
-        ],
-        "scorer": {
-          "selection": "Dawda Camara",
-          "probability": 39,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -4933,12 +4825,7 @@
             "selection": "2-1",
             "probability": 9.5
           }
-        ],
-        "scorer": {
-          "selection": "Luis Suárez",
-          "probability": 31,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
