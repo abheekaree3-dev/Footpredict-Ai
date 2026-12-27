@@ -4,14 +4,14 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-27T15:51:49.546046+00:00",
-  "expires_at_utc": "2026-12-27T19:51:49.546046+00:00",
+  "captured_at_utc": "2026-12-27T19:01:19.779306+00:00",
+  "expires_at_utc": "2026-12-27T23:01:19.779306+00:00",
   "revision": "bc367c6ca688be7a7a3fa5fc25bc06a1a495a4cf",
   "model_coverage": {
     "status": "available",
     "days_covered": 7,
     "finished_matches": 50,
-    "domestic_predictions": 60,
+    "domestic_predictions": 58,
     "with_recent_form": 0,
     "with_elo": 0,
     "with_form_both": 0,
@@ -19,171 +19,13 @@
       "FL1"
     ],
     "scorers_unavailable": [
-      "PD"
+      "PL"
     ],
     "source_warnings": [],
     "history_target_days": 56,
     "lineups_verified": false
   },
   "matches": [
-    {
-      "match_id": 560703,
-      "home": "Manchester United FC",
-      "away": "Nottingham Forest FC",
-      "league": "Premier League",
-      "kickoff_utc": "2026-12-27T16:30:00+00:00",
-      "date": "2026-12-27",
-      "hour": "17:30",
-      "markets": {
-        "1x2": {
-          "selection": "2",
-          "probability": 37
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 79
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 59
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 12.6
-          },
-          {
-            "selection": "1-2",
-            "probability": 8.5
-          },
-          {
-            "selection": "2-1",
-            "probability": 8.3
-          }
-        ],
-        "scorer": {
-          "selection": "Liam Delap",
-          "probability": 35,
-          "conditional_on_playing": true
-        }
-      }
-    },
-    {
-      "match_id": "espn-401878904",
-      "home": "KAA Gent",
-      "away": "Antwerp",
-      "league": "Belgique",
-      "kickoff_utc": "2026-12-27T17:30:00+00:00",
-      "date": "2026-12-27",
-      "hour": "18:30",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 55
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 83
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 60
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 10.9
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.8
-          },
-          {
-            "selection": "2-0",
-            "probability": 8.4
-          }
-        ]
-      }
-    },
-    {
-      "match_id": "espn-401878900",
-      "home": "KV Mechelen",
-      "away": "Zulte-Waregem",
-      "league": "Belgique",
-      "kickoff_utc": "2026-12-27T18:15:00+00:00",
-      "date": "2026-12-27",
-      "hour": "19:15",
-      "markets": {
-        "1x2": {
-          "selection": "2",
-          "probability": 43
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 84
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 65
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 11.0
-          },
-          {
-            "selection": "1-2",
-            "probability": 8.9
-          },
-          {
-            "selection": "2-1",
-            "probability": 7.6
-          }
-        ]
-      }
-    },
-    {
-      "match_id": 560704,
-      "home": "Crystal Palace FC",
-      "away": "Arsenal FC",
-      "league": "Premier League",
-      "kickoff_utc": "2026-12-27T19:00:00+00:00",
-      "date": "2026-12-27",
-      "hour": "20:00",
-      "markets": {
-        "1x2": {
-          "selection": "2",
-          "probability": 60
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 85
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 61
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 9.9
-          },
-          {
-            "selection": "1-2",
-            "probability": 9.8
-          },
-          {
-            "selection": "0-2",
-            "probability": 8.6
-          }
-        ],
-        "scorer": {
-          "selection": "Kai Havertz",
-          "probability": 35,
-          "conditional_on_playing": true
-        }
-      }
-    },
     {
       "match_id": 567399,
       "home": "CS Marítimo",
@@ -203,7 +45,7 @@
         },
         "btts": {
           "selection": "Oui",
-          "probability": 58
+          "probability": 57
         },
         "score": [
           {
@@ -216,7 +58,7 @@
           },
           {
             "selection": "0-1",
-            "probability": 8.6
+            "probability": 8.7
           }
         ],
         "scorer": {
@@ -279,7 +121,7 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 78
+          "probability": 77
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -292,7 +134,7 @@
         "score": [
           {
             "selection": "2-0",
-            "probability": 11.8
+            "probability": 11.9
           },
           {
             "selection": "3-0",
@@ -300,7 +142,7 @@
           },
           {
             "selection": "2-1",
-            "probability": 8.7
+            "probability": 8.8
           }
         ],
         "scorer": {
@@ -376,7 +218,7 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 13.1
+            "probability": 13.2
           },
           {
             "selection": "0-1",
@@ -389,7 +231,7 @@
         ],
         "scorer": {
           "selection": "Georgios Koutsias",
-          "probability": 37,
+          "probability": 36,
           "conditional_on_playing": true
         }
       }
@@ -428,12 +270,7 @@
             "selection": "1-0",
             "probability": 12.9
           }
-        ],
-        "scorer": {
-          "selection": "Oliver McBurnie",
-          "probability": 29,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -468,14 +305,9 @@
           },
           {
             "selection": "0-0",
-            "probability": 12.3
+            "probability": 12.2
           }
-        ],
-        "scorer": {
-          "selection": "James Maddison",
-          "probability": 22,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -1801,7 +1633,7 @@
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 79
+          "probability": 80
         },
         "btts": {
           "selection": "Oui",
@@ -1810,7 +1642,7 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 12.2
+            "probability": 12.1
           },
           {
             "selection": "1-2",
@@ -1818,14 +1650,9 @@
           },
           {
             "selection": "0-1",
-            "probability": 8.4
+            "probability": 8.3
           }
-        ],
-        "scorer": {
-          "selection": "Erling Haaland",
-          "probability": 48,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -1881,7 +1708,7 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 58
+          "probability": 57
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -1898,7 +1725,7 @@
           },
           {
             "selection": "1-1",
-            "probability": 8.5
+            "probability": 8.6
           },
           {
             "selection": "3-1",
@@ -1923,35 +1750,30 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 54
+          "probability": 53
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 72
+          "probability": 70
         },
         "btts": {
           "selection": "Oui",
-          "probability": 47
+          "probability": 45
         },
         "score": [
           {
-            "selection": "1-1",
-            "probability": 12.7
+            "selection": "0-1",
+            "probability": 13.4
           },
           {
-            "selection": "0-1",
-            "probability": 12.7
+            "selection": "1-1",
+            "probability": 12.9
           },
           {
             "selection": "0-2",
-            "probability": 10.9
+            "probability": 11.1
           }
-        ],
-        "scorer": {
-          "selection": "Bukayo Saka",
-          "probability": 28,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -1973,7 +1795,7 @@
         },
         "btts": {
           "selection": "Oui",
-          "probability": 56
+          "probability": 57
         },
         "score": [
           {
@@ -1988,12 +1810,7 @@
             "selection": "0-2",
             "probability": 9.6
           }
-        ],
-        "scorer": {
-          "selection": "Keane Lewis-Potter",
-          "probability": 28,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -2007,7 +1824,7 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 49
+          "probability": 51
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -2015,27 +1832,22 @@
         },
         "btts": {
           "selection": "Oui",
-          "probability": 52
+          "probability": 51
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 13.0
+            "probability": 12.8
           },
           {
             "selection": "1-0",
-            "probability": 10.7
+            "probability": 11.0
           },
           {
-            "selection": "2-1",
-            "probability": 9.4
+            "selection": "2-0",
+            "probability": 9.6
           }
-        ],
-        "scorer": {
-          "selection": "Harvey Barnes",
-          "probability": 35,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -2049,7 +1861,7 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 41
+          "probability": 43
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -2057,7 +1869,7 @@
         },
         "btts": {
           "selection": "Oui",
-          "probability": 59
+          "probability": 58
         },
         "score": [
           {
@@ -2066,18 +1878,13 @@
           },
           {
             "selection": "2-1",
-            "probability": 8.9
+            "probability": 9.1
           },
           {
-            "selection": "1-2",
-            "probability": 7.8
+            "selection": "1-0",
+            "probability": 8.0
           }
-        ],
-        "scorer": {
-          "selection": "Bruno Fernandes",
-          "probability": 35,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -2095,31 +1902,26 @@
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 84
+          "probability": 83
         },
         "btts": {
           "selection": "Oui",
-          "probability": 65
+          "probability": 63
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 11.0
+            "probability": 11.5
           },
           {
             "selection": "1-2",
-            "probability": 8.9
+            "probability": 9.0
           },
           {
             "selection": "2-1",
             "probability": 7.6
           }
-        ],
-        "scorer": {
-          "selection": "Jean-Philippe Mateta",
-          "probability": 41,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -2376,14 +2178,9 @@
           },
           {
             "selection": "1-0",
-            "probability": 8.8
+            "probability": 8.7
           }
-        ],
-        "scorer": {
-          "selection": "Nicolas Jackson",
-          "probability": 36,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -2410,7 +2207,7 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 9.3
+            "probability": 9.2
           },
           {
             "selection": "1-2",
@@ -2420,12 +2217,7 @@
             "selection": "2-2",
             "probability": 6.8
           }
-        ],
-        "scorer": {
-          "selection": "João Pedro",
-          "probability": 54,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -3711,12 +3503,7 @@
             "selection": "2-0",
             "probability": 11.8
           }
-        ],
-        "scorer": {
-          "selection": "Dominic Calvert-Lewin",
-          "probability": 42,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -3772,11 +3559,11 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 80
+          "probability": 78
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 88
+          "probability": 87
         },
         "btts": {
           "selection": "Oui",
@@ -3785,22 +3572,17 @@
         "score": [
           {
             "selection": "2-0",
-            "probability": 10.9
+            "probability": 11.1
           },
           {
             "selection": "3-0",
-            "probability": 10.4
+            "probability": 10.1
           },
           {
             "selection": "2-1",
-            "probability": 8.4
+            "probability": 8.6
           }
-        ],
-        "scorer": {
-          "selection": "Jack Hinshelwood",
-          "probability": 39,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -3874,7 +3656,12 @@
             "selection": "0-2",
             "probability": 7.7
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Sergio Camello",
+          "probability": 33,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -3972,35 +3759,30 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 71
+          "probability": 70
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 88
+          "probability": 87
         },
         "btts": {
           "selection": "Oui",
-          "probability": 59
+          "probability": 57
         },
         "score": [
           {
-            "selection": "2-1",
-            "probability": 9.3
-          },
-          {
             "selection": "2-0",
-            "probability": 9.2
+            "probability": 9.8
           },
           {
-            "selection": "3-1",
-            "probability": 8.0
+            "selection": "2-1",
+            "probability": 9.4
+          },
+          {
+            "selection": "1-1",
+            "probability": 8.2
           }
-        ],
-        "scorer": {
-          "selection": "Keane Lewis-Potter",
-          "probability": 33,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -4014,35 +3796,30 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 72
+          "probability": 71
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 83
+          "probability": 81
         },
         "btts": {
           "selection": "Oui",
-          "probability": 50
+          "probability": 48
         },
         "score": [
           {
             "selection": "2-0",
-            "probability": 11.9
+            "probability": 12.5
           },
           {
             "selection": "1-0",
-            "probability": 9.4
+            "probability": 10.2
           },
           {
             "selection": "3-0",
-            "probability": 9.4
+            "probability": 9.5
           }
-        ],
-        "scorer": {
-          "selection": "Bukayo Saka",
-          "probability": 38,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -4056,11 +3833,11 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 42
+          "probability": 43
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 66
+          "probability": 67
         },
         "btts": {
           "selection": "Oui",
@@ -4069,7 +3846,7 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 14.2
+            "probability": 14.1
           },
           {
             "selection": "0-1",
@@ -4079,12 +3856,7 @@
             "selection": "0-0",
             "probability": 11.7
           }
-        ],
-        "scorer": {
-          "selection": "Oliver McBurnie",
-          "probability": 34,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -4102,7 +3874,7 @@
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 80
+          "probability": 81
         },
         "btts": {
           "selection": "Oui",
@@ -4111,7 +3883,7 @@
         "score": [
           {
             "selection": "2-0",
-            "probability": 11.6
+            "probability": 11.5
           },
           {
             "selection": "1-0",
@@ -4121,12 +3893,7 @@
             "selection": "1-1",
             "probability": 9.9
           }
-        ],
-        "scorer": {
-          "selection": "Alexander Isak",
-          "probability": 42,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -4140,11 +3907,11 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 48
+          "probability": 46
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 68
+          "probability": 67
         },
         "btts": {
           "selection": "Oui",
@@ -4153,7 +3920,7 @@
         "score": [
           {
             "selection": "1-1",
-            "probability": 13.6
+            "probability": 13.8
           },
           {
             "selection": "1-0",
@@ -4161,14 +3928,9 @@
           },
           {
             "selection": "0-0",
-            "probability": 10.9
+            "probability": 11.3
           }
-        ],
-        "scorer": {
-          "selection": "Liam Delap",
-          "probability": 34,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -4501,7 +4263,12 @@
             "selection": "2-1",
             "probability": 9.1
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Umar Sadiq",
+          "probability": 30,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -4580,12 +4347,7 @@
             "selection": "2-1",
             "probability": 8.2
           }
-        ],
-        "scorer": {
-          "selection": "Nicolas Jackson",
-          "probability": 35,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -4622,7 +4384,12 @@
             "selection": "2-0",
             "probability": 7.3
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Ante Budimir",
+          "probability": 49,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -4701,7 +4468,12 @@
             "selection": "0-2",
             "probability": 9.4
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Raphinha",
+          "probability": 50,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -4715,28 +4487,28 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 49
+          "probability": 46
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 74
+          "probability": 76
         },
         "btts": {
           "selection": "Oui",
-          "probability": 52
+          "probability": 55
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 13.0
+            "probability": 12.9
           },
           {
             "selection": "1-0",
-            "probability": 10.8
+            "probability": 9.5
           },
           {
             "selection": "2-1",
-            "probability": 9.4
+            "probability": 9.3
           }
         ],
         "scorer": {
