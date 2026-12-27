@@ -4,8 +4,8 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-27T04:08:21.661458+00:00",
-  "expires_at_utc": "2026-12-27T08:08:21.661458+00:00",
+  "captured_at_utc": "2026-12-27T07:20:06.806473+00:00",
+  "expires_at_utc": "2026-12-27T11:20:06.806473+00:00",
   "revision": "bc367c6ca688be7a7a3fa5fc25bc06a1a495a4cf",
   "model_coverage": {
     "status": "available",
@@ -19,7 +19,7 @@
       "FL1"
     ],
     "scorers_unavailable": [
-      "PL"
+      "PD"
     ],
     "source_warnings": [],
     "history_target_days": 56,
@@ -134,7 +134,12 @@
             "selection": "2-2",
             "probability": 6.9
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "João Pedro",
+          "probability": 44,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -250,7 +255,12 @@
             "selection": "2-1",
             "probability": 8.3
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Liam Delap",
+          "probability": 36,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -361,7 +371,12 @@
             "selection": "0-2",
             "probability": 8.6
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Kai Havertz",
+          "probability": 35,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -608,7 +623,12 @@
             "selection": "1-0",
             "probability": 12.9
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Oliver McBurnie",
+          "probability": 29,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -645,7 +665,12 @@
             "selection": "0-0",
             "probability": 12.3
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "James Maddison",
+          "probability": 22,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -1990,7 +2015,12 @@
             "selection": "0-1",
             "probability": 8.3
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Erling Haaland",
+          "probability": 48,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2111,7 +2141,12 @@
             "selection": "0-2",
             "probability": 10.9
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Bukayo Saka",
+          "probability": 28,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2148,7 +2183,12 @@
             "selection": "0-2",
             "probability": 9.5
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Keane Lewis-Potter",
+          "probability": 28,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2185,7 +2225,12 @@
             "selection": "2-1",
             "probability": 9.4
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Harvey Barnes",
+          "probability": 35,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2222,7 +2267,12 @@
             "selection": "1-2",
             "probability": 7.8
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Bruno Fernandes",
+          "probability": 37,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2259,7 +2309,12 @@
             "selection": "2-1",
             "probability": 7.6
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Jean-Philippe Mateta",
+          "probability": 41,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2518,7 +2573,12 @@
             "selection": "1-0",
             "probability": 8.7
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Nicolas Jackson",
+          "probability": 36,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2555,7 +2615,12 @@
             "selection": "2-2",
             "probability": 6.9
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "João Pedro",
+          "probability": 43,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -3841,7 +3906,12 @@
             "selection": "2-0",
             "probability": 11.8
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Dominic Calvert-Lewin",
+          "probability": 42,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -3920,7 +3990,12 @@
             "selection": "2-1",
             "probability": 8.3
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Jack Hinshelwood",
+          "probability": 39,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -3994,12 +4069,7 @@
             "selection": "0-2",
             "probability": 7.7
           }
-        ],
-        "scorer": {
-          "selection": "Sergio Camello",
-          "probability": 33,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -4120,7 +4190,12 @@
             "selection": "3-1",
             "probability": 8.0
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Keane Lewis-Potter",
+          "probability": 33,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -4157,7 +4232,12 @@
             "selection": "1-0",
             "probability": 9.4
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Bukayo Saka",
+          "probability": 38,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -4194,7 +4274,12 @@
             "selection": "0-0",
             "probability": 11.7
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Oliver McBurnie",
+          "probability": 34,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -4231,7 +4316,12 @@
             "selection": "1-1",
             "probability": 10.2
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Alexander Isak",
+          "probability": 42,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -4268,7 +4358,12 @@
             "selection": "0-0",
             "probability": 10.9
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Liam Delap",
+          "probability": 35,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -4601,12 +4696,7 @@
             "selection": "2-1",
             "probability": 9.1
           }
-        ],
-        "scorer": {
-          "selection": "Umar Sadiq",
-          "probability": 30,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -4685,7 +4775,12 @@
             "selection": "2-1",
             "probability": 8.2
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Nicolas Jackson",
+          "probability": 35,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -4722,12 +4817,7 @@
             "selection": "2-0",
             "probability": 7.3
           }
-        ],
-        "scorer": {
-          "selection": "Ante Budimir",
-          "probability": 49,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
@@ -4806,12 +4896,7 @@
             "selection": "0-2",
             "probability": 9.4
           }
-        ],
-        "scorer": {
-          "selection": "Raphinha",
-          "probability": 50,
-          "conditional_on_playing": true
-        }
+        ]
       }
     },
     {
