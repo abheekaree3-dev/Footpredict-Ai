@@ -4,14 +4,14 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-28T19:12:47.118551+00:00",
-  "expires_at_utc": "2026-12-28T23:12:47.118551+00:00",
+  "captured_at_utc": "2026-12-28T21:55:15.504031+00:00",
+  "expires_at_utc": "2026-12-29T01:55:15.504031+00:00",
   "revision": "bc367c6ca688be7a7a3fa5fc25bc06a1a495a4cf",
   "model_coverage": {
     "status": "available",
     "days_covered": 7,
     "finished_matches": 29,
-    "domestic_predictions": 61,
+    "domestic_predictions": 60,
     "with_recent_form": 0,
     "with_elo": 0,
     "with_form_both": 0,
@@ -25,48 +25,6 @@
     "lineups_verified": false
   },
   "matches": [
-    {
-      "match_id": 567394,
-      "home": "FC Porto",
-      "away": "CD Nacional",
-      "league": "Primeira Liga",
-      "kickoff_utc": "2026-12-28T20:45:00+00:00",
-      "date": "2026-12-28",
-      "hour": "21:45",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 77
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 86
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 49
-        },
-        "score": [
-          {
-            "selection": "2-0",
-            "probability": 11.9
-          },
-          {
-            "selection": "3-0",
-            "probability": 10.5
-          },
-          {
-            "selection": "2-1",
-            "probability": 8.8
-          }
-        ],
-        "scorer": {
-          "selection": "Borja Sainz",
-          "probability": 38,
-          "conditional_on_playing": true
-        }
-      }
-    },
     {
       "match_id": 562044,
       "home": "Wrexham AFC",
@@ -1638,7 +1596,7 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 57
+          "probability": 58
         },
         "goals": {
           "selection": "+1,5 buts",
@@ -4776,11 +4734,11 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 56
+          "probability": 57
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 72
+          "probability": 73
         },
         "btts": {
           "selection": "Oui",
