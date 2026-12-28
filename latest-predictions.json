@@ -4,14 +4,14 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-28T16:05:38.525227+00:00",
-  "expires_at_utc": "2026-12-28T20:05:38.525227+00:00",
+  "captured_at_utc": "2026-12-28T19:12:47.118551+00:00",
+  "expires_at_utc": "2026-12-28T23:12:47.118551+00:00",
   "revision": "bc367c6ca688be7a7a3fa5fc25bc06a1a495a4cf",
   "model_coverage": {
     "status": "available",
     "days_covered": 7,
     "finished_matches": 29,
-    "domestic_predictions": 63,
+    "domestic_predictions": 61,
     "with_recent_form": 0,
     "with_elo": 0,
     "with_form_both": 0,
@@ -25,90 +25,6 @@
     "lineups_verified": false
   },
   "matches": [
-    {
-      "match_id": 567399,
-      "home": "CS Marítimo",
-      "away": "Sporting Clube de Braga",
-      "league": "Primeira Liga",
-      "kickoff_utc": "2026-12-28T18:00:00+00:00",
-      "date": "2026-12-28",
-      "hour": "19:00",
-      "markets": {
-        "1x2": {
-          "selection": "2",
-          "probability": 48
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 79
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 57
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 12.2
-          },
-          {
-            "selection": "1-2",
-            "probability": 9.6
-          },
-          {
-            "selection": "0-1",
-            "probability": 8.7
-          }
-        ],
-        "scorer": {
-          "selection": "Pau Victor Delgado",
-          "probability": 38,
-          "conditional_on_playing": true
-        }
-      }
-    },
-    {
-      "match_id": 567398,
-      "home": "Gil Vicente FC",
-      "away": "FC Arouca",
-      "league": "Primeira Liga",
-      "kickoff_utc": "2026-12-28T18:45:00+00:00",
-      "date": "2026-12-28",
-      "hour": "19:45",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 35
-        },
-        "goals": {
-          "selection": "-2,5 buts",
-          "probability": 73
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 36
-        },
-        "score": [
-          {
-            "selection": "0-0",
-            "probability": 17.5
-          },
-          {
-            "selection": "1-1",
-            "probability": 14.4
-          },
-          {
-            "selection": "1-0",
-            "probability": 14.4
-          }
-        ],
-        "scorer": {
-          "selection": "Walace",
-          "probability": 30,
-          "conditional_on_playing": true
-        }
-      }
-    },
     {
       "match_id": 567394,
       "home": "FC Porto",
