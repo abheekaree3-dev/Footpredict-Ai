@@ -4,23 +4,22 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-28T01:32:04.566133+00:00",
-  "expires_at_utc": "2026-12-28T05:32:04.566133+00:00",
+  "captured_at_utc": "2026-12-28T04:20:26.809224+00:00",
+  "expires_at_utc": "2026-12-28T08:20:26.809224+00:00",
   "revision": "bc367c6ca688be7a7a3fa5fc25bc06a1a495a4cf",
   "model_coverage": {
     "status": "available",
     "days_covered": 7,
     "finished_matches": 25,
-    "domestic_predictions": 81,
+    "domestic_predictions": 72,
     "with_recent_form": 0,
     "with_elo": 0,
     "with_form_both": 0,
-    "standings_unavailable": [],
-    "scorers_unavailable": [
-      "ELC",
-      "PL",
-      "PD",
+    "standings_unavailable": [
       "FL1"
+    ],
+    "scorers_unavailable": [
+      "PD"
     ],
     "source_warnings": [],
     "history_target_days": 56,
@@ -187,7 +186,12 @@
             "selection": "2-1",
             "probability": 9.2
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Andri Guðjohnsen",
+          "probability": 54,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -266,7 +270,12 @@
             "selection": "1-0",
             "probability": 12.9
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Oliver McBurnie",
+          "probability": 29,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -303,7 +312,12 @@
             "selection": "0-0",
             "probability": 12.2
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "James Maddison",
+          "probability": 22,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -340,7 +354,12 @@
             "selection": "1-1",
             "probability": 11.0
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Jimmy Morgan",
+          "probability": 58,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -377,7 +396,12 @@
             "selection": "0-0",
             "probability": 9.6
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Samuel Szmodics",
+          "probability": 45,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -414,7 +438,12 @@
             "selection": "2-1",
             "probability": 9.1
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Ji-sung Eom",
+          "probability": 46,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -451,7 +480,12 @@
             "selection": "0-1",
             "probability": 8.7
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Fer López",
+          "probability": 62,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -488,7 +522,12 @@
             "selection": "2-0",
             "probability": 9.4
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Mathias Kvistgaarden",
+          "probability": 53,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -525,7 +564,12 @@
             "selection": "1-0",
             "probability": 8.2
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Recco Hackett-Fairchild",
+          "probability": 62,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -562,7 +606,12 @@
             "selection": "2-0",
             "probability": 8.6
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "William Lankshear",
+          "probability": 83,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -599,7 +648,12 @@
             "selection": "1-2",
             "probability": 9.4
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Jack McGlynn",
+          "probability": 46,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -636,7 +690,12 @@
             "selection": "0-0",
             "probability": 8.9
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Terry Devlin",
+          "probability": 36,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -1524,7 +1583,12 @@
             "selection": "2-0",
             "probability": 7.6
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "August Priske",
+          "probability": 66,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -1598,7 +1662,12 @@
             "selection": "0-1",
             "probability": 8.3
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Erling Haaland",
+          "probability": 48,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -1635,7 +1704,12 @@
             "selection": "1-2",
             "probability": 7.8
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Cyle Larin",
+          "probability": 57,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -1714,7 +1788,12 @@
             "selection": "0-2",
             "probability": 10.8
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Kai Havertz",
+          "probability": 29,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -1751,7 +1830,12 @@
             "selection": "0-2",
             "probability": 9.6
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Keane Lewis-Potter",
+          "probability": 28,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -1788,7 +1872,12 @@
             "selection": "2-0",
             "probability": 9.6
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Harvey Barnes",
+          "probability": 36,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -1825,7 +1914,12 @@
             "selection": "1-0",
             "probability": 8.1
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Bruno Fernandes",
+          "probability": 35,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -1862,7 +1956,12 @@
             "selection": "2-1",
             "probability": 7.7
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Jean-Philippe Mateta",
+          "probability": 41,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2121,7 +2220,12 @@
             "selection": "1-0",
             "probability": 8.7
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Nicolas Jackson",
+          "probability": 36,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2158,7 +2262,12 @@
             "selection": "2-2",
             "probability": 6.8
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "João Pedro",
+          "probability": 54,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2237,7 +2346,12 @@
             "selection": "0-1",
             "probability": 8.1
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Fer López",
+          "probability": 57,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2274,7 +2388,12 @@
             "selection": "1-1",
             "probability": 9.9
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "William Lankshear",
+          "probability": 82,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2311,7 +2430,12 @@
             "selection": "3-1",
             "probability": 7.0
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Cyle Larin",
+          "probability": 67,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2348,7 +2472,12 @@
             "selection": "1-2",
             "probability": 9.2
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Richard Kone",
+          "probability": 50,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2385,7 +2514,12 @@
             "selection": "1-2",
             "probability": 8.6
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Andri Guðjohnsen",
+          "probability": 65,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2422,7 +2556,12 @@
             "selection": "2-0",
             "probability": 10.0
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "August Priske",
+          "probability": 55,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2459,7 +2598,12 @@
             "selection": "0-0",
             "probability": 10.8
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Jimmy Morgan",
+          "probability": 48,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2496,7 +2640,12 @@
             "selection": "1-1",
             "probability": 9.7
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Mathias Kvistgaarden",
+          "probability": 57,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2533,7 +2682,12 @@
             "selection": "2-0",
             "probability": 10.0
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Ji-sung Eom",
+          "probability": 50,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2570,7 +2724,12 @@
             "selection": "1-0",
             "probability": 9.2
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Kieffer Moore",
+          "probability": 51,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -2607,7 +2766,12 @@
             "selection": "0-2",
             "probability": 9.4
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Konstantinos Mavropanos",
+          "probability": 49,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -3347,7 +3511,12 @@
             "selection": "0-1",
             "probability": 7.8
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Patrick Bamford",
+          "probability": 49,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -3384,7 +3553,12 @@
             "selection": "2-0",
             "probability": 11.8
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Dominic Calvert-Lewin",
+          "probability": 42,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -3463,7 +3637,12 @@
             "selection": "2-1",
             "probability": 8.7
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Jack Hinshelwood",
+          "probability": 38,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -3658,7 +3837,12 @@
             "selection": "3-0",
             "probability": 8.0
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Keane Lewis-Potter",
+          "probability": 33,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -3695,7 +3879,12 @@
             "selection": "2-1",
             "probability": 9.5
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Kai Havertz",
+          "probability": 40,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -3732,7 +3921,12 @@
             "selection": "0-0",
             "probability": 11.7
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Oliver McBurnie",
+          "probability": 34,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -3769,7 +3963,12 @@
             "selection": "1-1",
             "probability": 9.9
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Alexander Isak",
+          "probability": 42,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -3806,7 +4005,12 @@
             "selection": "0-0",
             "probability": 11.3
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Liam Delap",
+          "probability": 35,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -4143,43 +4347,6 @@
       }
     },
     {
-      "match_id": 559587,
-      "home": "Stade Brestois 29",
-      "away": "Olympique de Marseille",
-      "league": "Ligue 1",
-      "kickoff_utc": "2027-01-02T16:00:00+00:00",
-      "date": "2027-01-02",
-      "hour": "17:00",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 40
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 82
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 63
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 11.7
-          },
-          {
-            "selection": "2-1",
-            "probability": 8.7
-          },
-          {
-            "selection": "1-2",
-            "probability": 8.1
-          }
-        ]
-      }
-    },
-    {
       "match_id": 558471,
       "home": "AS Roma",
       "away": "Frosinone Calcio",
@@ -4255,7 +4422,12 @@
             "selection": "2-1",
             "probability": 8.2
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Nicolas Jackson",
+          "probability": 35,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -4335,154 +4507,6 @@
           "probability": 44,
           "conditional_on_playing": true
         }
-      }
-    },
-    {
-      "match_id": 559588,
-      "home": "ES Troyes AC",
-      "away": "Stade Rennais FC 1901",
-      "league": "Ligue 1",
-      "kickoff_utc": "2027-01-02T20:00:00+00:00",
-      "date": "2027-01-02",
-      "hour": "21:00",
-      "markets": {
-        "1x2": {
-          "selection": "2",
-          "probability": 46
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 88
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 70
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 9.5
-          },
-          {
-            "selection": "1-2",
-            "probability": 8.7
-          },
-          {
-            "selection": "2-1",
-            "probability": 7.1
-          }
-        ]
-      }
-    },
-    {
-      "match_id": 559589,
-      "home": "Toulouse FC",
-      "away": "Angers SCO",
-      "league": "Ligue 1",
-      "kickoff_utc": "2027-01-02T20:00:00+00:00",
-      "date": "2027-01-02",
-      "hour": "21:00",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 61
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 82
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 56
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 10.5
-          },
-          {
-            "selection": "2-0",
-            "probability": 10.0
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.9
-          }
-        ]
-      }
-    },
-    {
-      "match_id": 559590,
-      "home": "AS Monaco FC",
-      "away": "OGC Nice",
-      "league": "Ligue 1",
-      "kickoff_utc": "2027-01-02T20:00:00+00:00",
-      "date": "2027-01-02",
-      "hour": "21:00",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 43
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 78
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 58
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 12.6
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.1
-          },
-          {
-            "selection": "1-0",
-            "probability": 8.2
-          }
-        ]
-      }
-    },
-    {
-      "match_id": 559592,
-      "home": "FC Lorient",
-      "away": "AJ Auxerre",
-      "league": "Ligue 1",
-      "kickoff_utc": "2027-01-02T20:00:00+00:00",
-      "date": "2027-01-02",
-      "hour": "21:00",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 56
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 71
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 45
-        },
-        "score": [
-          {
-            "selection": "1-0",
-            "probability": 13.5
-          },
-          {
-            "selection": "1-1",
-            "probability": 12.4
-          },
-          {
-            "selection": "2-0",
-            "probability": 11.7
-          }
-        ]
       }
     },
     {
@@ -4765,43 +4789,6 @@
       }
     },
     {
-      "match_id": 559586,
-      "home": "Le Mans FC",
-      "away": "Olympique Lyonnais",
-      "league": "Ligue 1",
-      "kickoff_utc": "2027-01-03T14:00:00+00:00",
-      "date": "2027-01-03",
-      "hour": "15:00",
-      "markets": {
-        "1x2": {
-          "selection": "2",
-          "probability": 42
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 75
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 54
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 13.3
-          },
-          {
-            "selection": "0-1",
-            "probability": 9.4
-          },
-          {
-            "selection": "1-2",
-            "probability": 8.9
-          }
-        ]
-      }
-    },
-    {
       "match_id": 560728,
       "home": "Chelsea FC",
       "away": "Newcastle United FC",
@@ -4835,7 +4822,12 @@
             "selection": "1-2",
             "probability": 7.3
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "João Pedro",
+          "probability": 50,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -4955,80 +4947,6 @@
       }
     },
     {
-      "match_id": 559591,
-      "home": "Paris FC",
-      "away": "Le Havre AC",
-      "league": "Ligue 1",
-      "kickoff_utc": "2027-01-03T16:15:00+00:00",
-      "date": "2027-01-03",
-      "hour": "17:15",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 65
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 78
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 49
-        },
-        "score": [
-          {
-            "selection": "2-0",
-            "probability": 12.1
-          },
-          {
-            "selection": "1-0",
-            "probability": 11.2
-          },
-          {
-            "selection": "1-1",
-            "probability": 10.4
-          }
-        ]
-      }
-    },
-    {
-      "match_id": 559593,
-      "home": "Lille OSC",
-      "away": "RC Strasbourg Alsace",
-      "league": "Ligue 1",
-      "kickoff_utc": "2027-01-03T16:15:00+00:00",
-      "date": "2027-01-03",
-      "hour": "17:15",
-      "markets": {
-        "1x2": {
-          "selection": "1",
-          "probability": 51
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 76
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 53
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 12.5
-          },
-          {
-            "selection": "1-0",
-            "probability": 10.3
-          },
-          {
-            "selection": "2-1",
-            "probability": 9.6
-          }
-        ]
-      }
-    },
-    {
       "match_id": 560731,
       "home": "Manchester City FC",
       "away": "Tottenham Hotspur FC",
@@ -5062,7 +4980,12 @@
             "selection": "2-0",
             "probability": 9.5
           }
-        ]
+        ],
+        "scorer": {
+          "selection": "Erling Haaland",
+          "probability": 47,
+          "conditional_on_playing": true
+        }
       }
     },
     {
@@ -5221,43 +5144,6 @@
           "probability": 21,
           "conditional_on_playing": true
         }
-      }
-    },
-    {
-      "match_id": 559585,
-      "home": "Racing Club de Lens",
-      "away": "Paris Saint-Germain FC",
-      "league": "Ligue 1",
-      "kickoff_utc": "2027-01-03T19:45:00+00:00",
-      "date": "2027-01-03",
-      "hour": "20:45",
-      "markets": {
-        "1x2": {
-          "selection": "2",
-          "probability": 46
-        },
-        "goals": {
-          "selection": "+1,5 buts",
-          "probability": 82
-        },
-        "btts": {
-          "selection": "Oui",
-          "probability": 62
-        },
-        "score": [
-          {
-            "selection": "1-1",
-            "probability": 11.6
-          },
-          {
-            "selection": "1-2",
-            "probability": 9.3
-          },
-          {
-            "selection": "2-1",
-            "probability": 7.3
-          }
-        ]
       }
     },
     {
