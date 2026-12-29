@@ -4,14 +4,14 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-28T21:55:15.504031+00:00",
-  "expires_at_utc": "2026-12-29T01:55:15.504031+00:00",
+  "captured_at_utc": "2026-12-29T02:07:00.914791+00:00",
+  "expires_at_utc": "2026-12-29T06:07:00.914791+00:00",
   "revision": "bc367c6ca688be7a7a3fa5fc25bc06a1a495a4cf",
   "model_coverage": {
     "status": "available",
     "days_covered": 7,
-    "finished_matches": 29,
-    "domestic_predictions": 60,
+    "finished_matches": 28,
+    "domestic_predictions": 61,
     "with_recent_form": 0,
     "with_elo": 0,
     "with_form_both": 0,
@@ -4738,7 +4738,7 @@
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 73
+          "probability": 72
         },
         "btts": {
           "selection": "Oui",
@@ -4761,6 +4761,48 @@
         "scorer": {
           "selection": "Gustavo Silva",
           "probability": 28,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 567348,
+      "home": "GD Estoril Praia",
+      "away": "CS Marítimo",
+      "league": "Primeira Liga",
+      "kickoff_utc": "2027-01-04T20:15:00+00:00",
+      "date": "2027-01-04",
+      "hour": "21:15",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 39
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 73
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 52
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.8
+          },
+          {
+            "selection": "1-0",
+            "probability": 9.7
+          },
+          {
+            "selection": "0-0",
+            "probability": 9.1
+          }
+        ],
+        "scorer": {
+          "selection": "Yanis Begraoui",
+          "probability": 37,
           "conditional_on_playing": true
         }
       }
