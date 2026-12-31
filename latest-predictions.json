@@ -4,14 +4,14 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2026-12-31T17:19:22.664375+00:00",
-  "expires_at_utc": "2026-12-31T21:19:22.664375+00:00",
+  "captured_at_utc": "2026-12-31T23:44:13.877341+00:00",
+  "expires_at_utc": "2027-01-01T03:44:13.877341+00:00",
   "revision": "bc367c6ca688be7a7a3fa5fc25bc06a1a495a4cf",
   "model_coverage": {
     "status": "available",
     "days_covered": 7,
     "finished_matches": 51,
-    "domestic_predictions": 59,
+    "domestic_predictions": 62,
     "with_recent_form": 0,
     "with_elo": 0,
     "with_form_both": 0,
@@ -3651,6 +3651,48 @@
       }
     },
     {
+      "match_id": 558460,
+      "home": "US Sassuolo Calcio",
+      "away": "Udinese Calcio",
+      "league": "Serie A",
+      "kickoff_utc": "2027-01-07T17:30:00+00:00",
+      "date": "2027-01-07",
+      "hour": "18:30",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 48
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 85
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 66
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 10.4
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.3
+          },
+          {
+            "selection": "1-2",
+            "probability": 6.9
+          }
+        ],
+        "scorer": {
+          "selection": "Vasilije Adzic",
+          "probability": 31,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
       "match_id": "espn-401945485",
       "home": "Castellón",
       "away": "Real Betis",
@@ -3725,6 +3767,90 @@
       }
     },
     {
+      "match_id": 558463,
+      "home": "SSC Napoli",
+      "away": "Cagliari Calcio",
+      "league": "Serie A",
+      "kickoff_utc": "2027-01-07T19:45:00+00:00",
+      "date": "2027-01-07",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 54
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 65
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 40
+        },
+        "score": [
+          {
+            "selection": "1-0",
+            "probability": 15.6
+          },
+          {
+            "selection": "1-1",
+            "probability": 12.8
+          },
+          {
+            "selection": "0-0",
+            "probability": 12.3
+          }
+        ],
+        "scorer": {
+          "selection": "Scott McTominay",
+          "probability": 31,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
+      "match_id": 560734,
+      "home": "Manchester United FC",
+      "away": "Newcastle United FC",
+      "league": "Premier League",
+      "kickoff_utc": "2027-01-07T20:00:00+00:00",
+      "date": "2027-01-07",
+      "hour": "21:00",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 42
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 84
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 65
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 11.1
+          },
+          {
+            "selection": "1-2",
+            "probability": 8.8
+          },
+          {
+            "selection": "2-1",
+            "probability": 7.8
+          }
+        ],
+        "scorer": {
+          "selection": "Harvey Barnes",
+          "probability": 42,
+          "conditional_on_playing": true
+        }
+      }
+    },
+    {
       "match_id": "espn-401945504",
       "home": "Sporting Gijón",
       "away": "Barcelona",
@@ -3794,6 +3920,154 @@
           {
             "selection": "0-0",
             "probability": 9.1
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401939110",
+      "home": "Wolverhampton Wanderers",
+      "away": "Everton",
+      "league": "FA Cup",
+      "kickoff_utc": "2027-01-08T19:30:00+00:00",
+      "date": "2027-01-08",
+      "hour": "20:30",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 47
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 71
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 49
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 13.5
+          },
+          {
+            "selection": "1-0",
+            "probability": 11.5
+          },
+          {
+            "selection": "0-0",
+            "probability": 9.6
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401939119",
+      "home": "Leicester City",
+      "away": "Wigan Athletic",
+      "league": "FA Cup",
+      "kickoff_utc": "2027-01-08T19:30:00+00:00",
+      "date": "2027-01-08",
+      "hour": "20:30",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 54
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 75
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 51
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 12.3
+          },
+          {
+            "selection": "1-0",
+            "probability": 11.2
+          },
+          {
+            "selection": "2-0",
+            "probability": 10.3
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401939121",
+      "home": "Southampton",
+      "away": "Millwall",
+      "league": "FA Cup",
+      "kickoff_utc": "2027-01-08T19:30:00+00:00",
+      "date": "2027-01-08",
+      "hour": "20:30",
+      "markets": {
+        "1x2": {
+          "selection": "1",
+          "probability": 53
+        },
+        "goals": {
+          "selection": "+1,5 buts",
+          "probability": 84
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 62
+        },
+        "score": [
+          {
+            "selection": "1-1",
+            "probability": 10.8
+          },
+          {
+            "selection": "2-1",
+            "probability": 9.7
+          },
+          {
+            "selection": "2-0",
+            "probability": 7.8
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn-401939126",
+      "home": "Bradford City",
+      "away": "Arsenal",
+      "league": "FA Cup",
+      "kickoff_utc": "2027-01-08T19:45:00+00:00",
+      "date": "2027-01-08",
+      "hour": "20:45",
+      "markets": {
+        "1x2": {
+          "selection": "2",
+          "probability": 53
+        },
+        "goals": {
+          "selection": "-2,5 buts",
+          "probability": 65
+        },
+        "btts": {
+          "selection": "Oui",
+          "probability": 39
+        },
+        "score": [
+          {
+            "selection": "0-1",
+            "probability": 16.2
+          },
+          {
+            "selection": "0-0",
+            "probability": 13.2
+          },
+          {
+            "selection": "1-1",
+            "probability": 12.9
           }
         ]
       }
