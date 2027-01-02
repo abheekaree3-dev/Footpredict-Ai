@@ -4,15 +4,15 @@
   "source": "https://footvision-ai-s79k.onrender.com",
   "attribution": "Football data provided by the Football-Data.org API · ESPN",
   "notice": "Estimations non calibrées. Ignorer les matchs déjà commencés et les instantanés expirés.",
-  "captured_at_utc": "2027-01-01T23:49:56.901170+00:00",
-  "expires_at_utc": "2027-01-02T03:49:56.901170+00:00",
+  "captured_at_utc": "2027-01-02T06:42:03.829789+00:00",
+  "expires_at_utc": "2027-01-02T10:42:03.829789+00:00",
   "revision": "bc367c6ca688be7a7a3fa5fc25bc06a1a495a4cf",
   "model_coverage": {
     "status": "available",
     "days_covered": 7,
-    "finished_matches": 51,
+    "finished_matches": 64,
     "domestic_predictions": 59,
-    "with_recent_form": 0,
+    "with_recent_form": 2,
     "with_elo": 0,
     "with_form_both": 0,
     "standings_unavailable": [
@@ -2250,32 +2250,32 @@
       "markets": {
         "1x2": {
           "selection": "2",
-          "probability": 43
+          "probability": 46
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 79
+          "probability": 78
         },
         "btts": {
           "selection": "Oui",
-          "probability": 59
+          "probability": 57
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 12.4
+            "probability": 12.5
           },
           {
             "selection": "1-2",
-            "probability": 9.1
+            "probability": 9.3
           },
           {
             "selection": "0-1",
-            "probability": 7.8
+            "probability": 8.6
           }
         ],
         "scorer": {
-          "selection": "Thierno Barry",
+          "selection": "Nicolas Jackson",
           "probability": 36,
           "conditional_on_playing": true
         }
@@ -2749,33 +2749,33 @@
       "markets": {
         "1x2": {
           "selection": "1",
-          "probability": 46
+          "probability": 50
         },
         "goals": {
           "selection": "+1,5 buts",
-          "probability": 74
+          "probability": 77
         },
         "btts": {
           "selection": "Oui",
-          "probability": 53
+          "probability": 55
         },
         "score": [
           {
             "selection": "1-1",
-            "probability": 13.1
+            "probability": 12.4
           },
           {
             "selection": "1-0",
-            "probability": 10.3
+            "probability": 9.7
           },
           {
             "selection": "2-1",
-            "probability": 9.3
+            "probability": 9.6
           }
         ],
         "scorer": {
           "selection": "Dominic Calvert-Lewin",
-          "probability": 39,
+          "probability": 42,
           "conditional_on_playing": true
         }
       }
